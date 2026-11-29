@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Core JavaScript
 
-This page has two parts: the three official Tech Check topics, followed by an everyday JavaScript refresher. The refresher helps you remember how to write small functions before adding Node.js APIs or frameworks.
+This page starts with the three official Tech Check topics, followed by an everyday JavaScript refresher and interview-style tracing examples. The refresher helps you remember how to write small functions before adding Node.js APIs or frameworks.
 
 <span class="notes-section-label">**Find your starting point**</span>
 
@@ -14,6 +14,7 @@ This page has two parts: the three official Tech Check topics, followed by an ev
 | Official Tech Check: 2 of 3 | [Function calls and `this`](#t26-q02) |
 | Official Tech Check: 3 of 3 | [Closures and shared state](#t26-q03) |
 | Supporting refresher | [Values](#refresher-values), [loops](#refresher-loops), [functions](#refresher-functions), [arrays](#refresher-arrays), [objects](#refresher-objects), [strings and numbers](#refresher-strings), [Map and Set](#refresher-collections), [errors and async](#refresher-async) |
+| Interview refresher | [Type and null checks](#refresher-type-checks), [coercion](#refresher-coercion), [scope and hoisting](#refresher-scope), [object properties](#refresher-properties), [arguments and callbacks](#refresher-arguments), [execution order](#refresher-execution-order) |
 | Recall and practice | [Revision with expandable answers](#revision), [Codewars katas](#codewars-practice) |
 
 **Only the three topics marked “Official Tech Check” are the listed Core JavaScript requirements.** The supporting sections are extra explanations, not additional Tech Check questions. If everyday syntax feels rusty, start at the [supporting refresher](#refresher-values), then return to the three official topics.
@@ -545,6 +546,420 @@ For the scheduling details, continue with [Asynchronous programming](./05-asynch
 
 ---
 
+## Supporting refresher: type checks and safe property access {#refresher-type-checks}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**Check the container before reading a property, then check the property's type before calling its methods.** A value being “not null” does not prove it is an object, and an object is not necessarily the kind of record your application expects.
+
+`typeof null` is `"object"`, and arrays also have type `"object"`. **Use an explicit null check and `Array.isArray` when those distinctions matter.** `typeof` returns a string such as `"string"`; the quotes matter.
+
+</div>
+
+| Value | `typeof value` | `Array.isArray(value)` | `Boolean(value)` |
+| --- | --- | --- | --- |
+| `null` | `"object"` | `false` | `false` |
+| `undefined` | `"undefined"` | `false` | `false` |
+| `[]` | `"object"` | `true` | `true` |
+| `{}` | `"object"` | `false` | `true` |
+| `0` | `"number"` | `false` | `false` |
+| `""` | `"string"` | `false` | `false` |
+| `"   "` | `"string"` | `false` | `true` |
+
+For a JSON-style record, start by ruling out null, nonobjects and arrays. That still accepts objects such as dates or objects with missing fields; **the fields need their own checks**. This is a check for an expected data shape, not a universal test for every possible object.
+
+```mermaid
+flowchart TD
+    A["Unknown value"] --> B{"Null, nonobject or array?"}
+    B -->|Yes| X["Reject before reading fields"]
+    B -->|No| C{"Required field is a string?"}
+    C -->|No| X
+    C -->|Yes| D{"Trimmed string is nonempty?"}
+    D -->|No| X
+    D -->|Yes| E["Accept this field"]
+```
+
+:::: details Predict: why does the check order matter?
+
+This unrelated example checks a display label. Predict each result before opening the output.
+
+```js
+function hasLabel(value) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    return false;
+  }
+  return typeof value.label === "string" && value.label.trim().length > 0;
+}
+console.log(hasLabel(null));
+console.log(hasLabel([]));
+console.log(hasLabel({ label: 12 }));
+console.log(hasLabel({ label: "   " }));
+console.log(hasLabel({ label: " Preview " }));
+```
+
+::: details Show output and explanation
+
+The results are `false`, `false`, `false`, `false`, `true`, on separate lines. The guard rejects invalid containers first. The string check then protects `.trim()` from being called on a number, undefined or another unsuitable value.
+
+`&&` evaluates from left to right and stops at the first falsy operand. `||` stops at the first truthy operand. Use **OR to combine reasons to reject** and **AND to combine requirements that must all pass**. Negation reverses one condition: `!Array.isArray(value)` means “is not an array”.
+
+:::
+
+::::
+
+:::: details Optional chaining is not validation
+
+`value?.label` returns undefined if `value` is null or undefined. Otherwise it attempts to read the property. It does not establish that the value is a record, or that its label is a string.
+
+```js
+const entry = { label: 12 };
+console.log(entry?.label);
+try {
+  console.log(entry?.label?.trim());
+} catch (error) {
+  console.log(error.name);
+}
+```
+
+The output is `12`, then `TypeError`. The label is present, but its value has no callable `trim` method. **Optional chaining handles nullish values; type checks handle unsuitable types.** Also, `missingName?.label` still throws if `missingName` was never declared.
+
+::::
+
+---
+
+## Supporting refresher: coercion and equality traps {#refresher-coercion}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**`===` compares without converting different types; `==` may convert them.** Truthiness is a different question again: an `if` condition does not perform an equality comparison with true.
+
+**`&&` and `||` return operand values, not necessarily booleans.** Use an explicit comparison or `Boolean(...)` when your function promises a boolean result.
+
+</div>
+
+:::: details Predict: truthy does not mean loosely equal to true
+
+```js
+console.log("0" == false);
+console.log("0" === false);
+console.log(Boolean("0"));
+console.log(null == undefined);
+console.log(null === undefined);
+console.log("" && "ready");
+console.log("ready" && 7);
+```
+
+::: details Show output and explanation
+
+The results are `true`, `false`, `true`, `true`, `false`, an empty line, then `7`.
+
+With `"0" == false`, loose equality converts the operands for comparison; both become numeric zero. Strict equality sees a string and a boolean and returns false. The nonempty string `"0"` is still truthy in a condition.
+
+Loose equality treats null and undefined as equal to each other. Strict equality keeps them distinct. Prefer explicit checks when you want the reader to see exactly which values count as missing.
+
+For `&&`, JavaScript returns the first falsy operand, or the final operand if all are truthy. That is why `"" && "ready"` produces an empty string and `"ready" && 7` produces the number seven. `||` returns the first truthy operand, or its final operand if none are truthy.
+
+:::
+
+::::
+
+:::: details Predict: conversion depends on the operator
+
+```js
+console.log("5" + 1);
+console.log("5" - 1);
+console.log(Number("") === 0);
+console.log(Number.isNaN(Number("five")));
+console.log(NaN === NaN);
+```
+
+::: details Show output and explanation
+
+The results are `51`, `4`, `true`, `true`, `false`.
+
+`+` concatenates when a primitive operand is a string. Subtraction converts these operands to numbers. Empty text converts to zero, while `"five"` cannot become a valid number. NaN is not strictly equal to itself; check it with `Number.isNaN`.
+
+Before solving an output puzzle, identify each operand's type and the operation being performed. Avoid memorizing a long list of surprising outputs without those rules.
+
+:::
+
+::::
+
+---
+
+## Supporting refresher: scope, hoisting and loop closures {#refresher-scope}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**`let` and `const` belong to their block; `var` belongs to its function** when declared inside a function. `var` does not create a separate binding for an ordinary block such as an `if` body.
+
+**Before its declaration runs, a `let` or `const` binding cannot be read.** This period is called the temporal dead zone. A `var` binding starts as undefined; its assignment still happens where you wrote it. A function declaration can normally be called earlier within its scope.
+
+</div>
+
+“Hoisting” describes these declaration behaviours. JavaScript does not literally move your source lines. The important question is whether a binding exists and whether it has been initialized at the moment you read it.
+
+:::: details Predict: undefined versus a ReferenceError
+
+Run this as an ES module, like the other Node examples on this page.
+
+```js
+function inspectScope() {
+  console.log(before);
+  var before = "ready";
+
+  const label = "outer";
+  try {
+    console.log(label);
+    let label = "inner";
+  } catch (error) {
+    console.log(error.name);
+  }
+  console.log(label);
+}
+inspectScope();
+```
+
+::: details Show output and explanation
+
+The output is `undefined`, `ReferenceError`, `outer`.
+
+The `var` binding exists before its assignment, so the first read gives undefined. In the try block, the inner `let label` shadows the outer label for the entire block. Reading it before its declaration hits the temporal dead zone; JavaScript does not fall back to the outer value. After the catch, the outer label remains `"outer"`.
+
+Even `typeof label` would throw inside that temporal dead zone. This differs from `typeof neverDeclared`, which returns `"undefined"` for an undeclared name.
+
+:::
+
+::::
+
+:::: details Predict: what do callbacks remember from a loop?
+
+```js
+const withVar = [];
+for (var i = 0; i < 3; i++) {
+  withVar.push(() => i);
+}
+const withLet = [];
+for (let j = 0; j < 3; j++) {
+  withLet.push(() => j);
+}
+console.log(withVar.map((read) => read()).join(","));
+console.log(withLet.map((read) => read()).join(","));
+```
+
+::: details Show output and explanation
+
+The output is `3,3,3`, then `0,1,2`.
+
+All the first loop's callbacks read one shared `i` binding. By the time they run, that binding is three. The `let` loop creates a separate loop binding for each iteration, so the callbacks read zero, one and two.
+
+The callbacks are called after the loops in this example; no timer is needed to demonstrate the difference. This is the [closure rule](#t26-q03) in action: functions keep access to bindings, not frozen copies of values.
+
+:::
+
+::::
+
+---
+
+## Supporting refresher: object identity and property presence {#refresher-properties}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**Equal-looking objects can still be different objects.** `===` checks their identity; it does not compare their fields.
+
+**Reading undefined does not prove a property is missing.** A present property can store undefined. `Object.hasOwn(object, key)` checks for an own property; `key in object` also includes inherited properties.
+
+</div>
+
+:::: details Predict: same fields, different identity
+
+```js
+const first = { colour: "blue" };
+const alias = first;
+const second = { colour: "blue" };
+console.log(first === alias);
+console.log(first === second);
+console.log([first].includes(second));
+```
+
+::: details Show output and explanation
+
+The output is `true`, `false`, `false`. `alias` points to the same object as first. The separately created second object has its own identity. Array `includes` does not compare object fields either.
+
+If the requirement is “same colour”, compare that field explicitly. If the requirement is “same nested data”, first decide how missing fields, arrays, dates and other values should count as equal. JSON stringification is not a general-purpose deep equality check.
+
+:::
+
+::::
+
+:::: details Predict: missing, undefined, null and inherited fields
+
+```js
+const settings = { mode: undefined, theme: null };
+const { mode = "auto", theme = "light" } = settings;
+console.log(mode, theme);
+console.log(settings.missing === settings.mode);
+console.log(Object.hasOwn(settings, "missing"), Object.hasOwn(settings, "mode"));
+
+const child = Object.create({ enabled: true });
+console.log("enabled" in child, Object.hasOwn(child, "enabled"));
+```
+
+::: details Show output and explanation
+
+The output is `auto null`, `true`, `false true`, `true false`.
+
+Destructuring defaults replace undefined, including a missing property, but preserve null. Reading `missing` and reading `mode` both produce undefined, although only mode is an own property.
+
+`child` inherits enabled from its prototype: another object used for property lookup when a property is not found on child itself. `in` finds that inherited property, while `Object.hasOwn` does not. For record validation, establish that the container is a suitable object before checking its fields; `in` throws for a primitive right-hand operand.
+
+:::
+
+::::
+
+---
+
+## Supporting refresher: arguments, defaults and passing callbacks {#refresher-arguments}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**Passing `work` gives another function something it can call; passing `work()` calls it now and passes its result.** The receiving API decides when a supplied callback runs.
+
+**Defaults apply to undefined, not null.** Rest parameters collect arguments into an array; spread expands an iterable into separate arguments, or copies properties in an object expression.
+
+</div>
+
+:::: details Predict: a function versus the result of calling it
+
+```js
+function makeGreeting() {
+  console.log("greeting called");
+  return "hello";
+}
+function inspect(value) {
+  console.log(typeof value);
+}
+inspect(makeGreeting);
+inspect(makeGreeting());
+```
+
+::: details Show output and explanation
+
+The output is `function`, `greeting called`, `string`. The first call passes the function without running it. In the second, the argument expression runs first, so makeGreeting logs and returns a string; inspect then receives that string.
+
+In React, `onClick={handleClick}` supplies a callback; `onClick={handleClick()}` calls it during rendering and supplies the result. To pass arguments later, a wrapper such as `() => handleClick(id)` supplies a new callback. The same function-versus-result distinction applies outside React.
+
+:::
+
+::::
+
+:::: details Predict: defaults and rest/spread
+
+```js
+function describe(name = "Guest", ...tags) {
+  return `${name}: ${tags.join("/")}`;
+}
+const tags = ["node", "testing"];
+console.log(describe(undefined, ...tags));
+console.log(describe(null, ...tags));
+console.log(describe("Ada", tags));
+```
+
+::: details Show output and explanation
+
+The output is `Guest: node/testing`, `null: node/testing`, `Ada: node,testing`.
+
+Undefined triggers the default name; null remains null and becomes the text `"null"` in the template string. In the first two calls, spread passes two separate tag arguments. Without spread, the last call supplies the whole array as one argument, so the rest array contains that nested array; converting it during join produces the comma-separated text.
+
+Rest appears in the parameter list and collects values. Spread appears in an expression and expands them. Remember that [object spread is shallow](#t26-q01).
+
+:::
+
+::::
+
+---
+
+## Supporting refresher: synchronous code, promises and timers {#refresher-execution-order}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**Finish the current synchronous work before queued callbacks run.** A promise constructor runs its executor immediately. A `.then()` handler for a fulfilled promise runs later as a microtask, even when the result is already available.
+
+**A zero-delay timer does not mean “run immediately”.** In the example below, the queued promise handler runs before the timer. `await` also schedules the continuation of its async function rather than blocking the JavaScript thread.
+
+</div>
+
+```mermaid
+flowchart TD
+    A["Run current synchronous code"] --> B["Run queued microtasks, including ready promise handlers"]
+    B --> C["Drain additional microtasks queued by those handlers"]
+    C --> D["Allow later callbacks such as the ready timer in this example"]
+```
+
+This picture explains the following small examples, not every Node.js scheduling rule. It does not establish a universal order between timers, I/O, `setImmediate` and `process.nextTick`. Those details belong in [Events and the event loop](./06-events-and-event-loop.md).
+
+:::: details Predict the output: executor, handler and timer
+
+```js
+console.log("A");
+setTimeout(() => console.log("timer"), 0);
+new Promise((resolve) => {
+  console.log("executor");
+  resolve();
+}).then(() => console.log("promise"));
+console.log("B");
+```
+
+::: details Show output and explanation
+
+The output is `A`, `executor`, `B`, `promise`, `timer`.
+
+Registering the timer does not call its callback. Constructing the promise does call its executor immediately. Resolving the promise allows its handler to be queued; it does not interrupt synchronous execution. B prints before the promise handler, and that microtask runs before the timer here.
+
+Do not read this as “all promises finish before all timers”. A promise waiting for a later network response may settle after a timer has run.
+
+:::
+
+::::
+
+:::: details Predict the output: an async function runs before its first await
+
+```js
+async function report() {
+  console.log("inside");
+  await 0;
+  console.log("after await");
+}
+console.log("start");
+const pending = report();
+console.log("end");
+```
+
+::: details Show output and explanation
+
+The output is `start`, `inside`, `end`, `after await`.
+
+Calling an async function starts its body immediately. At await, execution of that function pauses, and the caller continues. Even awaiting a plain value schedules the continuation for later. `pending` holds the returned promise, not the final result of report.
+
+:::
+
+::::
+
+---
+
+
 ## Revision
 
 Try each question without opening its answer. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
@@ -711,6 +1126,150 @@ The call returns a promise. Await it inside the try block to handle rejection th
 
 ---
 
+<span class="notes-section-label">**13. Check order — Why is value !== null insufficient before reading value.label.trim()? What must be checked first?**</span>
+
+::: details Show answer
+
+The value might still be undefined, a primitive, an array or an object without a string label. Establish the expected container shape, then check that label is a string, then call trim. An empty or whitespace-only string needs a separate content check.
+
+[Revisit the supporting explanation](#refresher-type-checks).
+
+:::
+
+---
+
+<span class="notes-section-label">**14. Compare — Why does entry?.label?.trim() still fail when label is 12? What do typeof null and Array.isArray([]) return?**</span>
+
+::: details Show answer
+
+Optional chaining skips access for null or undefined; it does not ensure that trim exists or is callable. A numeric label is non-nullish but has no trim method. typeof null returns the string "object", and Array.isArray([]) returns true.
+
+[Revisit the supporting explanation](#refresher-type-checks).
+
+:::
+
+---
+
+<span class="notes-section-label">**15. Predict — How can "0" == false be true while Boolean("0") is also true?**</span>
+
+::: details Show answer
+
+Loose equality converts these operands for comparison, producing numeric zero on both sides. Boolean conversion instead treats any nonempty string as truthy. Strict equality between the string and false is false.
+
+[Revisit the supporting explanation](#refresher-coercion).
+
+:::
+
+---
+
+<span class="notes-section-label">**16. Predict — What does "ready" && 7 return? What does "" && "ready" return? Why can a validator accidentally return a nonboolean?**</span>
+
+::: details Show answer
+
+They return 7 and an empty string. Logical AND returns the first falsy operand, or its final operand if all are truthy. Merely joining operands with AND does not guarantee a boolean result; use explicit checks when the contract requires true or false.
+
+[Revisit the supporting explanation](#refresher-coercion).
+
+:::
+
+---
+
+<span class="notes-section-label">**17. Trace — An outer label exists, but an inner block reads label before its own let label declaration. Why does it throw instead of using the outer label?**</span>
+
+::: details Show answer
+
+The inner binding shadows the outer one throughout that block, including before its declaration runs. It is in the temporal dead zone until initialized. A read, including typeof on that binding, throws ReferenceError.
+
+[Revisit the supporting explanation](#refresher-scope).
+
+:::
+
+---
+
+<span class="notes-section-label">**18. Predict — Three callbacks are created in a for loop and called after the loop. Why can var produce 3,3,3 while let produces 0,1,2?**</span>
+
+::: details Show answer
+
+The var callbacks share one binding whose final value is three. The let loop provides a separate iteration binding for each callback. Closures retain access to bindings rather than automatically freezing the value at creation.
+
+[Revisit the supporting explanation](#refresher-scope).
+
+:::
+
+---
+
+<span class="notes-section-label">**19. Compare — Two objects have identical fields. Does === consider them equal? Does includes search object fields?**</span>
+
+::: details Show answer
+
+Separately created objects have different identities, so strict equality is false. includes also compares object identity. Compare the particular fields when the requirement is equality of those fields.
+
+[Revisit the supporting explanation](#refresher-properties).
+
+:::
+
+---
+
+<span class="notes-section-label">**20. Predict — A property stores undefined, another stores null, and a third is missing. Which trigger destructuring defaults? How do you distinguish an own property from an inherited one?**</span>
+
+::: details Show answer
+
+Undefined and missing properties trigger defaults; null does not. Object.hasOwn checks own properties. The in operator also finds inherited properties. Reading undefined alone cannot tell you whether a property exists.
+
+[Revisit the supporting explanation](#refresher-properties).
+
+:::
+
+---
+
+<span class="notes-section-label">**21. Trace — In inspect(makeGreeting()), which function runs first? How does inspect(makeGreeting) differ?**</span>
+
+::: details Show answer
+
+The argument expression makeGreeting() runs before inspect receives its result. Without parentheses, inspect receives the function itself without invoking it. Passing a callback does not by itself specify when the receiving API will call it.
+
+[Revisit the supporting explanation](#refresher-arguments).
+
+:::
+
+---
+
+<span class="notes-section-label">**22. Compare — When does a parameter default apply? How do a rest parameter and spread in a call differ?**</span>
+
+::: details Show answer
+
+A default applies when an argument is omitted or is undefined, but not when it is null. Rest collects arguments into an array; spread expands an iterable into separate arguments. Passing an array without spread keeps it as one argument.
+
+[Revisit the supporting explanation](#refresher-arguments).
+
+:::
+
+---
+
+<span class="notes-section-label">**23. Trace the diagram — A fulfilled promise handler and a zero-delay timer are registered during synchronous code. Which runs first in the shown example? Does the promise executor also wait?**</span>
+
+::: details Show answer
+
+After synchronous work finishes, the queued promise handler runs before the timer in this example. The promise executor ran immediately during construction. This does not imply that every pending promise settles before every timer.
+
+[Revisit the supporting explanation](#refresher-execution-order).
+
+:::
+
+---
+
+<span class="notes-section-label">**24. Predict — An async function logs, awaits 0, then logs again. The caller logs after calling it. Which log waits, and does await 0 continue synchronously?**</span>
+
+::: details Show answer
+
+The log before await runs during the call. The caller then continues and logs. The async function resumes later and prints its second log; even awaiting a plain value defers the continuation.
+
+[Revisit the supporting explanation](#refresher-execution-order).
+
+:::
+
+---
+
 ## Codewars practice
 
 These are practice choices, not homework requirements. Select **JavaScript** on Codewars. The links go to kata pages, without solutions here.
@@ -728,3 +1287,19 @@ Start with whichever 8 kyu topic feels rusty; try Vowel Count when those feel co
 For recall, try writing your first attempt without AI completion. If you get stuck, identify the smallest missing piece—such as looping over values or returning from an arrow—and look up that piece. After checking your result, explain the input, changing state and output in your own words. Trying it again later without notes can show which parts you still need to practise.
 
 These katas practise small synchronous functions. The explanations above cover additional topics, including object identity, `this`, closures and asynchronous errors.
+
+
+---
+
+## References for the interview refresher
+
+These explain the underlying rules when you want to look beyond the examples:
+
+- [MDN: typeof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof) — type results, null and the temporal dead zone.
+- [MDN: equality comparisons](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness) — strict and loose equality.
+- [MDN: Object.hasOwn](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn) — own versus inherited properties.
+- [MDN: optional chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining) — nullish checks and their limits.
+- [MDN: rest parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) — collecting function arguments.
+- [MDN: let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) — block scope and initialization.
+- [MDN: default parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters) — when defaults apply.
+- [Node.js: microtasks and nextTick](https://nodejs.org/api/process.html#when-to-use-queuemicrotask-vs-processnexttick) — promise handlers and Node-specific scheduling distinctions.

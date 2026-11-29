@@ -83,6 +83,42 @@ export const nodeTechCheckPaths = [
         "type": "Explanation"
       },
       {
+        "id": "/node-js/tech-check/core-javascript#refresher-type-checks",
+        "title": "Type checks and safe property access",
+        "href": "/node-js/tech-check/core-javascript#refresher-type-checks",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-coercion",
+        "title": "Coercion and equality traps",
+        "href": "/node-js/tech-check/core-javascript#refresher-coercion",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-scope",
+        "title": "Scope, hoisting and loop closures",
+        "href": "/node-js/tech-check/core-javascript#refresher-scope",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-properties",
+        "title": "Object identity and property presence",
+        "href": "/node-js/tech-check/core-javascript#refresher-properties",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-arguments",
+        "title": "Arguments, defaults and callbacks",
+        "href": "/node-js/tech-check/core-javascript#refresher-arguments",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-execution-order",
+        "title": "Promises and timer execution order",
+        "href": "/node-js/tech-check/core-javascript#refresher-execution-order",
+        "type": "Explanation"
+      },
+      {
         "id": "/node-js/tech-check/core-javascript#revision",
         "title": "Revision",
         "href": "/node-js/tech-check/core-javascript#revision",

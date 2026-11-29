@@ -4,7 +4,7 @@ outline: [2, 2]
 
 # Core JavaScript at a glance
 
-Recall the three official Tech Check topics before starting Node.js Foundations. The [full Core JavaScript page](./core-javascript.md) also includes an everyday JavaScript refresher, expandable revision answers and Codewars links.
+Recall the three official Tech Check topics before starting Node.js Foundations. The [full Core JavaScript page](./core-javascript.md) also includes an everyday JavaScript refresher, interview-style output questions, expandable revision answers and Codewars links.
 
 ## Official Tech Check topics
 
@@ -22,3 +22,13 @@ Recall the three official Tech Check topics before starting Node.js Foundations.
 - [Strings and numbers](./core-javascript.md#refresher-strings): **String methods return results; they do not edit the original text.** Convert numeric input deliberately, then validate it.
 - [Map and Set](./core-javascript.md#refresher-collections): **A Map stores key/value entries; a Set stores unique values.** Separate objects remain separate identities even when their fields match.
 - [Errors and async](./core-javascript.md#refresher-async): **An async call returns a promise.** Await it inside a try block when that catch should handle its rejection.
+
+
+## Interview refresher
+
+- [Type checks and safe access](./core-javascript.md#refresher-type-checks): **Check the container, then the field type, then its content.** Null and arrays both have typeof `"object"`; optional chaining handles nullish values, not unsuitable field types.
+- [Coercion and equality](./core-javascript.md#refresher-coercion): **Loose equality may convert types; truthiness is a different check.** `&&` and `||` return operands, so their result is not necessarily a boolean.
+- [Scope and hoisting](./core-javascript.md#refresher-scope): **`let` and `const` cannot be read before initialization; `var` starts as undefined.** A `let` loop gives closures separate iteration bindings, while a `var` loop shares one.
+- [Object identity and properties](./core-javascript.md#refresher-properties): **Equal fields do not imply equal object identities, and undefined does not prove a property is missing.** `Object.hasOwn` excludes inherited properties; destructuring defaults replace undefined, not null.
+- [Arguments and callbacks](./core-javascript.md#refresher-arguments): **`work` passes a function; `work()` calls it and passes the result.** Defaults apply to undefined; rest collects arguments and spread expands them.
+- [Execution order](./core-javascript.md#refresher-execution-order): **Run synchronous work first, then ready microtasks before the timer in the example.** Promise executors run immediately; promise handlers and code after await run later.
