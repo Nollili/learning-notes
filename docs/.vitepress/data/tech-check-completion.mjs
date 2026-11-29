@@ -52,9 +52,17 @@ const tasksByPage = new Map([...new Set([...lessonPages, ...companionPages, ...p
   page, collectTasks(page, fs.readFileSync(`docs${page}.md`, 'utf8'))
 ]))
 
-export const techCheckLevels = nodeTechCheckPaths.map((path, index) => ({
+// Keep curriculum levels independent of sidebar order and saved task IDs.
+const curriculumLevels = { foundations: 1, applications: 2, services: 3, hardening: 4, specialized: 5 }
+const coreJavaScriptPage = techCheckRoute + 'core-javascript'
+export const techCheckLevels = nodeTechCheckPaths.map(path => ({
   ...path,
-  tasks: [...tasksByPage.values()].flat().filter(task => task.level === index + 1)
+  tasks: [...tasksByPage.values()].flat().filter(task => {
+    const isCoreJavaScript = task.href.startsWith(coreJavaScriptPage + '#')
+    if (path.id === 'core-javascript') return isCoreJavaScript
+    if (path.id === 'foundations' && isCoreJavaScript) return false
+    return task.level === curriculumLevels[path.id]
+  })
 }))
 
 export function techCheckCompletionPlugin(md) {

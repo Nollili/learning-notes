@@ -4,13 +4,7 @@ outline: [2, 2]
 
 # Node.js Foundations at a glance
 
-One short reminder for each of the **56 questions** in the Foundations explanation pages. Read a topic, recall the idea, then use its link if you need the full answer or diagram. Deeper topics are included too; follow each chapter's first-pass guidance when deciding what to practise next.
-
-## Core JavaScript
-
-- [Object references and copies](./core-javascript.md#t26-q01): **Assignment shares the same object.** Spread creates a new outer object, but nested objects can still be shared.
-- [Function calls and `this`](./core-javascript.md#t26-q02): **An ordinary function gets `this` from how it is called; an arrow gets it from its surrounding scope.** Use `bind()` or a wrapper to preserve a method's receiver.
-- [Closures](./core-javascript.md#t26-q03): **A closure keeps access to its surrounding variables.** Functions from one outer call can share state; separate outer calls create separate local state.
+One short reminder for each of the **49 questions** in the Foundations explanation pages. Read a topic, recall the idea, then use its link if you need the full answer or diagram. Deeper topics are included too; follow each chapter's first-pass guidance when deciding what to practise next.
 
 ## Runtime fundamentals
 
@@ -78,13 +72,6 @@ One short reminder for each of the **56 questions** in the Foundations explanati
 - [Lines and input](./07-core-apis.md#t07-q10): **A readline interface and its source stream have separate lifetimes.** Observe source errors, close owned resources and impose input limits; readline does not cap line size.
 - [Cryptography](./07-core-apis.md#t07-q11): **Hash: change detection; HMAC/signature: authenticity; encryption: secrecy; password hashing: expensive salted verification.** Choose the primitive for the goal and protect its keys.
 - [Compression](./07-core-apis.md#t07-q12): **Limit compressed input and expanded output separately.** Backpressure does not cap total expansion, and compression provides neither secrecy nor authenticity.
-
-## Framework foundations
-
-- [Framework responsibilities](./16-frameworks.md#t16-q01): **Node supplies the runtime; frameworks organize HTTP handling.** MVC separates model, view and controller; an API commonly returns data instead of a rendered page.
-- [Framework choice](./16-frameworks.md#t16-q02): **Choose for application needs, team knowledge and measured constraints.** Learn one stack well before comparing alternatives for a concrete reason.
-- [App versus server](./16-frameworks.md#t16-q03): **The app defines request behavior; the server owns the listening port and connections.** Keep startup separate so importing the app does not open a port.
-- [Configuration and dependencies](./16-frameworks.md#t16-q04): **Validate settings before opening resources, then pass settings and services into the app.** The code that acquires resources also owns failure cleanup and shutdown.
 
 ## Put it into practice
 

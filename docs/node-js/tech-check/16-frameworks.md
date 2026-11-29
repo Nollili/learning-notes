@@ -4,15 +4,15 @@ outline: [2, 3]
 
 # Framework foundations
 
-This page contains **questions 1–4 only**, the framework basics for Node.js Foundations. After the revision checklist, continue to **Build a Foundations CLI**. Express and NestJS application work comes afterwards on a separate page.
+This page contains **questions 1–4 only**, the opening framework basics for Building Node.js Applications. Complete **Build a Foundations CLI** first, then work through this page and continue to **Express and NestJS applications**.
 
-Use a separate learning folder for the runnable example. The initial Foundations lab has no authentication or persistence. The later [Express and NestJS lesson](./16-framework-applications.md) adds fixture authentication and an in-memory repository, with their production limitations made explicit.
+Use a separate learning folder for the runnable example. The initial framework lab has no authentication or persistence. The later [Express and NestJS lesson](./16-framework-applications.md) adds fixture authentication and an in-memory repository, with their production limitations made explicit.
 
 <span class="notes-section-label">**First pass:**</span> read the Core answers in questions 1–4, install Express and run the two-file `/hello` example in question 3. Learn one route before adding configuration and controlled shutdown. Framework comparisons are reference reading. Questions 5–13 are on the separate [Express and NestJS page](./16-framework-applications.md), in Building Node.js Applications.
 
 The expandable deeper explanations preserve the additional examples. Common mistakes, examiner follow-ups and key takeaways stay visible outside them. **You can return to them after you can explain and change the starter example.** Career labels describe the eventual assessment target, not what you must master on your first reading.
 
-<!-- tech-check: t16-q01; level: 1 -->
+<!-- tech-check: t16-q01; level: 2 -->
 
 ### What does a web framework provide, and how do MVC, full-stack frameworks and API frameworks differ?
 
@@ -203,7 +203,7 @@ Official references: [Express FAQ: structure and database boundaries](https://ex
 
 ---
 
-<!-- tech-check: t16-q02; level: 1 -->
+<!-- tech-check: t16-q02; level: 2 -->
 
 ### How should you choose a framework without learning every alternative?
 
@@ -295,7 +295,7 @@ Official references: [Koa middleware composition](https://koajs.com/), [NestJS c
 
 ---
 
-<!-- tech-check: t16-q03; level: 1 -->
+<!-- tech-check: t16-q03; level: 2 -->
 
 ### How do you install Express and separate the application from its HTTP server?
 
@@ -489,7 +489,7 @@ Official references: [Express installation](https://expressjs.com/en/starter/ins
 
 ---
 
-<!-- tech-check: t16-q04; level: 1 -->
+<!-- tech-check: t16-q04; level: 2 -->
 
 ### How should configuration and dependencies enter an application?
 
@@ -702,10 +702,10 @@ Look for module-level listeners, database connections, timers or background work
 
 ## References and scope
 
-The [Express and architecture course](../module-06-express-architecture.md) provides broader examples; these questions focus on the Foundations exam scope.
+The [Express and architecture course](../module-06-express-architecture.md) provides broader examples; these questions focus on framework basics.
 
-## Foundations complete — start the CLI task
+## Framework foundations complete — continue with Express and NestJS {#foundations-complete-start-the-cli-task}
 
-**This is the end of Framework foundations.** After working through questions 1–4 and the revision checklist above, continue to [Practice: Build a Foundations CLI](./progressive-projects.md#project-1-foundations-cli).
+**This is the end of Framework foundations.** After working through questions 1–4 and the revision checklist above, continue to [Express and NestJS](./16-framework-applications.md#application-frameworks).
 
-You do not need to complete the Express catalog or the NestJS starter before starting the CLI. After the CLI task, begin Building Node.js Applications with [Express and NestJS](./16-framework-applications.md#application-frameworks).
+These framework lessons form one group in Building Node.js Applications: questions 1–4 introduce the basics, and questions 5–13 apply them in Express and NestJS.

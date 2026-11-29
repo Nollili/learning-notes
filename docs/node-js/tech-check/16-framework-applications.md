@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Express and NestJS applications
 
-This lesson starts **Building Node.js Applications**. It follows [Framework foundations](./16-frameworks.md) (questions 1–4) and [Build a Foundations CLI](./progressive-projects.md#project-1-foundations-cli). The questions here continue the framework topic with questions 5–13.
+This lesson continues the framework group in **Building Node.js Applications**. It follows [Framework foundations](./16-frameworks.md) (questions 1–4) and [Build a Foundations CLI](./progressive-projects.md#project-1-foundations-cli). The questions here continue the framework topic with questions 5–13.
 
 ## Express applications with NestJS alongside {#application-frameworks}
 

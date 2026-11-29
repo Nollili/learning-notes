@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Node.js tech-check
 
-Learn how Node.js works, build applications and practise explaining engineering decisions. Start with Foundations if you are new to Node.js, or choose the level that matches your next goal.
+Learn how Node.js works, build applications and practise explaining engineering decisions. Start with Core JavaScript if your language basics feel rusty, then continue with Node.js Foundations. Otherwise, choose the section that matches your next goal.
 
 Work through each level in order. In Foundations, follow each chapter’s first-pass guidance, try its starter examples and build the starter CLI before returning to deeper explanations. Later project increments extend that same application. Use the Completed checkbox below each question or task title to track your progress.
 
@@ -20,11 +20,19 @@ Each question has one Level Up career target for its question and answer: L1 Jun
 
 [Start an interactive assessment](./check-yourself.md) with a repository prompt or a portable version to share. Choose Tech Check or Level Up, full or half length, and broad or focused topic coverage.
 
+## Core JavaScript
+
+Refresh everyday JavaScript before adding Node.js APIs. Review values, loops, functions, arrays, objects, strings, collections and async results. The three official Tech Check topics—object references, `this` and closures—are clearly marked within the explanation.
+
+<LearningPath path-id="core-javascript" />
+
+Continue with Node.js Foundations when you are ready to use these language skills with the runtime.
+
 ## Node.js Foundations
 
 Understand the runtime and build command-line programs with modules, asynchronous code and core APIs.
 
-Start here if you know variables, functions, arrays and basic JavaScript control flow. Core JavaScript below reviews references, `this` and closures; it is not a complete introduction to the language.
+Start here if you know variables, functions, arrays and basic JavaScript control flow. Use the separate [Core JavaScript section](#core-javascript) above whenever you need a refresher.
 
 **Your first goal is a small working CLI.** Read each chapter’s first-pass guidance rather than treating every advanced question as a prerequisite. The Core answer gives the main idea; try the short example, change one input and explain the result. Expand the deeper explanation when you are ready for more detail.
 
@@ -36,7 +44,7 @@ Finish the [starter CLI milestone](./progressive-projects.md#starter-cli-milesto
 
 Build and test HTTP applications, handle failures and choose useful application patterns.
 
-**Begin with the finished Project 1 release**, including its [handoff contract](./progressive-projects.md#project-1-handoff-contract). Start a small Express app, then run its NestJS counterpart. Add middleware, errors and a unit/HTTP test before diving into network protocols or process supervision.
+**Begin with the finished Project 1 release**, including its [handoff contract](./progressive-projects.md#project-1-handoff-contract). Work through Framework foundations, start a small Express app, then run its NestJS counterpart. Add middleware, errors and a unit/HTTP test before diving into network protocols or process supervision.
 
 NestJS remains part of this level: learn controllers, providers and modules first; add guards, pipes, filters and interceptors alongside the matching application concerns. Follow each chapter's first-pass guide rather than treating every complete lab as an opening exercise.
 

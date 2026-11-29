@@ -1,5 +1,102 @@
 export const nodeTechCheckPaths = [
   {
+    "id": "core-javascript",
+    "title": "Core JavaScript",
+    "description": "Refresh everyday JavaScript, then review references, this and closures before studying Node.js.",
+    "items": [
+      {
+        "id": "/node-js/tech-check/core-javascript-at-a-glance",
+        "title": "At a glance",
+        "href": "/node-js/tech-check/core-javascript-at-a-glance",
+        "type": "Summary"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript",
+        "title": "Reading guide",
+        "href": "/node-js/tech-check/core-javascript",
+        "type": "Overview"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#t26-q01",
+        "title": "Object references and copying",
+        "href": "/node-js/tech-check/core-javascript#t26-q01",
+        "type": "Tech Check"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#t26-q02",
+        "title": "Function calls and this",
+        "href": "/node-js/tech-check/core-javascript#t26-q02",
+        "type": "Tech Check"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#t26-q03",
+        "title": "Closures and shared state",
+        "href": "/node-js/tech-check/core-javascript#t26-q03",
+        "type": "Tech Check"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-values",
+        "title": "Values and comparisons",
+        "href": "/node-js/tech-check/core-javascript#refresher-values",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-loops",
+        "title": "Conditions and loops",
+        "href": "/node-js/tech-check/core-javascript#refresher-loops",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-functions",
+        "title": "Functions, scope and callbacks",
+        "href": "/node-js/tech-check/core-javascript#refresher-functions",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-arrays",
+        "title": "Array operations",
+        "href": "/node-js/tech-check/core-javascript#refresher-arrays",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-objects",
+        "title": "Working with objects",
+        "href": "/node-js/tech-check/core-javascript#refresher-objects",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-strings",
+        "title": "Strings and numbers",
+        "href": "/node-js/tech-check/core-javascript#refresher-strings",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-collections",
+        "title": "Map and Set",
+        "href": "/node-js/tech-check/core-javascript#refresher-collections",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#refresher-async",
+        "title": "Errors and async",
+        "href": "/node-js/tech-check/core-javascript#refresher-async",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#revision",
+        "title": "Revision",
+        "href": "/node-js/tech-check/core-javascript#revision",
+        "type": "Recall"
+      },
+      {
+        "id": "/node-js/tech-check/core-javascript#codewars-practice",
+        "title": "Codewars katas",
+        "href": "/node-js/tech-check/core-javascript#codewars-practice",
+        "type": "Practice"
+      }
+    ]
+  },
+  {
     "id": "foundations",
     "title": "Node.js Foundations",
     "description": "Understand the runtime and build command-line programs with modules, asynchronous code and core APIs.",
@@ -9,12 +106,6 @@ export const nodeTechCheckPaths = [
         "title": "At a glance",
         "href": "/node-js/tech-check/foundations-at-a-glance",
         "type": "Summary"
-      },
-      {
-        "id": "/node-js/tech-check/core-javascript",
-        "title": "Core JavaScript",
-        "href": "/node-js/tech-check/core-javascript",
-        "type": "Explanation"
       },
       {
         "id": "/node-js/tech-check/01-runtime-fundamentals",
@@ -53,12 +144,6 @@ export const nodeTechCheckPaths = [
         "type": "Explanation"
       },
       {
-        "id": "/node-js/tech-check/16-frameworks",
-        "title": "Framework foundations",
-        "href": "/node-js/tech-check/16-frameworks",
-        "type": "Explanation"
-      },
-      {
         "id": "/node-js/tech-check/progressive-projects#project-1-foundations-cli",
         "title": "Build a Foundations CLI",
         "href": "/node-js/tech-check/progressive-projects#project-1-foundations-cli",
@@ -76,6 +161,12 @@ export const nodeTechCheckPaths = [
         "title": "At a glance",
         "href": "/node-js/tech-check/applications-at-a-glance",
         "type": "Summary"
+      },
+      {
+        "id": "/node-js/tech-check/16-frameworks",
+        "title": "Framework foundations",
+        "href": "/node-js/tech-check/16-frameworks",
+        "type": "Explanation"
       },
       {
         "id": "/node-js/tech-check/16-framework-applications#application-frameworks",

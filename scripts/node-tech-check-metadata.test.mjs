@@ -79,3 +79,15 @@ test('hidden curriculum placement is independent of the visible career target an
   assert.equal(tasks.find(task => task.href.endsWith('09-concurrency#t09-q05')).level, 3)
   assert.equal(tasks.filter(task => task.href.includes('16-framework-alternatives#')).length, 4)
 })
+
+test('Core JavaScript precedes Foundations without shifting curriculum progress', () => {
+  assert.deepEqual(techCheckLevels.slice(0, 2).map(section => section.id), ['core-javascript', 'foundations'])
+  assert.deepEqual(techCheckLevels[0].tasks.map(task => task.href.split('#')[1]), ['t26-q01', 't26-q02', 't26-q03'])
+  const levels = { foundations: 1, applications: 2, services: 3, hardening: 4, specialized: 5 }
+  for (const section of techCheckLevels.slice(1)) {
+    assert(section.tasks.every(task => task.level === levels[section.id]), section.id)
+    assert(!section.tasks.some(task => task.href.includes('/core-javascript#')), section.id)
+  }
+  const taskIds = techCheckLevels.flatMap(section => section.tasks.map(task => task.id))
+  assert.equal(new Set(taskIds).size, 266)
+})

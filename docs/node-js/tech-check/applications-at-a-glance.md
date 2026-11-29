@@ -4,9 +4,14 @@ outline: [2, 2]
 
 # Building Node.js Applications at a glance
 
-One short reminder for each of the **53 questions** in this section. Use the topic links to return to the full answers and diagrams.
+One short reminder for each of the **57 questions** in this section. Use the topic links to return to the full answers and diagrams.
 
 ## Express and NestJS
+
+- [Framework responsibilities](./16-frameworks.md#t16-q01): **Node supplies the runtime; frameworks organize HTTP handling.** MVC separates model, view and controller; an API commonly returns data instead of a rendered page.
+- [Framework choice](./16-frameworks.md#t16-q02): **Choose for application needs, team knowledge and measured constraints.** Learn one stack well before comparing alternatives for a concrete reason.
+- [App versus server](./16-frameworks.md#t16-q03): **The app defines request behavior; the server owns the listening port and connections.** Keep startup separate so importing the app does not open a port.
+- [Configuration and dependencies](./16-frameworks.md#t16-q04): **Validate settings before opening resources, then pass settings and services into the app.** The code that acquires resources also owns failure cleanup and shutdown.
 
 - [Route matching](./16-framework-applications.md#t16-q05): **A route matches method, path and router prefix.** Register specific routes before overlapping parameter routes; a match does not validate or authorize the input.
 - [Middleware flow](./16-framework-applications.md#t16-q06): **Each middleware path must finish the response, continue with `next()`, or report an error.** Registration order matters; do not continue after sending a response.
