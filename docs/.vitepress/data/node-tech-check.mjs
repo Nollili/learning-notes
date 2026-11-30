@@ -207,7 +207,7 @@ export const nodeTechCheckPaths = [
       {
         "id": "/node-js/tech-check/16-framework-applications#application-frameworks",
         "title": "Express and NestJS",
-        "href": "/node-js/tech-check/16-framework-applications#application-frameworks",
+        "href": "/node-js/tech-check/16-framework-applications",
         "type": "Explanation"
       },
       {
@@ -341,7 +341,7 @@ export const nodeTechCheckPaths = [
       {
         "id": "/node-js/tech-check/13-authentication-and-authorization#t13-q06",
         "title": "Advanced authentication",
-        "href": "/node-js/tech-check/13-authentication-and-authorization#t13-q06",
+        "href": "/node-js/tech-check/13-authentication-and-authorization#t13-q04",
         "type": "Explanation"
       },
       {
@@ -390,7 +390,7 @@ export const nodeTechCheckPaths = [
       {
         "id": "/node-js/tech-check/08-networking#t08-q06",
         "title": "WebSockets and Socket.IO",
-        "href": "/node-js/tech-check/08-networking#t08-q06",
+        "href": "/node-js/tech-check/08-networking#t08-q05",
         "type": "Explanation"
       },
       {

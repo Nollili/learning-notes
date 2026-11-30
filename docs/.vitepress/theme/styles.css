@@ -111,6 +111,7 @@
   --notes-highlight-info-text: #294d70;
   --notes-selection-bg: #bcd3e8;
   --notes-selection-text: #202020;
+  --notes-active-menu-bg: #edf0f4;
 }
 
 .dark {
@@ -147,6 +148,7 @@
   --notes-highlight-info-text: #b8d1eb;
   --notes-selection-bg: #bcd3e8;
   --notes-selection-text: #202020;
+  --notes-active-menu-bg: #454047;
   --vp-button-brand-bg: #375779;
   --vp-button-brand-hover-bg: #42658a;
   --vp-button-brand-active-bg: #375779;
@@ -206,6 +208,14 @@
 }
 
 .VPSidebarItem.is-active > .item .text { font-weight: 700; }
+
+.VPSidebarItem.is-active > .item > .link,
+.VPDocAsideOutline .outline-link.active {
+  background: var(--notes-active-menu-bg);
+  border-radius: 5px;
+  padding-inline: 8px;
+  margin-inline: -8px;
+}
 
 /* Bold prose and legacy emphasis share the paired highlight treatment. */
 .vp-doc strong {
