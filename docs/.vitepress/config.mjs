@@ -263,18 +263,18 @@ export default defineConfig(withLearningPaths(applyPublicationPolicy(applyConten
     },
     sidebar: {
       '/node-js/tech-check/': [
-        { text: 'Node.js tech-check', collapsed: false, items: [{ text: 'Whats on this page?', link: '/node-js/tech-check/' }] },
-        { text: 'Check yourself', collapsed: false, items: [
+        { text: 'Node.js tech-check', collapsed: true, items: [{ text: 'Whats on this page?', link: '/node-js/tech-check/' }] },
+        { text: 'Check yourself', collapsed: true, items: [
           { text: 'Start an assessment', link: '/node-js/tech-check/check-yourself' },
           { text: 'Repository prompt', link: '/node-js/tech-check/assessment-repository' },
           { text: 'Portable prompt', link: '/node-js/tech-check/assessment-portable' }
         ] },
         ...nodeTechCheckPaths.map(path => ({
           text: path.title,
-          collapsed: false,
+          collapsed: true,
           items: path.items.map(item => ({ text: `${item.type}: ${item.title}`, link: item.href }))
         })),
-        { text: 'More explanations and practice', collapsed: false, items: [
+        { text: 'More explanations and practice', collapsed: true, items: [
           { text: 'Summary: At a glance', link: '/node-js/tech-check/more-explanations-at-a-glance' },
           { text: 'Creational patterns', link: '/node-js/tech-check/patterns/creational' },
           { text: 'Structural patterns', link: '/node-js/tech-check/patterns/structural' },
