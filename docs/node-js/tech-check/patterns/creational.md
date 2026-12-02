@@ -114,7 +114,7 @@ Why is JsonReport different from a createEncoder(type) switch? The subclass supp
 A creator defines a workflow and delegates creation through an overridable method.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add an HTML-text encoder without changing run. Acceptance: preserve bounds, escape according to the output context, reject a broken encoder and compare this design with injected functions.
 
@@ -228,7 +228,7 @@ Does “same interface” mean a memory and SQL implementation are interchangeab
 An Abstract Factory supplies a related family of products behind agreed interfaces.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add another family behind the same read/write contract. Acceptance: run shared missing/overwrite/invalid-input tests, show that mixed families fail the interaction contract, and document durability/transaction differences.
 
@@ -340,7 +340,7 @@ Why validate again at build? Individual valid steps can combine into an invalid 
 Builder collects meaningful construction steps before producing a validated product.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a rule that text reports require a name column. Acceptance: validate it at build, preserve earlier products, test invalid intermediate/final states and compare a plain options-object constructor.
 
@@ -447,7 +447,7 @@ Can Prototype share immutable objects? Yes if deliberately documented; independe
 Prototype creates a new product from an existing exemplar through a defined cloning operation.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add nested display settings and a generated draft ID. Acceptance: isolate mutable settings, preserve required methods, regenerate identity and prove that an unsupported resource is rejected rather than silently copied.
 
@@ -544,7 +544,7 @@ Why call this scoped Singleton rather than claim one object forever? The scope i
 Singleton restricts access to one instance within a defined owner/scope.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Use two application owners in tests and pass configuration into a service. Acceptance: no cross-test configuration leakage, reject incompatible reconfiguration, and explain who closes any resource added later.
 

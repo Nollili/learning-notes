@@ -116,7 +116,7 @@ For Express, factories connect collaborators explicitly. Nest's provider contain
 Name the changing responsibility, the stable contract and the cost before naming the pattern.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Choose one real catalog change. Write a short decision comparing a direct solution with a pattern. Acceptance: identify an invariant, a failure test, the variation point, one rejected alternative and how the design could be simplified later. Do not invent a requirement merely to justify a pattern.
 
@@ -236,7 +236,7 @@ A builder returning its mutable internal object lets later setter calls modify a
 Choose construction and sharing deliberately; the factory name alone promises neither isolation nor cleanup.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Run two readers from the same input. Mutate the input and a returned DTO, close one twice, and prove the other still works. Acceptance: duplicate/invalid products fail before a usable reader is returned; missing returns null; closed reads reject. Add nested metadata and demonstrate the alias bug before implementing its copy policy. Explain which owner would close a real pool.
 
@@ -372,7 +372,7 @@ Converting every dependency failure to null hides outages. Spreading a class ins
 Adapter changes how a capability fits; Decorator changes what happens around it. Both require behavioral contract tests.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Wrap the factory reader and the legacy adapter with the same metrics decorator. Acceptance: shared read-contract tests pass; missing differs from rejection; the exact thrown error survives; concurrent held reads appear active until settlement; returned metrics cannot mutate internal counts. Demonstrate a mismatched legacy SKU and explain which wrapper layer records the failure. Retain resource ownership outside the wrapper.
 
@@ -553,7 +553,7 @@ If two strategies disagree on cents versus units, the interface is broken despit
 Interchangeable behavior needs a common contract; notification needs ownership; an operation request needs an authoritative execution and outcome policy.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Add pickup shipping and test threshold, negative, oversized, throwing and invalid-output rules. Demonstrate synchronous listener failure and stop every registration. Represent a rename request, execute it through the real service, then demonstrate a stale version and explain an uncertain-response retry. Acceptance: preserve the shared quote contract, distinguish notification from durability, and explain why local history cannot undo an external effect.
 

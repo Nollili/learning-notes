@@ -109,7 +109,7 @@ JavaScript can throw any value, including `null` or a string. That is why a catc
 An error category helps diagnosis; the operation's contract determines how the application should respond.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Extend the input cases with a boolean, `null`, a fractional number and the valid boundaries 1 and 100. Acceptance: predict each outcome before running, distinguish parsing from type/range validation, and retain the failing operation's context without exposing raw input in logs.
 
@@ -293,7 +293,7 @@ Extending Error alone does not sanitize anything. Standard fields may be non-enu
 Custom errors define application meaning; cause preserves diagnostic history; a separate projection controls what clients receive.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Inject a valid product, `null`, a rejected Error, a rejected `null`, and an invalid product result. Add a private sentinel to the nested failure. Acceptance: success returns the intended fields; absence remains distinct from lookup failure; original cause identity is retained; no projected response contains the sentinel, stack or raw dependency message. Explain why retry behavior is still undecided.
 
@@ -489,7 +489,7 @@ Likewise, `void someAsyncOperation()` does not handle rejection. If background w
 Follow the actual failure channel. Every asynchronous operation needs an owner for completion, rejection and cleanup—not just a try/catch near where it starts.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Inject callback success, callback failure, invalid JSON and a synchronous registration throw. Test the event wait with success, an error and explicit abort. Acceptance: preserve original failure identity where applicable; remove temporary event/abort listeners after settlement; show the return-versus-await difference; run the failing callback only in an isolated, time-bounded child and assert its nonzero exit and absent outer-catch message. Keep a producer that never completes out of an unbounded test.
 
@@ -676,7 +676,7 @@ The fixture reads tiny files it created itself. `readFile()` is not a general me
 Diagnose the phase, preserve the evidence, test a specific hypothesis and verify the correction against the original failure.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Run the fixture, then reproduce a required-file failure by launching a relative-path loader from two different working directories. State the intended file ownership before choosing an explicit configured path or module-relative URL. Acceptance: show the failing reproduction, one justified correction, a regression check, and a still-rejected malformed/invalid file. In a local debugger, pause on a caught SettingsError and inspect its cause without publishing raw paths or input. Keep permission simulations labeled as simulations.
 
@@ -846,7 +846,7 @@ For a controlled shutdown while the process can still run safely, stop admission
 Choose recovery from scope, safety, impact and budget. Keep operation handling, process lifecycle and human escalation explicit.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Create a matrix for a Products API with inventory, recommendations and payment dependencies. Test every policy branch, exhausted attempt/time budgets and an unknown payment outcome. Acceptance: justify optional versus required behavior; show that unsafe replay never selects retry; identify the real owner for decrementing budgets, cancellation and shutdown; define one actionable alert and one non-paging metric. Demonstrate a fallback's correctness constraints before labeling it safe.
 
@@ -1020,7 +1020,7 @@ Express 4 needs explicit promise rejection forwarding, such as a reviewed async 
 One HTTP boundary translates known failures, hides internals and respects the response lifecycle. It cannot replace ownership of the work that failed.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Exercise all response cases with real loopback HTTP requests. Inject a dependency message containing a private sentinel. Acceptance: no public error JSON contains that sentinel, stack or raw cause; malformed/oversized/wrong-media inputs keep their distinct statuses; unknown application SyntaxError remains 500; an unmatched route remains a normal 404. Confirm the partial response is incomplete/aborted and `next` receives the original error when headers are already committed. Close every listener and client.
 
@@ -1245,7 +1245,7 @@ A query returning zero rows is different from a rejected query. Never catch ever
 Retry a confirmed aborted transaction as a whole, with one client per attempt and explicit cleanup. Reconcile uncertain commits instead of guessing.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 In a disposable PostgreSQL database, coordinate two serializable reservations so both initially read the same stock. Acceptance: one transaction aborts with 40001, its full callback is retried, both reservations succeed without losing a decrement, and final stock reflects exactly two committed operations. Separately verify a unique violation is not retried and earlier updates roll back. Simulate rollback failure and an uncertain COMMIT at the adapter boundary, checking both causes/discard behavior and absence of automatic replay. Keep simulations labeled; do not interrupt a real database to mimic an outage.
 

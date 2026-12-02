@@ -19,7 +19,7 @@ One short reminder for each of the **57 questions** in this section. Use the top
 - [Request and work completion](./16-framework-applications.md#t16-q08): **Client disconnection does not stop work or undo a commit.** Track the operation until it actually finishes; local response completion does not prove remote receipt.
 - [CRUD and public data](./16-framework-applications.md#t16-q09): **Share business rules between JSON and HTML entry points.** Check ownership in the service, select public fields and escape untrusted text for its HTML context.
 - [Identity, input and permissions](./16-framework-applications.md#t16-q10): **Authentication identifies, validation checks input, authorization permits an action.** A verifier outage is a server failure, not proof that a credential was wrong.
-- [Dependency injection](./16-framework-applications.md#t16-q11): **Create and connect components in one clear setup location.** Pass request-specific identity into operations instead of storing it in a shared singleton.
+- [Dependency injection](./16-framework-applications.md#t16-q11): **Inject dependencies; pass request identity per call.** Wire repositories → services → controllers in one setup location. Modules organize and expose components; permissions and transactions still need explicit implementation.
 - [Framework hooks](./16-framework-applications.md#t16-q12): **Choose a hook by when it runs and what it controls.** Request hooks and resource lifecycle hooks have different jobs; neither guarantees cleanup after a crash.
 - [Deployment readiness](./16-framework-applications.md#t16-q13): **Listening, liveness and readiness prove different things.** Reproducible builds, checked configuration, shared durable state where needed and bounded shutdown remain application responsibilities.
 
@@ -32,6 +32,33 @@ One short reminder for each of the **57 questions** in this section. Use the top
 - [Recovery and retry](./10-error-handling.md#t10-q05): **Request failure, service shutdown and alerting are separate decisions.** Retry only temporary, safely repeatable work within attempt and time budgets.
 - [Express error responses](./10-error-handling.md#t10-q06): **Final four-argument error middleware maps failures to safe responses.** Express 5 observes returned route promises; after headers are sent, delegate with `next(error)`.
 - [Transaction retry](./10-error-handling.md#t10-q07): **Retry the whole transaction only after a confirmed retryable abort.** Release the client before backoff; reconcile an unknown commit outcome instead of blindly replaying.
+
+## HTTP status quick reference
+
+Recognize the common statuses; look up uncommon ones rather than memorizing every code.
+
+| Family | Meaning |
+| :----- | :------ |
+| **2xx** | Success |
+| **3xx** | Redirection or cache validation |
+| **4xx** | Request or access-related problem |
+| **5xx** | Server-side failure |
+
+| Status | Reminder |
+| :----- | :------- |
+| **200 OK** | Request succeeded |
+| **201 Created** | Resource created |
+| **204 No Content** | Success with no response body |
+| **400 Bad Request** | Invalid request or input |
+| **401 Unauthorized** | Missing or invalid authentication credentials |
+| **403 Forbidden** | Operation is not permitted |
+| **404 Not Found** | Requested resource was not found |
+| **409 Conflict** | Conflict with current state, such as a stale version |
+| **429 Too Many Requests** | Request rate limit exceeded |
+| **500 Internal Server Error** | Unexpected server failure |
+| **503 Service Unavailable** | Service is currently unable to handle the request |
+
+**Node error codes are not HTTP statuses.** `ENOENT` indicates a missing filesystem path component; `ECONNRESET` indicates a reset connection. A network failure may produce no HTTP response at all. **A status or error code alone does not establish retry safety**: check whether the failure is temporary, repetition is safe, and attempt/time budgets remain.
 
 ## Testing
 
@@ -47,12 +74,60 @@ One short reminder for each of the **57 questions** in this section. Use the top
 ## Networking
 
 - [HTTP exchange layers](./08-networking.md#t08-q09): **Connection success, acceptable HTTP status and valid application data are separate checks.** `fetch()` can resolve for 404 or 500; read and validate the body too.
+  **Transport:** was the data transferred successfully? **Status:** what did the server report? **Payload:** is the response content valid for the application?
 - [TCP framing](./08-networking.md#t08-q01): **TCP preserves byte order, not application message boundaries.** Define framing, size and time limits; a timeout event alone does not close a socket.
 - [UDP datagrams](./08-networking.md#t08-q02): **UDP keeps datagram boundaries but does not guarantee arrival, order or uniqueness.** A successful send callback does not prove remote receipt or processing.
 - [HTTPS lifetime](./08-networking.md#t08-q03): **Verify the intended TLS identity and supervise the full body read.** Receiving headers is not completion; keep byte limits, deadlines and cleanup.
 - [DNS lookup](./08-networking.md#t08-q04): **`lookup()` follows OS rules; `resolve*()` asks for DNS records.** A naming answer proves neither reachability, permission nor certificate identity.
 - [Responsive HTTP interaction](./08-networking.md#t08-q10): **An in-page fetch can wait without freezing the page.** Prevent stale responses from overwriting newer UI state; cancellation cannot undo an already committed server action.
 - [Connection pooling](./08-networking.md#t08-q11): **A socket limit does not bound the waiting request queue.** Budget admission and the whole operation, consume or cancel bodies, and close the pool.
+
+### Abbreviations
+
+- API: Application Programming Interface.
+- ASCII: American Standard Code for Information Interchange.
+- CA: Certificate Authority.
+- CORS: Cross-Origin Resource Sharing.
+- CPU: Central Processing Unit.
+- CRUD: Create, Read, Update, Delete.
+- CSRF: Cross-Site Request Forgery.
+- DNS: Domain Name System.
+- DNSSEC: Domain Name System Security Extensions.
+- EOF: End of File — the end of the incoming stream in the TCP example.
+- HTML: HyperText Markup Language.
+- HTTP: Hypertext Transfer Protocol.
+- HTTPS: Hypertext Transfer Protocol Secure — HTTP over TLS.
+- ID: Identifier.
+- I/O: Input/Output — also written IO, as in Socket.IO.
+- IP: Internet Protocol; IPv4 and IPv6 are versions 4 and 6.
+- IPC: Inter-Process Communication.
+- JSON: JavaScript Object Notation.
+- mTLS: Mutual Transport Layer Security — both peers present certificates.
+- MTU: Maximum Transmission Unit.
+- OS: Operating System.
+- OWASP: Open Worldwide Application Security Project.
+- SAN: Subject Alternative Name — certificate identities.
+- SNI: Server Name Indication — the intended hostname in the TLS handshake.
+- SSE: Server-Sent Events.
+- SSL: Secure Sockets Layer — the older predecessor of TLS.
+- SSRF: Server-Side Request Forgery.
+- TCP: Transmission Control Protocol.
+- TLS: Transport Layer Security.
+- TTL: Time to Live — how long a DNS answer may be cached.
+- UDP: User Datagram Protocol.
+- UI: User Interface.
+- URL: Uniform Resource Locator.
+- UTF-8: Unicode Transformation Format, 8-bit encoding.
+- WSS: WebSocket Secure — WebSocket over TLS.
+- WWW: World Wide Web — also seen in the WWW-Authenticate header.
+
+DNS record names used in the lesson:
+
+- A: Address — an IPv4 address record.
+- AAAA: IPv6 address record (pronounced “quad A”).
+- MX: Mail Exchange.
+- SRV: Service.
+- TXT: Text.
 
 ## Development-tool workflows
 

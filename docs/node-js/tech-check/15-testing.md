@@ -181,7 +181,7 @@ Prefer `toBe` for identity/primitive results, `toEqual` for values, and `toStric
 Test the contract at its important boundaries, with explicit outcomes that a real defect can contradict.
 :::
 
-Practice — learner work still required: explain the threshold partitions, run the temporary `>=` → `>` mutation, observe the intended failure and restore the code. Acceptance: the correct implementation passes and the wrong boundary fails for the business reason.
+Practice: explain the threshold partitions, run the temporary `>=` → `>` mutation, observe the intended failure and restore the code. Acceptance: the correct implementation passes and the wrong boundary fails for the business reason.
 
 Official references: [Jest setup](https://jestjs.io/docs/30.0/getting-started), [matchers](https://jestjs.io/docs/30.0/using-matchers), [mock functions](https://jestjs.io/docs/30.0/mock-functions).
 
@@ -486,7 +486,7 @@ Common mistakes: mocking `req`/`res` and claiming full HTTP coverage; accepting 
 Use the real framework for framework claims, a real composition for integration claims, and an explicit lifecycle owner for every resource.
 :::
 
-Practice — learner work still required: run the suite and introduce a provider change that makes the numeric total a string. Acceptance: the actual-provider contract test fails for that break; restoring the contract passes. Exercise overload and recovery, inspect the coverage report without changing its source list, and explain all untested deployment/infrastructure boundaries.
+Practice: run the suite and introduce a provider change that makes the numeric total a string. Acceptance: the actual-provider contract test fails for that break; restoring the contract passes. Exercise overload and recovery, inspect the coverage report without changing its source list, and explain all untested deployment/infrastructure boundaries.
 
 Official references: [Supertest](https://github.com/forwardemail/supertest), [Express error ownership](https://expressjs.com/en/guide/error-handling/), [Jest coverage configuration](https://jestjs.io/docs/30.0/configuration), [Jest timer controls](https://jestjs.io/docs/30.0/timer-mocks).
 
@@ -660,7 +660,7 @@ Use `beforeAll` for genuinely shared immutable infrastructure and `beforeEach` f
 State what is real, isolate its data, and verify the interaction you would otherwise risk mocking away.
 :::
 
-Practice — learner work still required: introduce a catalog-format mismatch and observe the integration fail. Acceptance: fresh fixtures pass independently, malformed/missing data remains a failure, and no directory survives cleanup. Repeat the equivalent contract against your actual database adapter before claiming database integration coverage.
+Practice: introduce a catalog-format mismatch and observe the integration fail. Acceptance: fresh fixtures pass independently, malformed/missing data remains a failure, and no directory survives cleanup. Repeat the equivalent contract against your actual database adapter before claiming database integration coverage.
 
 Official references: [Jest lifecycle hooks](https://jestjs.io/docs/30.0/setup-teardown), [Node filesystem APIs](https://nodejs.org/download/release/v24.18.0/docs/api/fs.html), [node-postgres transaction ownership](https://node-postgres.com/features/transactions).
 
@@ -788,7 +788,7 @@ Schema checks do not automatically prove authorization, state transitions, trans
 Verify both sides of a boundary agreement; a convenient mock is not evidence that the provider satisfies its consumers.
 :::
 
-Practice — learner work still required: change the provider's total to a string and identify the failing contract. Acceptance: retain the consumer reader, later exercise it against the actual HTTP response, and explain which changes require consumer coordination.
+Practice: change the provider's total to a string and identify the failing contract. Acceptance: retain the consumer reader, later exercise it against the actual HTTP response, and explain which changes require consumer coordination.
 
 Official references: [Pact consumer-driven contracts](https://docs.pact.io/), [Jest assertions](https://jestjs.io/docs/30.0/expect).
 
@@ -1032,7 +1032,7 @@ Common mistakes: calling a mock-backed route “full production E2E”; checking
 A critical external journey needs real composition and reliable lifecycle ownership, with its infrastructure limits stated.
 :::
 
-Practice — learner work still required: change the child service's response field and observe the E2E failure. Acceptance: identify the broken boundary and demonstrate that the failed test still stops the process/removes its data. Add a real deployment-path smoke test separately before claiming proxy or browser coverage.
+Practice: change the child service's response field and observe the E2E failure. Acceptance: identify the broken boundary and demonstrate that the failed test still stops the process/removes its data. Add a real deployment-path smoke test separately before claiming proxy or browser coverage.
 
 Official references: [Jest async completion](https://jestjs.io/docs/30.0/asynchronous), [Node child lifecycle](https://nodejs.org/download/release/v24.18.0/docs/api/child_process.html), [Node HTTP server lifecycle](https://nodejs.org/download/release/v24.18.0/docs/api/http.html).
 
@@ -1146,7 +1146,7 @@ Common mistakes: counting import/setup failures as the intended red; asserting t
 Specify behavior with examples, verify the intended failure, then implement and refactor under that evidence.
 :::
 
-Practice — learner work still required: perform the skeleton → implementation → refactor sequence yourself. Acceptance: retain the intended failing run and green run, add an uncovered boundary, and explain the rule without referring to mocks or private functions.
+Practice: perform the skeleton → implementation → refactor sequence yourself. Acceptance: retain the intended failing run and green run, add an uncovered boundary, and explain the rule without referring to mocks or private functions.
 
 Official references: [Jest behavior grouping](https://jestjs.io/docs/30.0/api#describename-fn), [Cucumber BDD](https://cucumber.io/docs/bdd/), [Gherkin examples](https://cucumber.io/docs/gherkin/reference/).
 
@@ -1317,7 +1317,7 @@ Common mistakes: measuring only average latency; counting errors as throughput s
 A workload is useful only with defined outcomes, finite budgets, resource observations and an honest deployment boundary.
 :::
 
-Practice — learner work still required: run the bounded ramp, record configuration/raw counters, and explain why the graph changes. Acceptance: account for every attempt, identify overload separately from valid quotes, reduce traffic and verify recovery. Advanced sustained/spike/arrival-rate implementation is optional enrichment; introductory reasoning remains required.
+Practice: run the bounded ramp, record configuration/raw counters, and explain why the graph changes. Acceptance: account for every attempt, identify overload separately from valid quotes, reduce traffic and verify recovery. Advanced sustained/spike/arrival-rate implementation is optional enrichment; introductory reasoning remains required.
 
 Official references: [k6 test types](https://grafana.com/docs/k6/latest/testing-guides/test-types/), [open versus closed workload models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/), [Node measurements](https://nodejs.org/download/release/v24.18.0/docs/api/perf_hooks.html).
 
@@ -1424,7 +1424,7 @@ Common mistakes: benchmarking a different result; comparing cold and warm runs; 
 Correctness first; match the experiment to the question and report variability instead of presenting one timing as proof.
 :::
 
-Practice — learner work still required: compare equivalent implementations in repeated controlled runs, retaining raw samples and checksums. Acceptance: explain units, variation, scope and a justified regression budget; reject a faster incorrect implementation. Advanced CPU/heap profiling and long-running performance engineering remain optional enrichment here.
+Practice: compare equivalent implementations in repeated controlled runs, retaining raw samples and checksums. Acceptance: explain units, variation, scope and a justified regression budget; reject a faster incorrect implementation. Advanced CPU/heap profiling and long-running performance engineering remain optional enrichment here.
 
 Official references: [Node performance hooks](https://nodejs.org/download/release/v24.18.0/docs/api/perf_hooks.html), [CPU/memory measurements](https://nodejs.org/download/release/v24.18.0/docs/api/process.html), [Node profiling](https://nodejs.org/en/learn/getting-started/profiling).
 

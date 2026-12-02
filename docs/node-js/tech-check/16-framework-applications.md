@@ -242,7 +242,7 @@ Common mistakes: repeating the mount prefix inside every route; letting a generi
 Separate matching, input interpretation and permissions. Route ordering is observable behavior.
 :::
 
-Practice — learner work still required: mount marker controllers and test collection, item, stats, HEAD, unknown path and malformed input. Acceptance: demonstrate the reserved-path order bug, restore it, and explain which validations still belong elsewhere.
+Practice: mount marker controllers and test collection, item, stats, HEAD, unknown path and malformed input. Acceptance: demonstrate the reserved-path order bug, restore it, and explain which validations still belong elsewhere.
 
 Official references: [Express routing](https://expressjs.com/en/guide/routing/), [Express 5 migration](https://expressjs.com/en/guide/migrating-5/), [Nest controllers](https://docs.nestjs.com/controllers).
 
@@ -491,7 +491,7 @@ Common mistakes: forgetting both `next` and a response; placing a parser after i
 Compose policies in a deliberate order and give both the request and its reporting callbacks clear completion owners.
 :::
 
-Practice — learner work still required: record pipeline order, test a denied request before parsing, and confirm exactly one completion event for success. Acceptance: observer failure does not create a second response, and no path/token/body appears in its record. Add abort-specific evidence separately.
+Practice: record pipeline order, test a denied request before parsing, and confirm exactly one completion event for success. Acceptance: observer failure does not create a second response, and no path/token/body appears in its record. Add abort-specific evidence separately.
 
 Official references: [Express middleware](https://expressjs.com/en/guide/using-middleware/), [Nest request lifecycle](https://docs.nestjs.com/faq/request-lifecycle), [Nest middleware](https://docs.nestjs.com/middleware).
 
@@ -633,7 +633,7 @@ Common mistakes: SQL inside controllers; service methods accepting Express Reque
 Controllers translate protocols; services enforce use cases; repositories isolate persistence. Boundaries should keep changes local.
 :::
 
-Practice — learner work still required: test controller responses and exact service inputs, including duplicated/invalid limits. Acceptance: Location/status/body are intentional, 204 is empty, and service calls contain plain values plus trusted actor context, not req/res.
+Practice: test controller responses and exact service inputs, including duplicated/invalid limits. Acceptance: Location/status/body are intentional, 204 is empty, and service calls contain plain values plus trusted actor context, not req/res.
 
 Official references: [Express response API](https://expressjs.com/en/5x/api/response/), [Nest controllers](https://docs.nestjs.com/controllers), [Nest providers](https://docs.nestjs.com/providers).
 
@@ -742,7 +742,7 @@ Common mistakes: returning 200 before required work completes; releasing admissi
 Own transport and business lifetimes separately, then connect cancellation only where the operation's contract supports it.
 :::
 
-Practice — learner work still required: hold service work behind an event-controlled gate, disconnect a client, and verify that admission stays occupied until work settles. Acceptance: no early slot release, no second response, cleanup after both success/rejection, and an explicit policy for durable work. The Testing chapter's gate/recovery test is a starting point, not proof of every disconnect case.
+Practice: hold service work behind an event-controlled gate, disconnect a client, and verify that admission stays occupied until work settles. Acceptance: no early slot release, no second response, cleanup after both success/rejection, and an explicit policy for durable work. The Testing chapter's gate/recovery test is a starting point, not proof of every disconnect case.
 
 Official references: [Node HTTP response lifecycle](https://nodejs.org/download/release/v24.18.0/docs/api/http.html), [Nest request lifecycle](https://docs.nestjs.com/faq/request-lifecycle), [Nest interceptors](https://docs.nestjs.com/interceptors).
 
@@ -941,7 +941,7 @@ Nest uses `@Post`, `@Get`, `@Patch` and `@Delete` for the same HTTP responsibili
 Share use cases between representations, and keep validation, ownership, concurrency and output encoding explicit at their proper boundaries.
 :::
 
-**Practice — learner work still required:** create/list/read/update/delete a product, race two version 1 updates, and render a name containing HTML. Acceptance: one concurrent edit conflicts, other owners cannot read/edit, invalid owner/price fields fail, 204 stays empty and the page escapes the name. Reproduce persistence/concurrency against a real database before claiming shared-store guarantees.
+**Practice:** create/list/read/update/delete a product, race two version 1 updates, and render a name containing HTML. Acceptance: one concurrent edit conflicts, other owners cannot read/edit, invalid owner/price fields fail, 204 stays empty and the page escapes the name. Reproduce persistence/concurrency against a real database before claiming shared-store guarantees.
 
 **Official references:** [Express routing](https://expressjs.com/en/guide/routing/), [Express template engines](https://expressjs.com/en/guide/using-template-engines/), [EJS escaping tags](https://ejs.co/), [Nest controllers](https://docs.nestjs.com/controllers).
 
@@ -1091,7 +1091,7 @@ The runnable companion uses a real guard and explicit parsing pipes with a tiny 
 Only a trusted verifier establishes actor context; the use case still checks permissions, and a separate boundary controls public failures.
 :::
 
-**Practice — learner work still required:** run valid, missing, unknown and read-only credentials; attempt cross-owner access and mass assignment. Acceptance: denied/invalid requests do not mutate storage, verifier outage returns safe 500, and no response/observer record contains a credential or private diagnostic. Replace the fixture with your actual reviewed authentication adapter before production use.
+**Practice:** run valid, missing, unknown and read-only credentials; attempt cross-owner access and mass assignment. Acceptance: denied/invalid requests do not mutate storage, verifier outage returns safe 500, and no response/observer record contains a credential or private diagnostic. Replace the fixture with your actual reviewed authentication adapter before production use.
 
 **Official references:** [Express error handling](https://expressjs.com/en/guide/error-handling/), [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [Nest guards](https://docs.nestjs.com/guards), [Nest validation](https://docs.nestjs.com/techniques/validation), [Nest filters](https://docs.nestjs.com/exception-filters).
 
@@ -1310,7 +1310,7 @@ The companion uses Nest 11.1.6's Express adapter, not a Fastify portability clai
 Make dependency direction and lifetime explicit; framework conventions do not replace business contracts.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required:**</span> create two service/app contexts and prove their state/provider instances are separate. Acceptance: no shared actor state, deliberate module visibility, and real-adapter tests distinguished from overrides.
+<span class="notes-section-label">**Practice:**</span> create two service/app contexts and prove their state/provider instances are separate. Acceptance: no shared actor state, deliberate module visibility, and real-adapter tests distinguished from overrides.
 
 <span class="notes-section-label">**Official references:**</span> [Nest modules](https://docs.nestjs.com/modules), [providers](https://docs.nestjs.com/providers), [scopes](https://docs.nestjs.com/fundamentals/injection-scopes), [TypeScript metadata](https://www.typescriptlang.org/tsconfig/emitDecoratorMetadata.html).
 
@@ -1405,7 +1405,7 @@ If startup acquires a pool and a later step fails, the composition owner must cl
 Use framework hooks as well-placed entry points into explicit owners, not as a replacement for lifecycle design.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required:**</span> observe initialization and explicit-close hooks once per app, test interceptor settlement on success/rejection, and inject a failing resource initialization into an owned composition fixture. Acceptance: partial startup is cleaned up, close is idempotent/bounded, and crash recovery assumptions are stated. Advanced framework internals remain optional enrichment.
+<span class="notes-section-label">**Practice:**</span> observe initialization and explicit-close hooks once per app, test interceptor settlement on success/rejection, and inject a failing resource initialization into an owned composition fixture. Acceptance: partial startup is cleaned up, close is idempotent/bounded, and crash recovery assumptions are stated. Advanced framework internals remain optional enrichment.
 
 <span class="notes-section-label">**Official references:**</span> [Nest lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events), [request lifecycle](https://docs.nestjs.com/faq/request-lifecycle), [interceptors](https://docs.nestjs.com/interceptors), [RxJS finalize](https://rxjs.dev/api/operators/finalize).
 
@@ -1584,7 +1584,7 @@ Build TypeScript and ship the emitted application plus required assets/dependenc
 Deployment is the complete runtime/lifecycle contract around the framework, not just a successful listen call.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required:**</span> start the owned executable, verify health versus protected API behavior, provoke an occupied-port startup failure and stop it cleanly. Acceptance: startup fails without claiming readiness, assets are present, shutdown releases resources, and replica/persistence limits are explained. Full cloud/CI/migration operations remain in their dedicated topics.
+<span class="notes-section-label">**Practice:**</span> start the owned executable, verify health versus protected API behavior, provoke an occupied-port startup failure and stop it cleanly. Acceptance: startup fails without claiming readiness, assets are present, shutdown releases resources, and replica/persistence limits are explained. Full cloud/CI/migration operations remain in their dedicated topics.
 
 <span class="notes-section-label">**Official references:**</span> [Express production practices](https://expressjs.com/en/advanced/best-practice-performance.html), [proxy trust](https://expressjs.com/en/guide/behind-proxies.html), [Node HTTP shutdown](https://nodejs.org/download/release/v24.18.0/docs/api/http.html), [Nest lifecycle](https://docs.nestjs.com/fundamentals/lifecycle-events).
 

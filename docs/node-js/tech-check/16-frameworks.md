@@ -194,7 +194,7 @@ Both services can use Node and Express. The JSON service might call `res.json(pr
 A framework provides HTTP mechanics; your application still owns its contracts, business rules and dependencies.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 For a product lookup, write a responsibility map covering transport, business rules, storage and presentation. Acceptance: explain where input validation belongs, which pieces could survive an Express-to-another-framework migration, and why returning JSON alone does not prove REST conformance.
 
@@ -286,7 +286,7 @@ Database latency, synchronous CPU work and excessive payloads often dominate an 
 Choose for requirements and maintainability, then measure. Learning one stack deeply is more useful than collecting framework names.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Write a one-page decision record for the scenario. Acceptance: compare Express with one alternative, name two constraints and one measurable success criterion, and explain the cost and rollback approach for a migration. Keeping Express is a valid conclusion.
 
@@ -480,7 +480,7 @@ The shutdown owner stops accepting new connections and allows active ordinary HT
 Build the app without side effects; let the entry point own startup, the listening socket and bounded shutdown.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Run two servers on the same port. Acceptance: the second exits unsuccessfully without claiming readiness; the first still responds. Import `app.mjs` without running `server.mjs` and verify that the process exits without opening a port. Stop the running service and confirm it releases its socket.
 
@@ -605,7 +605,7 @@ If startup later opens a database and HTTP binding fails, startup must close the
 Parse configuration once, reject invalid values before opening resources, and pass explicit values and capabilities to the application.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Check defaults and valid custom settings, then try `PORT=''`, `PORT=0`, `PORT=65536`, `PORT=3.5`, `PORT=3000x` and a label containing spaces. Acceptance: invalid settings fail before listening; valid settings produce the expected health JSON; changing one app instance's label does not change another. Do not print any real secrets.
 

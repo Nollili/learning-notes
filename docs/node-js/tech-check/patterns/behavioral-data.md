@@ -140,7 +140,7 @@ Is JSON.parse an Interpreter for this domain? It parses JSON syntax; this filter
 Interpreter represents a grammar and defines how its expressions are evaluated.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a bounded any expression. Acceptance: validate every child before evaluation, preserve depth/node limits, reject unknown fields/operators and document empty-expression semantics.
 
@@ -278,7 +278,7 @@ Does early break undo values already processed? No. Traversal cleanup and rollba
 Iterator provides sequential traversal without exposing a collection’s representation.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Adapt the example to an async paged reader with cancellation. Acceptance: normal exhaustion, early break, read error, never-started iterator, close error policy and no overlapping/unbounded page requests.
 
@@ -399,7 +399,7 @@ Is Memento the same as event sourcing? No. A snapshot captures state; an event l
 Memento lets an originator capture/restores its state through snapshots held by a caretaker.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add redo behavior and document branching after a new edit. Acceptance: bounded past/future history, no-op policy, foreign-token rejection, snapshot isolation and no claim that restoring text rolls back a server write.
 
@@ -527,7 +527,7 @@ Why not just put evaluate and format methods on nodes? That is often simpler for
 Visitor separates operations from a stable family of node types.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a node-count visitor without editing Literal/Add, then introduce Multiply and update every visitor. Acceptance: shared structure tests, incomplete-visitor failure, bounded depth and a clear explanation of the extension trade-off.
 

@@ -120,7 +120,7 @@ Is every middleware list this exact pattern? It may resemble a chain, but first-
 Chain of Responsibility passes a request through candidate handlers.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add an authorized cache handler before the fallback. Acceptance: correct order, miss delegation, malformed result rejection, denied request never falling through and a documented cache ownership/freshness policy.
 
@@ -242,7 +242,7 @@ Can a command be plain data? Yes. A type/payload envelope plus a handler can rep
 Command represents an operation so an invoker can trigger it without knowing its receiver’s details.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Put two commands behind a tiny invoker and add undo history bounds. Acceptance: execute/undo order, no-op/failed command policy, stale-version conflict and a clear distinction between local history and durable retries.
 
@@ -377,7 +377,7 @@ Does busy=false mean no remote effects remain? Only under the collaborators’ p
 Mediator centralizes a set of collaborating peers so they need not call one another directly.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add an explicit saved-but-refresh-failed result policy and retry only the refresh. Acceptance: no duplicate save, busy reset on each failure, peers remain independent and one rejected global-event-bus alternative explained.
 
@@ -497,7 +497,7 @@ Can the context choose its state object internally? Yes. Encapsulation of transi
 State delegates behavior according to the current lifecycle state and permitted transitions.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add an archived-to-draft recovery action with an explicit permission/version contract. Acceptance: invalid transitions leave state unchanged, snapshots are isolated and the server remains the authoritative transition owner.
 
@@ -624,7 +624,7 @@ How is this different from Strategy? Template Method varies steps through an inh
 Template Method fixes a workflow skeleton and lets subclasses provide selected steps.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a delimiter-based parser with a bounded escaping contract. Acceptance: invalid input never reaches save, failures remain observable and shared workflow tests run against every subclass.
 

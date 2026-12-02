@@ -117,7 +117,7 @@ Can a Bridge be introduced during refactoring? Yes; the distinction from Adapter
 Bridge separates an abstraction from its implementation so both can evolve independently.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a third encoder without editing Brief/Detail, then another report abstraction without editing encoders. Acceptance: shared output/error tests and a reasoned comparison with four concrete combined classes.
 
@@ -240,7 +240,7 @@ Does Composite require every leaf to support addChild? No. Uniform domain operat
 Composite represents a part-whole tree so callers can apply the same operation to leaves and groups.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a discount-bundle type with a defined bounded price contract. Acceptance: nested/empty/repeated components, depth/node-budget failure and immutable child ownership; document whether repeated references mean repeated charges.
 
@@ -355,7 +355,7 @@ How is this different from Adapter? The facade simplifies a multi-collaborator u
 A Facade offers a focused entry point to a subsystem.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add a second independent preview use case. Acceptance: keep DTOs small, test missing/dependency failure, preserve permissions and explain the transaction design before adding a side effect.
 
@@ -458,7 +458,7 @@ How does Flyweight differ from Singleton? Flyweight can maintain many shared ins
 Flyweight shares reusable intrinsic state while callers supply changing extrinsic context.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Compare many badge instances using copied versus shared descriptors. Acceptance: no retained text/principal, immutable intrinsic state, explicit maximum keys and measured memory results before claiming a benefit.
 
@@ -578,7 +578,7 @@ Is hiding a button equivalent to this protection proxy? No. Every protected serv
 A Proxy stands in for another capability to control access, loading or remote interaction.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Add revocation and cross-resource tests around a real trusted identity source. Acceptance: denied calls never reach storage, policy outages fail closed, errors remain distinguishable and no global principal/cache leaks between users.
 

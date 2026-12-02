@@ -551,7 +551,7 @@ For an image transform where the caller gives up its original bytes, transfer ca
 Copy for independence, transfer for explicit ownership handoff, and share only under a protocol you can explain and test.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Predict and reproduce all three rows, including alias detachment.
 - [ ] Send a subview of a larger allocation and explain the backing-store risk; replace it with an exact dedicated copy.
@@ -841,7 +841,7 @@ Creating unlimited workers, accepting an unbounded queue, sharing mutable input,
 Bound accepted work, retain physical ownership after caller cancellation, and distinguish drained shutdown from forced cleanup.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Reproduce overload and FIFO results; mutate the submitted array and verify the admitted snapshot remains independent.
 - [ ] Cancel queued and assigned tasks separately; verify abort-listener cleanup and physical occupancy until the assigned work returns.
@@ -995,7 +995,7 @@ Storing login sessions only in each worker, using an unbounded worker count, rep
 Cluster shares a service endpoint; application state, capacity and lifecycle remain explicitly owned.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Observe distinct worker PIDs and separate counts through the shared endpoint; avoid asserting a universal request-distribution ratio.
 - [ ] Stop the primary and verify every owned worker exits. Provoke one worker loss and explain the fail-closed policy before designing bounded replacement.
@@ -1163,7 +1163,7 @@ Resolving the whole session on its first job, confusing channel disconnection wi
 A forked process is an owned resource, not merely a promise that happens to return a value.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Reproduce repeated results, busy rejection, shared child PID and final clean close.
 - [ ] Provoke module-load failure, a child throw, missing result and a child that replies but never handles stop. Observe actual closure in every case.
@@ -1384,7 +1384,7 @@ Do not treat `send` returning true or its callback running as a job result. Do n
 Correlate application outcomes, bound producers independently, and wait for the resource owner’s terminal protocol.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 - [ ] Verify busy rejection and invalid input without creating an application queue.
 - [ ] Inject wrong/duplicate replies and clean exit without a reply; assert that another task cannot receive that result.

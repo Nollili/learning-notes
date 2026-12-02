@@ -313,7 +313,7 @@ Changing only an editor setting leaves CI unchanged. Running from the wrong pack
 Prove the rule, file scope and failure reason before calling a lint-policy change complete.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Reproduce the loose-equality failure and repair; add an unused declaration and verify a separate failure. Acceptance: retain effective config, rule names, command status, source diff and passing rerun. Explain a defect the selected rules cannot detect.
 
@@ -422,7 +422,7 @@ A formatter is not a compiler, security scanner or schema validator. `printWidth
 Give each check one clear purpose and prove its failure independently.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Introduce formatting drift, observe check failure, format only the intended files and verify idempotence. Then introduce a behavioral defect that formatting accepts. Acceptance: record which gate detects each defect, preserve useful configuration and explain any excluded/generated paths.
 
@@ -524,7 +524,7 @@ A broad upgrade to fix one file-matching error adds unrelated uncertainty. Delet
 Treat workflow configuration as code: small diff, effective-setting evidence, negative control and a passing rerun.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Make one scoped lint/format/typecheck setting change. Acceptance: state the original symptom, show effective settings and the intended failure, repair without suppressing its contract, run all applicable gates and verify the emitted artifact. Record commands that did not run after an earlier failure.
 
@@ -634,7 +634,7 @@ A successful symbol rename is not proof every runtime/configuration reference ch
 Follow the actual call path, inspect a bounded case and verify the repair outside the debugger too.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Navigate to the implementation, preview a coordinated rename, run the gates, then pause a controlled call and record safe arguments/call stack/result. Introduce a subtraction defect and use a conditional breakpoint to explain it, repair it and rerun tests without the debugger. Acceptance: correct process/source, intentional breakpoint, no secret capture, safe shutdown and actual IDE evidence. Compiled/source-map or remote workflows need their own checks before claiming them.
 

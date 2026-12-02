@@ -195,7 +195,7 @@ If there is no response, identify DNS, connect, TLS or cancellation failure befo
 Debug an HTTP exchange in layers: transport, method/target, status, headers, body completion, then application meaning.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Run the fixture and retain a redacted comparison of all five responses. Then make an owned endpoint return status 200 with malformed JSON and another return an HTML error. Acceptance: distinguish HTTP failure from decoding/schema failure; explain empty HEAD/204 bodies, `Allow`, JSON media types and byte lengths; close all servers and connections. Inspect one browser exchange separately before claiming developer-tools practice.
 
@@ -1341,7 +1341,7 @@ If Network shows a failed OPTIONS, inspect allowed origin/method/headers before 
 Separate the HTTP exchange, browser security policy and UI lifetime; each has its own success and failure conditions.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Run the two-origin lab. Test every selector value, cancel while Loading, and trigger two rapid loads. Acceptance: inspect real preflight/GET behavior, reject malformed/error responses, never overwrite newer output and close both servers. Separately inspect a real cookie-authenticated flow with redacted evidence; explain SameSite/CORS/CSRF boundaries without claiming the public fixture tested them.
 
@@ -1500,7 +1500,7 @@ Creating one agent per request prevents meaningful reuse. Increasing maxSockets 
 Pool connections deliberately, bound work separately, and supervise every request until its body and cleanup settle.
 :::
 
-<span class="notes-section-label">**Practice — learner work still required**</span>
+<span class="notes-section-label">**Practice**</span>
 
 Use a controlled server that counts accepted sockets. Verify two sequential reads reuse one socket. Hold one response, queue another with a short deadline and reject a third at admission; then release the hold and demonstrate recovery. Test headers-then-stall, oversized/non-200/truncated bodies and close during active work. Acceptance: every promise settles, no owned socket/timer remains, and socket capacity is distinguished from queue/admission. Repeat under the actual TLS/proxy topology before claiming deployment behavior.
 
