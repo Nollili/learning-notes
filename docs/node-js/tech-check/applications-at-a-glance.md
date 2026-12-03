@@ -4,7 +4,7 @@ outline: [2, 2]
 
 # Building Node.js Applications at a glance
 
-One short reminder for each of the **57 questions** in this section. Use the topic links to return to the full answers and diagrams.
+One short reminder for each of the **57 questions** in this section, plus the event-loop walkthrough. Use the topic links to return to the full answers and diagrams.
 
 ## Express and NestJS
 
@@ -144,12 +144,17 @@ DNS record names used in the lesson:
 
 ## Events and the event loop
 
+- [V8 and the call stack](./06-events-and-event-loop.md#call-stack-what-is-running-now): **V8 runs JavaScript; the call stack follows last in, first out (LIFO).** Current synchronous code finishes before a queued callback can run.
+- [Native handoff](./06-events-and-event-loop.md#node-→-libuv-→-callback): **Node APIs start native work; V8 later executes the JavaScript callback.** Node retains the callback reference; libuv's workers do not execute your JavaScript.
+- [Timer versus file read](./06-events-and-event-loop.md#why-can-a-timer-and-file-read-finish-in-either-order): **Starting first does not mean finishing first.** A top-level timer and file read can log in either order; a timer's minimum delay makes it eligible, not automatically next.
+- [I/O polling](./06-events-and-event-loop.md#what-is-i-o-polling-and-why-can-readfile-log-last): **Poll handles ready I/O; it does not wait for every requested operation to finish.** A file read has intermediate steps, so an immediate can run before its final callback is ready.
+- [Check Queue](./06-events-and-event-loop.md#check-queue): **An immediate registered inside a file callback must wait for that callback to run first.** Immediates preserve their registration order, but next-tick and microtask callbacks can run between them.
 - [EventEmitter delivery](./06-events-and-event-loop.md#t06-q01): **`emit()` calls listeners synchronously in registration order and returns whether listeners existed.** Own subscription cleanup, error events and async listener rejections separately.
 - [Waiting for events](./06-events-and-event-loop.md#t06-q02): **Register every required wait before starting a producer that may emit immediately.** Observe rejections and cancel unused waits; emitters do not replay past events.
 - [Event-loop phases](./06-events-and-event-loop.md#t06-q03): **Scheduling context determines timer and immediate order.** An immediate scheduled inside the shown I/O callback beats its timer; do not generalize that to program startup.
-- [Ticks and microtasks](./06-events-and-event-loop.md#t06-q04): **After an ordinary callback, next ticks precede standard microtasks.** Top-level ESM runs in another context; record module mode before predicting the sequence.
+- [Ticks and microtasks](./06-events-and-event-loop.md#t06-q04): **After an ordinary callback, run waiting next ticks, then standard microtasks.** Inner callbacks are registered only when their enclosing code runs; top-level ESM has different ordering.
 - [Native async mechanisms](./06-events-and-event-loop.md#t06-q05): **Sockets commonly use OS notifications; many other APIs use libuv's native pool.** JavaScript completion still runs on its JS thread; `worker_threads` is a separate mechanism.
-- [Signal shutdown](./06-events-and-event-loop.md#t06-q06): **Start shutdown once, stop admission, drain within limits and close resources.** Signal handlers replace default behavior; blocked JavaScript cannot enforce its own deadline reliably.
+- [Signal shutdown](./06-events-and-event-loop.md#t06-q06): **Start shutdown once, stop admission, drain within limits and close resources.** `SIGINT`: interrupt (`Ctrl+C`); `SIGTERM`: shutdown request; `SIGKILL`: forced kill (no handler or cleanup). Signal handlers replace default behavior; blocked JavaScript cannot enforce its own deadline reliably.
 - [Loop measurements](./06-events-and-event-loop.md#t06-q07): **Delay measures lateness; utilization compares active and idle loop time.** Convert delay nanoseconds to milliseconds and compare interval measurements with CPU and dependency evidence.
 - [Starvation and fairness](./06-events-and-event-loop.md#t06-q08): **Repeated resolved-promise awaits can still starve I/O.** Bounded CPU chunks with awaited immediates give the loop opportunities; sustained CPU work may need a worker pool.
 

@@ -668,7 +668,7 @@ Resolver.cancel can cancel outstanding queries on that resolver, not arbitrary l
 Choose the resolution contract deliberately and validate the actual connection/security outcome separately.
 :::
 
-## practice — learner work remains required {#b15-practice--learner-work-remains-required}
+## practice  {#b15-practice--learner-work-remains-required}
 
 - [ ] Test TCP greeting split/coalesced writes, EOF, oversize, refused connection and a connected peer that stalls. Close listener and every accepted/client socket.
 - [ ] Run the UDP fixture on loopback and test cancellation without a datagram. Explain send callback versus remote receipt and IPv4/IPv6 exposure limits.

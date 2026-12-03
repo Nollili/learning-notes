@@ -414,7 +414,7 @@ Avoid collecting an entire environment dump for one configuration bug.
 Use OS facts as scoped diagnostic inputs, then choose capacity from the workload and deployment budget.
 :::
 
-## practice — learner work remains required {#b12-practice--learner-work-remains-required}
+## practice  {#b12-practice--learner-work-remains-required}
 
 - [ ] Capture the console fixture's two descriptors independently; assert JSON result shape, diagnostic content and successful exit after console.assert. Replace assert with a real failing validation and show the changed outcome.
 - [ ] Implement both callback and promise round-trips in an owned temporary directory. Assert Unicode byte/code-unit counts, missing-parent errors, exclusive-create EEXIST and retained original content; clean up on every path.
@@ -819,7 +819,7 @@ For file URLs, pathname remains URL-encoded and has platform-specific rooting ru
 Parse structure, encode component data once and authorize the resulting meaning separately.
 :::
 
-## practice — learner work remains required {#b13-practice--learner-work-remains-required}
+## practice  {#b13-practice--learner-work-remains-required}
 
 - [ ] Prove Buffer view/copy mutations and exact ArrayBuffer offsets; test endian/range cases without exposing unsafe memory.
 - [ ] Decode valid UTF-8 at every possible byte split and compare to the original, then test truncated/malformed input with tolerant and fatal decoding including final flush.

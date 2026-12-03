@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="925" viewBox="0 0 820 925" role="img" aria-labelledby="title desc"><title id="title">Execution order at a callback checkpoint</title><desc id="desc">Run one eligible callback, let it return, drain next ticks and microtasks, then consider another callback. This can happen within the same phase.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#BDD3EE"/></marker></defs><rect width="100%" height="100%" rx="16" fill="#303030"/>
+<text x="410" y="42" font-family="Arial, sans-serif" font-size="25" fill="#E8DCE2" text-anchor="middle">Execution order — one callback at a time</text>
+<rect x="55" y="85" width="710" height="100" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="410.0" y="115" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">1. Current synchronous JavaScript runs</text>
+<text x="410.0" y="143" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Finish its nested function calls; return control to Node.</text>
+<path d="M410 185 L410 217" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="222" width="710" height="100" rx="12" fill="#3D3847" stroke="#C6B9DD"/>
+<text x="410.0" y="252" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">2. Process next-tick callbacks</text>
+<text x="410.0" y="280" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Node drains process.nextTick work.</text>
+<path d="M410 322 L410 354" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="359" width="710" height="100" rx="12" fill="#3D3847" stroke="#C6B9DD"/>
+<text x="410.0" y="389" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">3. Process standard microtasks</text>
+<text x="410.0" y="417" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">V8 runs ready promise handlers and queueMicrotask work.</text>
+<path d="M410 459 L410 491" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="496" width="710" height="100" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="410.0" y="526" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">4. Event loop reaches an eligible callback</text>
+<text x="410.0" y="554" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">It may be I/O, an immediate, a close callback or a due timer.</text>
+<path d="M410 596 L410 628" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="633" width="710" height="100" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="410.0" y="663" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">5. V8 executes that JavaScript callback</text>
+<text x="410.0" y="691" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Let it finish; then return to the checkpoint at step 2.</text>
+<text x="410" y="812" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Steps 2–3 describe an ordinary Node callback boundary.</text>
+<text x="410" y="839" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Repeat checkpoint work as needed before returning to the loop.</text>
+<text x="410" y="866" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Already-running microtasks are not interrupted by nextTick.</text>
+<text x="410" y="893" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Top-level ESM ordering differs; phases need not drain all work.</text>
+</svg>

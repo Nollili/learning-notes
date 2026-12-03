@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="940" viewBox="0 0 1000 940" role="img" aria-labelledby="title desc"><title id="title">The repeating event-loop cycle</title><desc id="desc">Clockwise: pending callbacks, idle and prepare, poll, check, close callbacks, timers. Checkpoints run between JavaScript callbacks, outside these phase boxes.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#BDD3EE"/></marker></defs><rect width="100%" height="100%" rx="16" fill="#303030"/>
+<text x="500" y="40" font-family="Arial, sans-serif" font-size="27" fill="#E8DCE2" text-anchor="middle">The event-loop cycle — modern Node.js</text>
+<path d="M591.9753409628843 181.3554595004875 L689.4829152670584 273.6445404995125" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M781.4582562299427 370.0 L781.4582562299427 550.0" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M689.4829152670584 646.3554595004875 L591.9753409628843 738.6445404995125" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M408.0246590371157 738.6445404995125 L310.51708473294167 646.3554595004875" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M218.54174377005742 550.0 L218.54174377005742 370.0" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M310.5170847329417 273.6445404995125 L408.0246590371157 181.3554595004875" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="365.0" y="102.0" width="270" height="96" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="500.0" y="132.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Pending callbacks</text>
+<text x="500.0" y="158.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Selected deferred I/O</text>
+<rect x="646.4582562299427" y="257.0" width="270" height="96" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="781.4582562299427" y="287.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Idle / prepare</text>
+<text x="781.4582562299427" y="313.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Runtime internals</text>
+<rect x="646.4582562299427" y="567.0" width="270" height="96" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="781.4582562299427" y="597.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Poll</text>
+<text x="781.4582562299427" y="623.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">I/O notifications / callbacks</text>
+<rect x="365.0" y="722.0" width="270" height="96" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="500.0" y="752.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Check</text>
+<text x="500.0" y="778.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">setImmediate callbacks</text>
+<rect x="83.5417437700574" y="567.0" width="270" height="96" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="218.5417437700574" y="597.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Close callbacks</text>
+<text x="218.5417437700574" y="623.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Selected close notifications</text>
+<rect x="83.54174377005745" y="257.0" width="270" height="96" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="218.54174377005745" y="287.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Timers</text>
+<text x="218.54174377005745" y="313.0" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Due timeout / interval callbacks</text>
+<rect x="330" y="365" width="340" height="185" rx="12" fill="#3D3847" stroke="#C6B9DD"/>
+<text x="500.0" y="395" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Between JS callbacks:</text>
+<text x="500.0" y="423" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Node next-tick queue</text>
+<text x="500.0" y="451" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">then V8 microtask queue</text>
+<text x="500.0" y="479" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Ordinary callback context</text>
+<text x="500" y="845" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">The ring shows phases, not six identical FIFO queues.</text>
+<text x="500" y="872" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">No fixed first box; an initial timer pass can occur before the cycle.</text>
+<text x="500" y="899" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">ESM and nested microtask ordering: see the explanation below.</text>
+</svg>

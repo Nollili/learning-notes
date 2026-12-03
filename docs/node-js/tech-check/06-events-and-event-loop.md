@@ -6,13 +6,239 @@ outline: [2, 3]
 
 This chapter covers event-driven contracts, EventEmitter, waiting for events and scheduling order. Standalone examples use Node.js 24.18.0, with explicit `.mjs`/`.cjs` filenames. It also covers OS event handling, libuv boundaries and measured diagnosis, completing the five supplied subtopics as study material. See the [course event-loop explanation](../module-01-nodejs-foundations.md#_8-event-loop-deep-dive) for additional context.
 
-<span class="notes-section-label">**First pass:**</span> Start with [one listener](#t06-q01) and [one event wait](#t06-q02). Register, emit, predict the output, then remove the listener. Next explain why a long synchronous handler blocks other callbacks. Return to exact microtask ordering, libuv mechanisms, utilization measurements and starvation experiments after your HTTP app works.
+<span class="notes-section-label">**First pass:**</span> Start with [how the event loop works](#how-the-event-loop-works-the-big-picture), then [one listener](#t06-q01) and [one event wait](#t06-q02). Register, emit, predict the output, then remove the listener. Next explain why a long synchronous handler blocks other callbacks. Return to exact microtask ordering, libuv mechanisms, utilization measurements and starvation experiments after your HTTP app works.
 
 **Learn the small example before expanding the complete version.** The expandable sections retain the deeper explanations and original labs for a second reading. Common mistakes, examiner follow-ups and key takeaways stay visible outside them.
 
+## How the event loop works: the big picture
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**V8 runs JavaScript; libuv provides the native event loop.** Node connects them. JavaScript runs one callback at a time on its thread; supported native work can progress while JavaScript continues.
+
+**Current synchronous code finishes before a queued callback runs.** Node then runs waiting next-tick and microtask callbacks before continuing with eligible event-loop callbacks.
+
+</div>
+
+### Call stack: what is running now?
+
+| Part | Job |
+| --- | --- |
+| V8 | Executes JavaScript and manages its memory. |
+| Call stack | Tracks active function calls: **last in, first out (LIFO)**. Calling adds an entry; returning removes it. |
+| Memory heap | Stores objects and functions; it is not a callback queue. |
+| Node APIs | Connect JavaScript to native features such as files and timers. |
+| libuv | Provides the native loop, OS I/O integration and a worker pool. |
+
+Save as `stack-trace.cjs` and run `node stack-trace.cjs`:
+
+```js
+function inner() {
+  console.log('inner');
+  setTimeout(() => console.log('timer'), 0);
+}
+function outer() {
+  inner();
+  console.log('outer continues');
+}
+outer();
+console.log('module finishes');
+// Output: inner → outer continues → module finishes → timer
+```
+
+The stack grows `module → outer → inner`, then unwinds. `setTimeout` registers work with Node and returns. Its callback runs later, after those calls have returned. **The stack records calls; Node APIs start the native handoff.**
+
+### Node → libuv → callback
+
+![Call-stack snapshots and the handoff from Node to libuv, then back to V8.](/images/node-js/event-loop/stack-and-handoff.svg)
+
+For a file read, Node keeps your callback reference and submits native requests to libuv. File work commonly uses libuv's worker pool; sockets commonly use OS notifications. When the result is available, Node invokes your callback through V8. **Native workers do not execute your JavaScript callback.**
+
+Save as `file-handoff.cjs` and run `node file-handoff.cjs`:
+
+```js
+const { readFile } = require('node:fs');
+console.log('before request');
+readFile(__filename, (error, data) => {
+  if (error) throw error;
+  console.log('callback: file received', data.length > 0);
+});
+console.log('request started; JavaScript continues');
+// Output: before request
+//         request started; JavaScript continues
+//         callback: file received true
+```
+
+The second log means the request was started, not completed. The callback must wait for current JavaScript to finish, even if the native result is already ready.
+
+### Event-loop phases: your original diagram
+
+[Watch the event-loop playlist](https://youtube.com/playlist?list=PLC3y8-rFHvwj1_l8acs_lBi3a0HNb3bAN&si=h2iI7gRu7RNXoEkG)
+
+![Original supplied event-loop diagram showing timers, I/O, check, close, next-tick and promise callbacks.](/images/node-js/event-loop/original-event-loop.png)
+
+<span class="notes-section-label">**Execution order — following the diagram**</span>
+
+Here is the slide's simplified walkthrough. After an ordinary Node callback returns, run waiting `process.nextTick()` callbacks first, then standard microtasks: promise handlers, `queueMicrotask()` callbacks and ready `await` continuations.
+
+1. Run waiting next-tick callbacks, then microtask callbacks, before continuing with event-loop callbacks.
+2. Run eligible timer callbacks (`setTimeout` / `setInterval`).
+3. As timer callbacks return, run waiting next-tick callbacks, then microtask callbacks.
+4. Run ready I/O callbacks.
+5. As I/O callbacks return, run waiting next-tick callbacks, then microtask callbacks.
+6. Run eligible check callbacks (`setImmediate`).
+7. As check callbacks return, run waiting next-tick callbacks, then microtask callbacks.
+8. Run eligible close callbacks.
+9. As close callbacks return, run waiting next-tick callbacks, then microtask callbacks. Continue the cycle.
+
+**Next-tick and microtask callbacks can run between individual event-loop callbacks**, not just after a whole phase. The diagram is a cycle, not a guarantee that timers always run first. A few details to remember:
+
+- **Modern Node processes recurring timers after poll.** The fuller cycle is pending callbacks → idle/prepare → poll → check → close → timers → repeat. An initial timer pass can occur before the loop.
+- **A phase is not necessarily a simple FIFO queue.** Node tracks timers and immediates; libuv tracks native handles, requests and OS notifications. It does not sort every JS callback into one of these boxes.
+- **nextTick and standard microtasks are separate queues outside libuv's phases.** The central box represents running these next-tick and microtask callbacks between individual JavaScript callbacks.
+- **A timeout is a minimum wait.** Readiness, phase and scheduling context determine when a callback actually runs.
+
+### Why can a timer and file read finish in either order?
+
+**Starting an operation first does not guarantee its callback runs first.** Save as `timer-vs-file.cjs` and run `node timer-vs-file.cjs` several times:
+
+```js
+const { readFile } = require('node:fs');
+setTimeout(() => console.log('timer'), 0);
+readFile(__filename, error => {
+  if (error) throw error;
+  console.log('file');
+});
+```
+
+Both `timer → file` and `file → timer` are valid. Your machine may repeatedly show only one order; that does not make it guaranteed.
+
+The timer waits until its minimum delay has elapsed and the loop reaches a timer opportunity. The file callback waits for native file work to finish and an I/O execution opportunity. Small timing differences affect which callback gets its turn first. **`0` means “as soon as eligible,” not “immediately.”**
+
+The circular diagram shows phase order, not a promise that every timer runs before every I/O callback. Only eligible work can run. This example starts both operations at module top level; the next example instead schedules a timer and an immediate **inside an I/O callback**, which gives a specific ordering guarantee. See the [Node event-loop guide](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).
+
+### What is I/O polling, and why can readFile log last?
+
+**Polling checks for I/O notifications and handles ready callbacks.** It does not wait for every requested operation to finish. If an immediate is waiting, the loop can continue to check without waiting for the whole file read.
+
+Save as `polling-order.cjs` and run `node polling-order.cjs`:
+
+```js
+const { readFile } = require('node:fs');
+const { performance } = require('node:perf_hooks');
+
+readFile(__filename, error => {
+  if (error) throw error;
+  console.log('readFile');
+});
+process.nextTick(() => console.log('nextTick'));
+Promise.resolve().then(() => console.log('promise'));
+setTimeout(() => console.log('timer'), 0);
+setImmediate(() => console.log('immediate'));
+
+// Deliberately block JavaScript briefly, like the screenshot's long for loop.
+const until = performance.now() + 50;
+while (performance.now() < until) {}
+```
+
+Expected demonstration output on this chapter's Node 24 baseline:
+
+```text
+nextTick
+promise
+timer
+immediate
+readFile
+```
+
+**This is the order to look for, not a portable guarantee for all five logs.** CommonJS gives next-tick before promise here; timer, I/O and immediate timing also depends on the runtime and scheduling context.
+
+1. The synchronous loop finishes first. It delays every JavaScript callback, even while native work can progress.
+2. Node runs the next-tick callback, then the promise handler.
+3. The timer's minimum delay has elapsed, so it can run at a timer opportunity.
+4. Poll handles available I/O notifications. A file read has intermediate steps—roughly open → inspect → read → close. **An intermediate completion does not mean your final callback is ready.** Node must handle those completions to continue the operation.
+5. The ready immediate can run in check while the file read still needs more steps.
+6. Once the full file operation completes, Node invokes the `readFile` callback.
+
+**“I/O callback queue” means ready callbacks, not all requested I/O.** Remove the blocking loop and run again: which ordering changes? The [Node poll guide](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) and [file-read documentation](https://nodejs.org/api/fs.html#performance-considerations) explain these boundaries.
+
+### Check Queue
+
+`setImmediate()` schedules a callback for the event loop's **check phase, after poll**. It does not execute the callback immediately. Compare the screenshot examples:
+
+| Where the callbacks are registered | What to expect |
+| --- | --- |
+| Timer and immediate at module top level | Either order is possible. A zero-delay timer still has a minimum wait; startup timing affects which runs first. |
+| Immediate at top level alongside a file read | The immediate can run before the file callback if the complete file result is not ready during poll. |
+| Immediate inside the file callback | `readFile` log → inner immediate. The immediate is not registered until the file callback runs. |
+| Next-tick, promise and immediate inside the file callback | `readFile` log → inner nextTick → inner promise → inner immediate. Finish the current callback, then run waiting next-tick and microtask callbacks before continuing to check. |
+| Timer and immediate both inside the same I/O callback | Immediate → timer. This is the scheduling context that gives the immediate-before-timer guarantee. |
+| Several immediates registered together | Their callbacks run in registration order, but next-tick and microtask callbacks can run between them. |
+
+**Only callbacks already registered can be waiting.** An inner next-tick callback cannot run at program startup when its enclosing file callback has not run yet. The earlier screenshot's timer-before-file order is an observation, not a universal rule.
+
+Save as `check-queue.cjs` and run `node check-queue.cjs`:
+
+```js
+setImmediate(() => console.log('immediate 1'));
+setImmediate(() => {
+  console.log('immediate 2');
+  process.nextTick(() => console.log('nextTick inside 2'));
+  Promise.resolve().then(() => console.log('promise inside 2'));
+});
+setImmediate(() => console.log('immediate 3'));
+```
+
+Expected output:
+
+```text
+immediate 1
+immediate 2
+nextTick inside 2
+promise inside 2
+immediate 3
+```
+
+**The check phase does not run every immediate before allowing microtasks.** Callback 2 finishes; its next-tick callback runs, then its promise handler, then callback 3. The immediates still preserve their own order: 1 → 2 → 3.
+
+For every example, ask: **When is this callback registered, and which queue or phase will run it?** See the [Node scheduling guide](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).
+
+### Execution order: try it inside an I/O callback
+
+After an ordinary Node callback: next-tick work → standard microtasks → continue event-loop work. **Top-level ESM ordering differs**; see the [CJS/ESM example](#t06-q04). A next-tick callback queued inside an already-running microtask does not interrupt that microtask queue.
+
+Save as `io-checkpoints.cjs` and run `node io-checkpoints.cjs`:
+
+```js
+const { readFile } = require('node:fs');
+console.log('sync');
+readFile(__filename, error => {
+  if (error) throw error;
+  console.log('I/O');
+  setTimeout(() => console.log('timer'), 0);
+  setImmediate(() => console.log('immediate'));
+  Promise.resolve().then(() => console.log('promise'));
+  queueMicrotask(() => console.log('microtask'));
+  process.nextTick(() => console.log('nextTick'));
+  console.log('I/O callback ends');
+});
+// Output: sync → I/O → I/O callback ends → nextTick
+//         → promise → microtask → immediate → timer
+```
+
+The immediate beats the timer **because both were scheduled inside an I/O callback**. Do not assume that order at module top level. Promises and `await` schedule continuations; they do not move JavaScript into the native worker pool.
+
+Try a missing filename in the file example. In your own `docs/learning-log.md` entry, record your prediction, command, observed error and repair. Tomorrow, explain without notes why a ready callback cannot interrupt a running function.
+
+References: [Node event-loop guide](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick), [libuv design](https://docs.libuv.org/en/v1.x/design.html).
+
+---
+
 <!-- tech-check: t06-q01; level: 2 -->
 
-### How do EventEmitter listeners, error events and subscription lifetimes work?
+## How do EventEmitter listeners, error events and subscription lifetimes work?
 
 *Study depth: Intermediate*
 
@@ -146,7 +372,7 @@ An event contract includes delivery, payload, failure and subscription lifetime,
 
 <!-- tech-check: t06-q02; level: 2 -->
 
-### How do you wait for events without missing them or leaking listeners?
+## How do you wait for events without missing them or leaking listeners?
 
 *Study depth: Intermediate*
 
@@ -276,7 +502,7 @@ Subscribe before publishing, attach observers promptly and cancel waits that no 
 
 <!-- tech-check: t06-q03; level: 2 -->
 
-### How do event-loop phases relate to timers, I/O and immediates?
+## How do event-loop phases relate to timers, I/O and immediates?
 
 *Study depth: Intermediate*
 
@@ -368,7 +594,7 @@ Explain scheduling in its actual callback and runtime context, not from a univer
 
 <!-- tech-check: t06-q04; level: 2 -->
 
-### How do nextTick and promise microtasks differ across CommonJS and ESM?
+## How do nextTick and promise microtasks differ across CommonJS and ESM?
 
 *Study depth: Intermediate*
 
@@ -465,7 +691,7 @@ Infinite starvation demonstrations should run only as bounded owned child proces
 Ordering depends on execution context; responsiveness depends on giving the loop opportunities to progress.
 :::
 
-## practice — learner work remains required {#b10-practice--learner-work-remains-required}
+## practice  {#b10-practice--learner-work-remains-required}
 
 - [ ] Implement an owned subscription/disposal function and assert order, once reentrancy, duplicate registration and retained listener counts.
 - [ ] Reproduce a missed second event using controlled same-turn publication, then register both waits first and abort stranded siblings on failure. Assert zero owned event/error/abort listeners afterward.
@@ -480,7 +706,7 @@ Official references checked 2026-11-04: Node 24.18 [EventEmitter and event helpe
 
 <!-- tech-check: t06-q05; level: 2 -->
 
-### How do OS notifications and libuv's worker pool deliver different kinds of asynchronous work?
+## How do OS notifications and libuv's worker pool deliver different kinds of asynchronous work?
 
 *Study depth: Intermediate*
 
@@ -577,7 +803,7 @@ Separate OS notifications, native worker capacity and JavaScript execution when 
 
 <!-- tech-check: t06-q06; level: 2 -->
 
-### How should OS signal handlers coordinate bounded shutdown?
+## How should OS signal handlers coordinate bounded shutdown?
 
 *Study depth: Intermediate*
 
@@ -698,7 +924,7 @@ A signal initiates a lifecycle protocol; resource owners and an external deadlin
 
 <!-- tech-check: t06-q07; level: 2 -->
 
-### What do event-loop delay and utilization measure?
+## What do event-loop delay and utilization measure?
 
 *Study depth: Intermediate*
 
@@ -807,7 +1033,7 @@ Measure scheduling symptoms with units and context, then collect evidence at the
 
 <!-- tech-check: t06-q08; level: 2 -->
 
-### How can you demonstrate starvation and fix fairness safely?
+## How can you demonstrate starvation and fix fairness safely?
 
 *Study depth: Intermediate*
 

@@ -4,16 +4,95 @@ outline: [2, 3]
 
 # Design patterns in Node.js applications
 
-These questions use **plain JavaScript functions and explicit dependencies** alongside the [Express catalog](./16-framework-applications.md#application-frameworks). Examples run as `.mjs` on Node.js 24.18.0 using built-in modules only. They teach intermediate pattern selection and troubleshooting; deeper distributed architecture remains in its own scope.
+This page starts with a short overview of all **23 Gang of Four (GoF) design patterns**, named after the four authors of the classic pattern catalogue. Four standalone questions then explore pattern selection, object creation and ownership, wrappers, and behavior. Each pattern in the overview links to its detailed lesson; the final revision section revisits the four questions.
 
+Examples use **plain JavaScript functions and explicit dependencies**, with the [Express catalog](./16-framework-applications.md#application-frameworks) as a running context. Standalone examples run as `.mjs` on Node.js 24.18.0 using built-in modules only.
 
-<span class="notes-section-label">**First pass:**</span> Read the [concrete change](#t18-q01), then try a small factory or Adapter/Strategy only when your application needs one. Explain the input, result and reason for the extra function before adding more abstractions. The [full catalogue](#full-worked-catalogue) follows the four introductory questions as reference reading; learning all 23 patterns is not a prerequisite for completing the HTTP milestone.
+<span class="notes-section-label">**First pass:**</span> Start with the [three-family overview](#full-worked-catalogue), then read the Core answers and diagrams in the four questions. Try the small example in [question 1](#t18-q01) before opening the deeper examples. **You do not need to implement all 23 patterns.** Choose a factory, Adapter or Strategy only when it solves a concrete problem in your application.
 
-**Learn the small example before expanding the complete version.** The expandable sections retain the deeper explanations and original labs for a second reading. Common mistakes, examiner follow-ups and key takeaways stay visible outside them.
+The expandable sections contain longer examples and trade-offs for a second reading. Common mistakes, examiner follow-ups and key takeaways stay visible outside them.
+
+## Pattern overview and worked catalogue {#full-worked-catalogue}
+
+Use these tables to compare purposes and recognize when a pattern may help. Follow a pattern link for worked code, failure cases, alternatives and practice.
+
+- [Creational patterns](./patterns/creational.md): construction hooks, product families, builders, cloning and scoped single instances.
+- [Structural patterns](./patterns/structural.md): independent variation, trees, subsystem entry points, shared intrinsic state and access proxies.
+- [Behavioral workflows](./patterns/behavioral-workflows.md): handler chains, commands, coordination, state transitions and workflow skeletons.
+- [Behavioral data and traversal](./patterns/behavioral-data.md): bounded expressions, iterators, saved state snapshots and visitors.
+
+### Creational — how do we create objects?
+
+<div class="notes-table-scroll notes-pattern-table" tabindex="0" role="region" aria-label="Pattern summary; scroll horizontally on narrow screens">
+
+| Pattern | Purpose and when to use it |
+| --- | --- |
+| [Factory Method](./patterns/creational.md#t18-q05) | A subclass chooses which object a shared workflow creates. For example, the same export workflow uses different document creators for PDF and HTML. |
+| [Abstract Factory](./patterns/creational.md#t18-q06) | **Creates a family of related objects.** For example, select matching product and user repositories for one storage backend. |
+| [Builder](./patterns/creational.md#t18-q07) | Builds a complex object in **meaningful steps**, such as a report with a header, sections and totals. A simple options object is often enough for basic configuration. |
+| [Prototype](./patterns/creational.md#t18-q08) | Creates an object by copying an existing example, such as a configured document template. Avoid accidentally sharing mutable nested data. |
+| [Singleton](./patterns/creational.md#t18-q09) | Provides **one shared instance within a defined scope**, such as application configuration. Separate server processes do not share that instance. |
+
+</div>
+
+<span class="notes-section-label">**A factory from the catalog example:**</span>
+
+```js
+createCatalogService(repository);
+```
+
+This is a **simple factory**: it creates a component and wires its dependency. A factory function is not automatically the classic Factory Method pattern.
+
+### Structural — how do we connect the parts?
+
+<div class="notes-table-scroll notes-pattern-table" tabindex="0" role="region" aria-label="Pattern summary; scroll horizontally on narrow screens">
+
+| Pattern | Purpose and when to use it |
+| --- | --- |
+| [Adapter](./18-patterns.md#t18-q03) | **Converts an existing interface into the interface the caller expects.** For example, `{ sku, title }` → `{ id, name }` when integrating an external or legacy system. |
+| [Bridge](./patterns/structural.md#t18-q10) | Separates two independently changing dimensions, such as report type (sales/inventory) and renderer (HTML/PDF). |
+| [Composite](./patterns/structural.md#t18-q11) | Lets callers **treat individual items and groups alike**, such as calculating the size of files and folders containing more folders. |
+| [Decorator](./18-patterns.md#t18-q03) | **Adds behavior while preserving the promised interface.** For example, wrap a repository with timing or logging. This differs from TypeScript’s `@` decorator syntax. |
+| [Facade](./patterns/structural.md#t18-q12) | Provides **a simple entry point to several complex components**. For example, `placeOrder()` coordinates inventory, payment and order storage. |
+| [Flyweight](./patterns/structural.md#t18-q13) | Shares common, immutable data to save memory. For example, many game trees share one model but have separate positions. |
+| [Proxy](./patterns/structural.md#t18-q14) | **Controls or mediates access to another object.** For example, load an expensive object on first use or check access permissions. It need not use JavaScript’s `Proxy` API. |
+
+</div>
+
+<span class="notes-section-label">**Quick comparison:**</span>
+
+- Adapter: “You expect a different interface? I translate it.”
+- Decorator: “Keep the same calls; I add behavior.”
+- Facade: “I hide coordination between several components.”
+- Proxy: “You access the object through me.”
+
+### Behavioral — how do we organize behavior and communication?
+
+<div class="notes-table-scroll notes-pattern-table" tabindex="0" role="region" aria-label="Pattern summary; scroll horizontally on narrow screens">
+
+| Pattern | Purpose and when to use it |
+| --- | --- |
+| [Chain of Responsibility](./patterns/behavioral-workflows.md#t18-q15) | Passes a request along a chain of handlers; each decides whether to handle it or pass it on. Express middleware uses a related idea. |
+| [Command](./patterns/behavioral-workflows.md#t18-q16) | Represents an action as an object with its data and execution, such as “rename this product.” Useful for queues or history; **undo and safe retries are not automatic**. |
+| [Interpreter](./patterns/behavioral-data.md#t18-q17) | Interprets expressions in a small, defined language, such as custom filtering rules. Usually excessive for simple conditions. |
+| [Iterator](./patterns/behavioral-data.md#t18-q18) | Traverses a collection without exposing its storage. JavaScript iterators and `for...of` relate to this pattern. |
+| [Mediator](./patterns/behavioral-workflows.md#t18-q19) | Coordinates components so they do not all control each other directly. For example, a form coordinator manages fields and buttons. |
+| [Memento](./patterns/behavioral-data.md#t18-q20) | Saves a state snapshot for later restoration, such as editor undo. It does not reverse external effects like a sent email. |
+| [Observer](./18-patterns.md#t18-q04) | Notifies subscribers about a change. EventEmitter is a related example you have already seen. Subscription cleanup and error handling still need an owner. |
+| [State](./patterns/behavioral-workflows.md#t18-q21) | Changes behavior according to current state. For example, an order allows different actions in its `draft`, `paid` and `shipped` states. |
+| [Strategy](./18-patterns.md#t18-q04) | Selects among algorithms for the same task, such as standard, express or pickup shipping-cost calculations. |
+| [Template Method](./patterns/behavioral-workflows.md#t18-q22) | A base class defines workflow steps; subclasses implement or override selected steps. For example, load → process → export, with different export behavior. |
+| [Visitor](./patterns/behavioral-data.md#t18-q23) | Adds operations over an object structure without repeatedly changing every element type. For example, separate validation and export visitors traverse a syntax tree. Less common in beginner applications. |
+
+</div>
+
+Next, use the four questions to decide whether a pattern helps and what behavior its implementation must preserve.
+
+---
 
 <!-- tech-check: t18-q01; level: 2 -->
 
-### How do you choose a design pattern, and what do the three families mean?
+## How do you choose a design pattern, and what do the three families mean?
 
 *Study depth: Intermediate*
 
@@ -129,7 +208,7 @@ Choose one real catalog change. Write a short decision comparing a direct soluti
 
 <!-- tech-check: t18-q02; level: 2 -->
 
-### When should you use a factory, builder or singleton, and who owns the created state?
+## When should you use a factory, builder or singleton, and who owns the created state?
 
 *Study depth: Intermediate*
 
@@ -165,15 +244,9 @@ flowchart TD
 
 :::: details Deeper explanation and additional examples
 
-<span class="notes-section-label">**The creational family**</span>
+<span class="notes-section-label">**Apply the creational family**</span>
 
-| GoF pattern | Main intent | Node-oriented example or limit |
-|---|---|---|
-| Factory Method | A creator's workflow delegates creation to an overridable method | A reusable import workflow lets a subclass choose its parser; a simple function is often sufficient |
-| Abstract Factory | Create a compatible family of collaborators | A storage family produces matching reader/writer capabilities with one explicit backend contract |
-| Builder | Assemble a complex product through deliberate steps | A validated report specification with independent output snapshots; not every options object needs fluent methods |
-| Prototype | Create from an existing exemplar by a defined copying policy | Copy a supported data template; distinguish copying from JS prototype delegation |
-| Singleton | One instance and an access point within the intended scope | Application-owned shared configuration; avoid hidden request-specific state |
+Refer to the [overview of creational patterns](#creational-—-how-do-we-create-objects) for the full list. The examples below focus on state isolation, copying and resource ownership.
 
 A simple factory is a useful creation idiom outside the exact GoF list. Use the [existing Factory Method and builder comparisons](../../senior_growth/Coding_principles_patterns_conventions/What_kind_of_creational_design_patterns_do_you_know.md#ownership-and-creation-checks) for subclass/clone contrasts. Start with explicit composition rather than introduce inheritance solely to fit a name.
 
@@ -248,7 +321,7 @@ Run two readers from the same input. Mutate the input and a returned DTO, close 
 
 <!-- tech-check: t18-q03; level: 2 -->
 
-### How do Adapter and Decorator differ, and what must a wrapper preserve?
+## How do Adapter and Decorator differ, and what must a wrapper preserve?
 
 *Study depth: Intermediate*
 
@@ -287,17 +360,9 @@ flowchart TD
 
 :::: details Deeper explanation and additional examples
 
-<span class="notes-section-label">**The structural family**</span>
+<span class="notes-section-label">**Apply the structural family**</span>
 
-| GoF pattern | Main intent | Example or decision |
-|---|---|---|
-| Adapter | Translate an incompatible interface | Convert legacy product lookup/results to `get(id)` |
-| Bridge | Let an abstraction and its implementation vary independently | Report types composed with independent delivery implementations; avoid a subclass for every combination |
-| Composite | Treat leaves and nested groups through one interface | A bounded validation tree; define depth/cycle and error aggregation rules |
-| Decorator | Add behavior through an existing contract | Observe read outcomes without editing the reader |
-| Facade | Offer a simpler entry point to a subsystem | A checkout use-case coordinates collaborators; transaction behavior still needs design |
-| Flyweight | Share intrinsic state across many logical objects | Reuse immutable parsing descriptors; keep user-specific mutable state separate |
-| Proxy | Control access to another capability | Lazy/remote/access-controlled access; remote failures and identity remain observable |
+Refer to the [overview of structural patterns](#structural-—-how-do-we-connect-the-parts) for the full list. The examples below focus on interface compatibility, observation and wrapper order.
 
 These roles can overlap in a concrete object. Explain the intent: a Facade simplifies a subsystem, while an Adapter makes a particular interface fit. A cache often resembles a Proxy, but adding caching without tenant keys, invalidation and bounds breaks the reader contract. A JavaScript `Proxy` object is a language mechanism, not automatically a sound implementation of the design pattern.
 
@@ -384,9 +449,9 @@ Wrap the factory reader and the legacy adapter with the same metrics decorator. 
 
 <!-- tech-check: t18-q04; level: 2 -->
 
-### How do Strategy, Observer and Command organize behavior without hiding failures?
+## How do Strategy, Observer and Command organize behavior without hiding failures?
 
-*Study depth: Intermediate; full worked catalogue linked below*
+*Study depth: Intermediate*
 
 Level Up: L2 — Software Engineer\
 Tech Check level: ⭐⭐
@@ -445,23 +510,11 @@ flowchart TD
 
 :::: details Deeper explanation and additional examples
 
-<span class="notes-section-label">**The behavioral family**</span>
+<span class="notes-section-label">**Apply the behavioral family**</span>
 
-| GoF pattern | Main intent | Node-oriented example or limit |
-|---|---|---|
-| Chain of Responsibility | Pass a request through potential handlers | Express-style middleware resembles a chain; define stop/error/continuation ownership |
-| Command | Represent an operation independently from its invoker | A validated rename-product request handled by a service |
-| Interpreter | Evaluate expressions in a defined grammar | A small bounded filter DSL; do not evaluate untrusted JavaScript |
-| Iterator | Traverse without exposing representation | Iterables/async iterables; exhaustion, cleanup and cancellation still matter |
-| Mediator | Centralize interactions among collaborators | A workflow coordinator; avoid an unbounded all-purpose controller |
-| Memento | Capture state for later restoration | Bounded immutable editor snapshots; not rollback of external effects |
-| Observer | Notify subscribed collaborators | Local EventEmitter with explicit subscription lifetime |
-| State | Delegate behavior according to current state/transitions | Draft versus published product workflow with allowed transitions |
-| Strategy | Substitute an algorithm behind a shared contract | Shipping quote rules selected by a caller |
-| Template Method | Define a workflow skeleton with overridable steps | An import superclass with deliberate hooks; injected functions often suffice |
-| Visitor | Add operations across a stable object structure | Multiple operations over a typed syntax tree; new node kinds affect visitors |
+Refer to the [overview of behavioral patterns](#behavioral-—-how-do-we-organize-behavior-and-communication) for the full list. The examples below focus on interchangeable algorithms, subscription lifetimes and operation outcomes.
 
-The family tables introduce all 23 GoF patterns. The linked full lessons now give every pattern worked intermediate material; advanced production specialization remains optional. The classification is a vocabulary, not an instruction to use every pattern in one service.
+Use the family names to describe the problem you are solving. The following examples develop Strategy, Observer and Command, with a State comparison; the overview links cover the remaining patterns.
 
 <span class="notes-section-label">**Worked Strategy — replace rules, preserve the quote boundary**</span>
 
@@ -560,43 +613,6 @@ Add pickup shipping and test threshold, negative, oversized, throwing and invali
 <span class="notes-section-label">**Official references**</span>
 
 [Node 24 event delivery and listener lifetime](https://nodejs.org/download/release/v24.18.0/docs/api/events.html), [promise return/settlement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), [Node 24 assertions](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). See also the existing [async-iteration explanation](./05-asynchronous-programming.md) and [framework lifecycle](./16-framework-applications.md#t16-q08).
-
-## Full worked catalogue
-
-All **23 GoF patterns** have explanations, worked code, failure cases, alternatives and practical acceptance at intermediate depth. This overview retains the original four questions; the focused pages expand the remaining patterns without duplicating Adapter/Decorator or Strategy/Observer.
-
-- [Creational patterns](./patterns/creational.md): construction hooks, product families, builders, cloning and scoped single instances.
-- [Structural patterns](./patterns/structural.md): independent variation, trees, subsystem entry points, shared intrinsic state and access proxies.
-- [Behavioral workflows](./patterns/behavioral-workflows.md): handler chains, commands, coordination, state transitions and workflow skeletons.
-- [Behavioral data and traversal](./patterns/behavioral-data.md): bounded expressions, iterators, opaque history and visitors.
-
-| Pattern | Worked lesson |
-|---|---|
-| Factory Method | [Explanation, example and practice](./patterns/creational.md#t18-q05) |
-| Abstract Factory | [Explanation, example and practice](./patterns/creational.md#t18-q06) |
-| Builder | [Explanation, example and practice](./patterns/creational.md#t18-q07) |
-| Prototype | [Explanation, example and practice](./patterns/creational.md#t18-q08) |
-| Singleton | [Explanation, example and practice](./patterns/creational.md#t18-q09) |
-| Adapter | [Explanation, example and practice](./18-patterns.md#t18-q03) |
-| Bridge | [Explanation, example and practice](./patterns/structural.md#t18-q10) |
-| Composite | [Explanation, example and practice](./patterns/structural.md#t18-q11) |
-| Decorator | [Explanation, example and practice](./18-patterns.md#t18-q03) |
-| Facade | [Explanation, example and practice](./patterns/structural.md#t18-q12) |
-| Flyweight | [Explanation, example and practice](./patterns/structural.md#t18-q13) |
-| Proxy | [Explanation, example and practice](./patterns/structural.md#t18-q14) |
-| Chain of Responsibility | [Explanation, example and practice](./patterns/behavioral-workflows.md#t18-q15) |
-| Command | [Explanation, example and practice](./patterns/behavioral-workflows.md#t18-q16) |
-| Interpreter | [Explanation, example and practice](./patterns/behavioral-data.md#t18-q17) |
-| Iterator | [Explanation, example and practice](./patterns/behavioral-data.md#t18-q18) |
-| Mediator | [Explanation, example and practice](./patterns/behavioral-workflows.md#t18-q19) |
-| Memento | [Explanation, example and practice](./patterns/behavioral-data.md#t18-q20) |
-| Observer | [Explanation, example and practice](./18-patterns.md#t18-q04) |
-| State | [Explanation, example and practice](./patterns/behavioral-workflows.md#t18-q21) |
-| Strategy | [Explanation, example and practice](./18-patterns.md#t18-q04) |
-| Template Method | [Explanation, example and practice](./patterns/behavioral-workflows.md#t18-q22) |
-| Visitor | [Explanation, example and practice](./patterns/behavioral-data.md#t18-q23) |
-
-Material completion is separate from practice. Do not implement every pattern in one application; choose a justified variation point and preserve its contract.
 
 ## Revision and practice evidence
 

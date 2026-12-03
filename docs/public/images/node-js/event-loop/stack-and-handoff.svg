@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="940" viewBox="0 0 1040 940" role="img" aria-labelledby="title desc"><title id="title">Call stack and native file-read handoff</title><desc id="desc">Node retains the JavaScript callback, submits native file requests to libuv, and later calls the JavaScript callback through V8. Stack snapshots show calls returning and a later callback.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#BDD3EE"/></marker></defs><rect width="100%" height="100%" rx="16" fill="#303030"/>
+<text x="520" y="42" font-family="Arial, sans-serif" font-size="28" fill="#E8DCE2" text-anchor="middle">What is handed to libuv?</text>
+<rect x="30" y="85" width="470" height="275" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="265.0" y="115" font-family="Arial, sans-serif" font-size="20" fill="#E8DCE2" text-anchor="middle">V8 / JavaScript — main thread</text>
+<text x="265.0" y="144" font-family="Arial, sans-serif" font-size="20" fill="#E8DCE2" text-anchor="middle">Heap: callback function onRead</text>
+<text x="265.0" y="173" font-family="Arial, sans-serif" font-size="20" fill="#E8DCE2" text-anchor="middle">Stack while starting the read:</text>
+<text x="265.0" y="202" font-family="Arial, sans-serif" font-size="20" fill="#E8DCE2" text-anchor="middle">TOP: readFile(...)</text>
+<text x="265.0" y="231" font-family="Arial, sans-serif" font-size="20" fill="#E8DCE2" text-anchor="middle">loadFile()</text>
+<text x="265.0" y="260" font-family="Arial, sans-serif" font-size="20" fill="#E8DCE2" text-anchor="middle">module body</text>
+<rect x="560" y="85" width="450" height="125" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="785.0" y="115" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Node API / native bindings</text>
+<text x="785.0" y="141" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Keep callback reference + operation state</text>
+<text x="785.0" y="167" font-family="Arial, sans-serif" font-size="17" fill="#E8DCE2" text-anchor="middle">Submit native request + native completion handler</text>
+<path d="M500 150 L560 150" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="260" width="450" height="140" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="785.0" y="290" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">libuv + operating system</text>
+<text x="785.0" y="317" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">File work: native worker pool</text>
+<text x="785.0" y="344" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Network work: commonly OS notifications</text>
+<text x="785.0" y="371" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Workers do not execute onRead JavaScript</text>
+<path d="M785 210 L785 260" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="420" width="470" height="125" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="265.0" y="450" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">After readFile returns</text>
+<text x="265.0" y="477" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Its stack entry is removed; loadFile continues.</text>
+<text x="265.0" y="504" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">After current JS finishes: stack is empty.</text>
+<path d="M265 360 L265 420" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="460" width="450" height="120" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="785.0" y="490" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Native result becomes available</text>
+<text x="785.0" y="517" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Loop thread handles native completion</text>
+<text x="785.0" y="544" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Node reaches the JS callback boundary</text>
+<path d="M785 400 L785 460" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="635" width="470" height="140" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="265.0" y="665" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">Later: V8 runs onRead(error, data)</text>
+<text x="265.0" y="693" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">TOP: console.log(...)</text>
+<text x="265.0" y="721" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">onRead(...)</text>
+<text x="265.0" y="749" font-family="Arial, sans-serif" font-size="19" fill="#E8DCE2" text-anchor="middle">The old loadFile call has already returned.</text>
+<path d="M560 520 L500 690" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="660" width="450" height="115" rx="12" fill="#38353B" stroke="#C6B9DD"/>
+<text x="785.0" y="690" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">After onRead returns</text>
+<text x="785.0" y="717" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Next-tick / microtask checkpoint</text>
+<text x="785.0" y="744" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Continue with other eligible callbacks</text>
+<path d="M500 710 L560 710" stroke="#BDD3EE" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="520" y="835" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Simplified fs.readFile path: one high-level read can use several native requests.</text>
+<text x="520" y="862" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">Native work and JavaScript execution are different steps.</text>
+<text x="520" y="889" font-family="Arial, sans-serif" font-size="18" fill="#E8DCE2" text-anchor="middle">The event-loop thread and the native worker pool are also different.</text>
+</svg>

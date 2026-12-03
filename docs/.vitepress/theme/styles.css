@@ -475,3 +475,13 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Keep pattern names readable while descriptions use the remaining table width. */
+.vp-doc .notes-pattern-table table { min-width: 40rem; }
+.vp-doc .notes-pattern-table :is(th, td):first-child {
+  min-width: 13rem;
+  white-space: nowrap;
+}
+.vp-doc .notes-pattern-table :is(th, td):nth-child(2) {
+  min-width: 22rem;
+}

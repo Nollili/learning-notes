@@ -508,7 +508,7 @@ None of these patterns prove retries are safe: duplicate writes need idempotency
 Every started operation needs an owner for its result, failure and lifetime.
 :::
 
-## practice — learner work remains required {#b08-practice--learner-work-remains-required}
+## practice  {#b08-practice--learner-work-remains-required}
 
 - [ ] Implement a compatible callback API and prove success, invalid input and overflow each call back once, always after the caller's synchronous statement.
 - [ ] Adapt it with promisify and demonstrate fulfillment, rejection, recovery and rethrow. Explain why suppressing a second settlement does not undo repeated side effects.
