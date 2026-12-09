@@ -4,7 +4,9 @@
 export const concepts = []
 function add(id, level, topic, requirements, lesson, context, yes, no) {
   const claims = values => values.map(value => {
-    const [text, explanation] = value.split('|')
+    const divider = value.lastIndexOf('|')
+    const text = value.slice(0, divider)
+    const explanation = value.slice(divider + 1)
     if (!text || !explanation) throw new Error(`Missing rationale: ${id}`)
     return { text, explanation }
   })
@@ -23,23 +25,23 @@ add('cli-arguments',1,'CLI','R001,R109','02-cli-and-processes',
 ])
 add('environment',1,'CLI','R024,R109','02-cli-and-processes',
 'A process reads PORT from its environment and uses it to configure a server.',[
-'Validate and parse the configured port before listening.|Environment values are strings and can contain invalid input.',
-'A missing PORT can be distinguished from an explicitly empty value.|An absent property is undefined; an empty configured value is a string.',
-'Use a documented fallback when configuration is absent.|A fallback is an application decision, separate from parsing supplied values.'
+'PORT must be parsed and range-checked before use as a numeric port.|In this run process.env.PORT is the string 8080. Convert a supplied value and check an integer port range before listening; typeof port therefore prints string in the shown program.',
+'The shown code prints string followed by 8080.|Environment variables supply strings. Reading PORT does not convert it merely because all four characters are digits.',
+'The configured value 8080 is distinguishable from an absent PORT.|Reading an absent property returns undefined, whereas this run supplies the nonempty string 8080. A missing-value fallback should be chosen before parsing, rather than treating every falsy numeric conversion as absence.'
 ],[
-'PORT is already a number because its characters are digits.|Environment input remains a string until explicitly converted.',
-'Changing process.env updates every already-running sibling process.|Each process has its own environment; siblings are not live views.',
-'An environment variable is safe to print because it is not source code.|Environment configuration can contain credentials and other secrets.'
+'The first log prints number because PORT contains only decimal digits.|The shell supplies text to the environment. The shown read performs no numeric conversion, so typeof port is string.',
+'Number(port) alone would establish that every supplied value is a valid listening port.|Conversion alone accepts empty or whitespace-only strings as zero and can produce NaN or out-of-range numbers. A valid configuration needs explicit presence, format and range checks.',
+'Using process.env.PORT || 8080 would preserve an explicitly empty PORT for validation.|An empty string is falsy, so this expression silently substitutes 8080. Test absence explicitly if empty configuration should be rejected.'
 ])
 add('commonjs-exports',1,'Modules','R004,R005,R108','03-modules',
 'A CommonJS module starts with exports.add = add, then assigns exports = { remove }. Another file requires it.',[
-'Reassigning exports alone does not replace module.exports.|exports begins as an alias; rebinding it only changes the local variable.',
-'Assigning module.exports can replace the exported value.|require returns the value represented by module.exports.',
-'Properties assigned through the original exports alias can be exported.|Mutating the aliased object updates the original export object.'
+'The consumer receives an object with add, but not remove.|exports.add mutates the object referenced by module.exports. The later assignment binds only the local exports variable to a different object, so Object.keys prints add.',
+'Replacing exports = { remove } with module.exports = { remove } would export remove instead of add.|require returns module.exports. Assigning that property replaces the exported object; the previously mutated add object would no longer be the returned value.',
+'Changing the last assignment to exports.remove = remove would export both functions.|At that point exports still aliases module.exports if the rebinding is replaced. Mutating its remove property preserves add and adds remove to the same exported object.'
 ],[
-'Every assignment to exports automatically updates module.exports.|Rebinding the alias differs from mutating the shared object.',
-'All top-level variables become properties of the imported module.|CommonJS keeps unexported declarations local to the module wrapper.',
-'require always returns an ES module namespace object.|CommonJS exports can be an object, function, or another assigned value.'
+'The consumer receives remove because assigning exports replaces the exported object.|exports is a local alias initially pointing to module.exports. Rebinding that alias does not update module.exports, which still holds add.',
+'The consumer receives both functions because every top-level declaration is exported.|Declaring remove creates a module-local function. It reaches the consumer only if attached to module.exports or exported through a still-shared alias.',
+'The consumer receives neither function because rebinding exports clears the original object.|Rebinding a variable does not delete properties on the old object. module.exports still references the object whose add property was assigned.'
 ])
 add('esm-bindings',1,'Modules','R004,R005','03-modules',
 'An ES module exports let count = 0 and an increment function. A consumer imports both.',[
@@ -53,13 +55,13 @@ add('esm-bindings',1,'Modules','R004,R005','03-modules',
 ])
 add('module-cache',1,'Modules','R026,R108','03-modules',
 'Two files in one Node process require the same resolved CommonJS module, which increments a counter at top level.',[
-'Normally the top-level module body runs on the first load.|CommonJS caches the result by resolved module identity.',
-'The consumers can share the same exported object.|Subsequent requires normally reuse the cached module exports.',
-'A different resolved module identity can produce a separate instance.|Resolution and cache keys matter; a spelling alone is not the whole rule.'
+'The module body log appears once in this fresh process.|The first require evaluates counter.cjs. reader.cjs resolves to that same counter module, so its require reuses the cached exports rather than incrementing a second time.',
+'first and second refer to the same exported object.|reader.cjs exports the exact object returned by requiring counter.cjs. Both paths resolve to the same cached module, making the final identity comparison true.',
+'The count printed through first is 1.|count starts at zero and the module body increments it once before exporting it. Loading reader does not rerun that body, so this script does not produce 2.'
 ],[
-'The body reruns every time require is called.|The normal cache prevents reevaluation for the same resolved module.',
-'The cache shares JavaScript objects across all OS processes.|A process-local module cache is not shared memory between processes.',
-'Exporting an object makes its mutations invisible to other consumers.|Consumers of the same exported object can observe its mutations.'
+'The module body log appears twice because two files call require.|The cache is keyed by resolved module identity, not by the number of callers. Both counter requires resolve to the same counter.cjs in this process.',
+'first and second are different objects because reader.cjs has its own cache entry.|reader has a separate cache entry, but its module.exports is assigned the already cached counter object. A separate wrapper module does not clone that value.',
+'The printed count is 2 because requiring counter through reader increments it again.|The second require returns the cached object. It does not evaluate counter.cjs again, so the sole increment leaves the exported count at 1.'
 ])
 add('package-lock',1,'Package management','R007,R151','04-package-management',
 'A team wants repeatable dependency installation in CI using a committed package-lock.json.',[
@@ -92,14 +94,14 @@ add('semver',1,'Package management','R069','04-package-management',
 'A caret range and an exact version are identical constraints.|A caret admits multiple releases; an exact version specifies one.'
 ])
 add('callback-errors',1,'Asynchronous programming','R008','05-asynchronous-programming',
-'A conventional Node callback receives (err, value) after a file operation.',[
-'Handle a non-null err before using the success value.|The error-first convention separates failure from success.',
-'Returning after responding to an error can prevent success-path fallthrough.|Control flow must stop explicitly where later work would be invalid.',
-'The callback can run after the initiating function has returned.|Completion timing is independent of the call returning.'
+'A settings file read fails. Its callback receives an Error and undefined. reportError reports the failure and returns normally; useSettings processes its argument. Consider the callback’s current error branch and possible changes to it.',[
+'Check err and exit the callback before processing the success value.|On this failed read, value is undefined. Reporting the error does not transfer control out of the callback, so an explicit exit in the error branch prevents the invalid useSettings call.',
+'Adding return immediately after reportError(err) prevents this failed read from reaching useSettings.|A return exits the current callback invocation. Without it, the if block ends and execution continues to the following useSettings(value) statement even though err is present.',
+'Without an early exit, useSettings is called with undefined after the error is reported.|The error branch calls reportError, which the scenario says returns normally. No return, throw or else blocks the next statement, so useSettings receives the failed read’s undefined value.'
 ],[
-'A surrounding synchronous try/catch necessarily catches later callback throws.|A later callback executes on a different stack.',
-'The success value must always be usable even when err is present.|Failure paths may not supply a meaningful success result.',
-'Calling a callback twice automatically cancels its first invocation.|Each invocation can cause effects; the runtime does not undo the first.'
+'Calling reportError(err) already exits the callback, so no return or else is needed.|The helper returns to its caller, which is this callback. Returning from reportError does not return from the enclosing callback, so execution continues to useSettings.',
+'Adding return after reportError(err) terminates the entire Node process.|return exits only this callback invocation. It does not call process.exit or cancel unrelated work; it simply prevents the following success-path statement for this failed read.',
+'The callback can pass value to useSettings on failure because it still contains the original file contents.|The scenario explicitly supplies undefined on failure, not file contents. The error-first callback contract requires checking err before relying on the success result.'
 ])
 add('promise-executor',1,'Asynchronous programming','R009','05-asynchronous-programming',
 'A function creates new Promise(executor), logs afterward, and attaches a then handler.',[
@@ -123,43 +125,43 @@ add('await-control',1,'Asynchronous programming','R032','05-asynchronous-program
 ])
 add('promise-aggregation',1,'Asynchronous programming','R009,R031','05-asynchronous-programming',
 'Three independent operations have already been started and their promises are passed to Promise.all.',[
-'Results are arranged in input order on success.|Completion order does not reorder the result array.',
-'A rejection rejects the aggregate promise.|Promise.all does not wait to turn failures into success records.',
-'Other started operations are not automatically cancelled on rejection.|Promise aggregation does not imply cancellation of underlying work.'
+'All three start logs occur before any finish log.|start logs synchronously and schedules its remaining work with then. Calling start for A, B and C completes on this stack before those microtasks execute.',
+'The aggregate invokes its rejection handler with B’s Error.|B’s queued handler throws new Error(name), rejecting b. Promise.all observes that rejection, so the success handler printing an array is not called.',
+'C still logs finish C even though B fails.|All three operations were started and their reactions queued before the aggregate observes the failure. Promise.all does not cancel c, so this run prints finish C before rejected B.'
 ],[
-'Promise.all starts its inputs one after another.|The input operations were already started independently.',
-'Results are always sorted by completion time.|The aggregate preserves the input ordering.',
-'The first rejection guarantees no other operation can cause side effects.|Already-started work can continue without an explicit cancellation contract.'
+'Promise.all starts A, waits for it, then starts B and never starts C.|The start calls are evaluated before Promise.all is invoked. All three start synchronously; the aggregate neither invokes these functions nor serializes them.',
+'The rejection log appears immediately when start B is printed.|start B only schedules a reaction. B throws later in that reaction; the aggregate rejection handler is itself deferred, so registering it does not interrupt the synchronous start calls.',
+'B’s failure prevents the already queued finish C log.|Promise.all does not remove other promise reactions or cancel their operations. C’s handler is already queued and runs before the aggregate’s rejection handler prints rejected B.'
 ])
 add('closures',1,'Core JavaScript','R150','core-javascript',
 'A factory returns a function that reads a local variable from the factory invocation.',[
-'The returned function can retain access to its lexical environment.|Its closure can outlive the invocation that created it.',
-'Separate factory calls can create separate captured bindings.|Each invocation can establish its own environment.',
-'An ordinary function can capture outer lexical variables.|Closure behavior does not require arrow-function syntax.'
+'canPublish retains the requiredRole binding containing editor.|The returned ordinary function closes over the first factory invocation. Calling it after makeAccessRule returns can still compare the supplied role with editor.',
+'canModerate retains a different requiredRole binding containing moderator.|Each call to makeAccessRule creates a new parameter binding. The second factory call does not overwrite the role retained by canPublish.',
+'The two calls print true and false for the same editor user.|The closures compare that user with editor and moderator respectively. Their separate captured bindings explain why the results differ.'
 ],[
-'Only arrow functions can refer to an outer local after a return.|Ordinary functions also form closures.',
-'A closure always stores a frozen copy of every captured value.|It normally closes over bindings, which can later change.',
-'Returning a function automatically serializes its captured variables.|Closures are runtime objects, not a serialization mechanism.'
+'Both calls print false because the second factory call overwrites a shared requiredRole.|The parameter belongs to each factory invocation. canPublish keeps editor while canModerate keeps moderator; there is no shared outer role variable here.',
+'Both calls print true because the first factory call fixes the role for all later rules.|The second invocation creates its own parameter binding containing moderator. It does not reuse the environment of the first invocation.',
+'The first call throws because an ordinary function cannot access requiredRole after the factory returns.|Ordinary functions form closures just as arrows can. The captured binding remains reachable through the returned function and is available during the later call.'
 ])
 add('this-binding',1,'Core JavaScript','R149','core-javascript',
 'An object method is detached and called as a plain function in strict mode.',[
-'The call site determines this for an ordinary function.|Detaching a method loses its original receiver.',
-'bind can create a function with a chosen this value.|The bound receiver is retained for later ordinary calls.',
-'An arrow function uses its enclosing lexical this.|Its receiver is not established by a method-style call.'
+'booking.read() returns B-17 because booking is its call receiver.|The member call supplies booking as this. read then accesses that object’s id property, so the first log prints B-17.',
+'The detached read() throws a TypeError that is caught locally.|In this strict-mode plain call this is undefined. Accessing this.id throws before console.log receives a value, and the catch prints TypeError.',
+'Calling read.bind(booking)() instead would return B-17.|bind creates an ordinary function with booking fixed as its receiver. Detaching the original method did not change its body; supplying the missing receiver repairs the property access.'
 ],[
-'A function permanently remembers the object where it was first stored.|Ordinary functions do not bind this merely by property assignment.',
-'call can replace the lexical this of an arrow function.|Arrow functions do not acquire a new this through call.',
-'Strict-mode plain function calls always use the global object as this.|The default this in that situation is undefined.'
+'The detached call still prints B-17 because read was originally stored on booking.|Ordinary methods do not retain their original property owner. The detached plain call has undefined this in strict mode and throws on this.id.',
+'The detached call prints undefined without throwing because booking is no longer its receiver.|It is this itself that is undefined, so evaluating this.id throws. A missing id on an existing object would be different; no optional chaining is used here.',
+'The first booking.read() call permanently binds the function for its later plain call.|Each ordinary call determines its receiver independently. The earlier member call does not mutate or bind read for later invocations.'
 ])
 add('object-spread',1,'Core JavaScript','R148','core-javascript',
 'An object with a nested settings object is copied using object spread.',[
-'The outer object is newly created.|Spread constructs a new containing object.',
-'The nested settings reference is shared unless explicitly copied.|Object spread is shallow rather than recursive.',
-'Mutating nested settings through one copy can affect the other.|Both outer objects can refer to the same nested object.'
+'The first log prints 4 because both objects retain the same settings reference.|The spread copies the settings property value, which is an object reference. Mutating copy.settings.retries changes the shared nested object read through original.',
+'The outer identity comparison is false.|The object literal creates a new outer object for copy. Sharing one nested reference does not make copy and original the same outer object.',
+'The settings identity comparison is true.|No second nested object was created. Both properties point to the original settings object even after its retries property changes.'
 ],[
-'Object spread recursively clones every nested object.|Nested references are copied as values.',
-'The source and destination outer objects must be identical by ===.|They are separate objects despite sharing nested references.',
-'Spread automatically preserves every property descriptor unchanged.|It copies property values rather than recreating the original descriptors.'
+'The first log prints 2 because spread recursively copies settings.|Spread is shallow. The nested reference is copied directly, so the assignment through copy changes original.settings.retries to 4.',
+'The outer identity comparison is true because both objects contain the same settings.|The new outer literal has a different identity. Equality by === compares the containing references, not whether their property values match.',
+'The settings identity comparison becomes false when retries is assigned.|Assigning a property inside settings mutates that object; it does not replace either settings reference. The nested identity comparison remains true.'
 ])
 add('buffer-bytes',1,'Core APIs','R036','07-core-apis',
 'A service receives UTF-8 bytes and also works with JavaScript strings.',[
@@ -173,13 +175,13 @@ add('buffer-bytes',1,'Core APIs','R036','07-core-apis',
 ])
 add('event-emission',1,'Events','R034','06-events-and-event-loop',
 'An EventEmitter has two ordinary synchronous listeners registered for the same event.',[
-'emit invokes those listeners synchronously in registration order.|An ordinary emit does not schedule each listener as a timer.',
-'Code after emit runs after the synchronous listener bodies.|The emit call completes its synchronous delivery first.',
-'once removes a listener after its first delivery.|Later emissions do not call that once registration again.'
+'The first emit runs A, B and C before the caller prints D.|All three listener bodies are synchronous. EventEmitter invokes them in their registration order before the emit call returns.',
+'The second emit runs A and B without C.|The once registration is removed when delivered on the first emit. The two on registrations remain, so only A and B run on the next emit.',
+'The full output is A, B, C, D, A, B, one entry per line.|The first synchronous emission finishes before D. The second emission reaches only the persistent registrations, so neither scheduling nor replay adds another C.'
 ],[
-'All EventEmitter callbacks are automatically microtasks.|The standard synchronous delivery does not use a promise queue.',
-'Registration order is always reversed during emit.|Listeners are ordinarily invoked in the order they were registered.',
-'Emitting an event makes each listener run on a separate thread.|EventEmitter does not create parallel JavaScript execution.'
+'D is printed before A because emit queues all listeners for later.|EventEmitter calls these listener functions synchronously. The first emit reaches all three bodies before returning to the D statement.',
+'The second emission prints C again because once means once per emit call.|once means once for that registration’s lifetime. It is removed during its first delivery, not reinstated for each emit.',
+'The first emission prints C before A and B because once listeners have priority.|once changes removal behavior, not registration order. C was registered last, so it runs after A and B on its sole delivery.'
 ])
 add('timer-delay',1,'Core APIs','R014','07-core-apis',
 'A timer is requested with a short delay while synchronous work continues.',[
@@ -285,13 +287,13 @@ add('unit-boundaries',2,'Testing','R020','15-testing',
 ])
 add('test-cleanup',2,'Testing','R020,R053','15-testing',
 'A Jest test starts a server and opens a database pool, then the command does not terminate.',[
-'Close resources owned by the test during teardown.|Open handles can keep the process alive.',
-'Await asynchronous teardown operations.|Starting cleanup is different from waiting for it to finish.',
-'Use open-handle diagnostics to identify the retained resource.|Diagnosis is more useful than hiding the symptom.'
+'Teardown must close both the HTTP server and the database pool.|The passing assertion leaves the resources opened in beforeAll alive. Closing one does not release the other handle, so both owners need cleanup.',
+'The test runner must await asynchronous close operations.|Starting shutdown does not establish that the listener or pool has finished closing. Await the completion APIs so teardown finishes before the command is considered complete.',
+'Open-handle diagnostics can distinguish the listener from the pool as a cause of the hang.|The shown setup owns two possible sources of retained handles. Inspecting them provides evidence for cleanup rather than relying on the successful SQL assertion.'
 ],[
-'--forceExit proves all resources are cleaned up correctly.|Forced termination can hide leaked handles.',
-'An unref timer automatically closes a database pool.|Different resources need their own cleanup.',
-'A passing assertion guarantees there is no hanging background work.|Assertions can pass while handles remain open.'
+'A passing query assertion proves the pool and listener have closed.|The assertion checks a query result, not teardown. Neither close operation is present in the shown code.',
+'Closing only the HTTP listener also releases the database pool passed into startServer.|The scenario defines two separately opened resources and no shared disposal contract. Closing a listener does not inherently terminate database connections.',
+'Using --forceExit would verify that the setup’s resource lifecycle is correct.|Forced process termination can hide both leaked resources. It does not establish that their close operations ran or completed.'
 ])
 add('integration-contract',2,'Testing','R052,R053','15-testing',
 'A repository mock passes all service tests, but a real SQL query uses the wrong column name.',[
@@ -394,14 +396,14 @@ add('abort-work',2,'Errors','R016,R031','10-error-handling',
 'Ignoring an aborted promise is always safe.|A rejection still needs an observed failure path.'
 ])
 add('debugging',2,'Debugging','R018,R049','29-development-tools',
-'A bug appears only after several async steps, and adding random logs has not identified it.',[
-'Reproduce with a controlled input and inspect relevant state.|Evidence narrows the failing path.',
-'Use breakpoints and async context where the tool supports it.|Inspecting execution can reveal assumptions hidden by logs.',
-'Keep the debug endpoint restricted to trusted access.|A debugger can expose powerful control of the process.'
+'A request intermittently fails after loading a booking and awaiting a payment lookup. Random logs have not located the failure. The engineer plans to reproduce it with a controlled request and attach a Node inspector to examine state around those steps. The deployed service can be reached from the public internet.',[
+'Reproduce with a controlled input and inspect relevant state.|A repeatable request lets the engineer compare the booking and payment values at the failing boundary. Inspect those values before changing the code; changing inputs and code together would make it hard to tell which change explained the failure.',
+'Use breakpoints and async context where the tool supports it.|Breakpoints around the lookup allow the engineer to examine the current booking and payment result instead of guessing from scattered logs. Supported async stack traces help relate the continuation to its origin, but do not reconstruct every earlier variable value.',
+'Keep the debug endpoint restricted to trusted access.|The inspector is a separate control endpoint: a connected debugger can inspect application data and execute code in the process. Making the HTTP service public does not justify making its inspector public. Bind the inspector to a restricted interface and use a trusted tunnel when remote access is needed.'
 ],[
-'Publishing the inspector port is harmless because it only reads logs.|A debugger can inspect and control running code.',
-'An async stack trace guarantees every previous state is preserved.|Diagnostic context is not a complete state snapshot.',
-'Changing unrelated code until the symptom disappears proves the cause.|Uncontrolled edits make causal diagnosis less reliable.'
+'Expose the inspector publicly and rely on its unique session URL to protect the process.|The inspector session URL is not an authentication boundary. A debugger connection can inspect state and execute code, so an address or identifier that is difficult to guess is not a substitute for restricting network access.',
+'Use the async stack trace to recover the exact booking and payment values from every earlier step.|An async stack trace describes execution ancestry, not a recording of all historical state. Pause at the relevant boundaries or capture deliberately chosen diagnostic data to inspect those values; the stack alone cannot restore them.',
+'Treat one successful request after several unrelated edits as proof that the original cause is fixed.|An intermittent failure can disappear on a successful run even when its cause remains. Use a repeatable case, a focused change and a regression check so the evidence connects the repair to the failing behavior.'
 ])
 add('generator-control',1,'Asynchronous programming','R152','05-asynchronous-programming',
 'A synchronous generator yields two values and then returns a final result.',[
@@ -427,13 +429,13 @@ add('transaction-transfer',3,'Databases','R138','17-databases',
 ])
 add('parameterized-sql',3,'Databases','R136','17-databases',
 'A SQL search endpoint inserts a client-provided surname into a query.',[
-'Bind values through query parameters.|Values remain data rather than becoming SQL syntax.',
-'Allowlist any dynamic identifier that cannot be bound as a value.|Column and table names require a separate structural policy.',
-'Validate business constraints in addition to binding.|Injection prevention does not prove a value meets domain rules.'
+'Bind surname as a query value instead of concatenating it into SQL.|O\'Reilly contains an apostrophe that the current interpolation treats as SQL syntax. A value placeholder keeps the whole surname as data while the driver handles its representation.',
+'The current query can be malformed even for a normal surname.|For O\'Reilly, concatenation inserts an unmatched SQL quote. This failure does not require an attacker; it follows directly from mixing the data with the query text.',
+'Keep domain validation as a separate check after adopting value binding.|Binding protects the SQL boundary, but does not decide the endpoint’s allowed surname length or whether an empty surname is acceptable.'
 ],[
-'Escaping HTML is a substitute for SQL parameterization.|HTML and SQL are different parsing contexts.',
-'Using an ORM makes arbitrary raw SQL interpolation safe.|Raw query construction can still introduce injection.',
-'Binding a sort-direction value always turns it into SQL syntax.|Value placeholders do not generally represent SQL grammar fragments.'
+'HTML-escaping surname is sufficient to preserve the intended SQL value.|HTML entities are designed for a different parser. They may change O\'Reilly into different data and do not provide the SQL driver’s value-binding contract.',
+'Removing every apostrophe is an equivalent fix for this search.|That changes the supplied surname and can prevent finding O\'Reilly. Preserve valid input by binding it as data rather than deleting meaningful characters.',
+'Putting the placeholder inside SQL quotes is the same as binding a value.|A placeholder must appear where the driver recognizes a value parameter. A quoted placeholder is generally a SQL string literal, not a request to bind surname.'
 ])
 add('connection-pool',3,'Databases','R137','17-databases',
 'A service uses a finite database pool. Requests acquire connections and sometimes fail before releasing them.',[

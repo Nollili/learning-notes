@@ -1,5 +1,6 @@
 export const storageKey = 'node-tech-check-quiz-v1'
-export const bankVersion = 1
+// Persisted data format, deliberately independent of question-bank revisions.
+const progressVersion = 1
 
 export function shuffle(values, random = Math.random) {
   const result = [...values]
@@ -17,7 +18,7 @@ export function isCorrect(question, selected) {
 }
 
 export function emptyProgress() {
-  return { version: bankVersion, history: {}, active: null }
+  return { version: progressVersion, history: {}, active: null, sessions: [] }
 }
 
 // Balance checked levels, rotate families, and reserve up to a quarter for mistakes.
@@ -68,8 +69,8 @@ function pickQuestions(bank, levels, count, history, random) {
 
 export function createSession(bank, levels, length, history, random = Math.random, now = Date.now()) {
   return {
-    version: bankVersion, startedAt: now, levels: [...levels], length,
-    questions: selectQuestions(bank, levels, length, history, random),
+    version: progressVersion, startedAt: now, levels: [...levels], length,
+    questions: snapshotQuestions(selectQuestions(bank, levels, length, history, random), bank),
     index: 0, selected: [], answers: [], ended: false
   }
 }
@@ -78,7 +79,7 @@ export function reviewItems(session, bank) {
   const lookup = new Map(bank.map(question => [question.id, question]))
   return session.questions.map((item, index) => {
     const answer = session.answers[index]
-    const question = lookup.get(item.id)
+    const question = item.snapshot || lookup.get(item.id)
     return {
       id: item.id, number: index + 1, question,
       options: item.order.map((id, position) => ({
@@ -102,9 +103,9 @@ export function mistakeTopics(session, bank) {
   const topics = new Map()
   for (const item of reviewItems(session, bank)) {
     if (item.status !== 'incorrect') continue
-    const { level, topic, lesson } = item.question
+    const { level, topic, lesson, family } = item.question
     const key = JSON.stringify([level, topic])
-    const record = topics.get(key) || { key, level, topic, lesson, missed: 0 }
+    const record = topics.get(key) || { key, level, topic, lesson, family, missed: 0 }
     record.missed++
     topics.set(key, record)
   }
@@ -123,8 +124,8 @@ export function createReviewSession(bank, previous, length, history, random = Ma
   const levels = [...new Set(reviewTopics.map(item => item.level))]
   const count = Math.min(length, pool.length)
   return {
-    version: bankVersion, mode: 'targeted', reviewTopics, startedAt: now, levels, length: count,
-    questions: pickQuestions(pool, levels, count, history, random),
+    version: progressVersion, mode: 'targeted', reviewTopics, startedAt: now, levels, length: count,
+    questions: snapshotQuestions(pickQuestions(pool, levels, count, history, random), bank),
     index: 0, selected: [], answers: [], ended: false
   }
 }
@@ -132,7 +133,8 @@ export function createReviewSession(bank, previous, length, history, random = Ma
 export function submitAnswer(progress, bank, now = Date.now()) {
   const session = progress.active
   if (!session || session.ended || !session.selected.length || session.answers.length > session.index) return progress
-  const question = bank.find(item => item.id === session.questions[session.index].id)
+  const item = session.questions[session.index]
+  const question = item.snapshot || bank.find(question => question.id === item.id)
   if (!question || session.selected.some(id => !question.options.some(option => option.id === id))) return progress
   const correct = isCorrect(question, session.selected)
   const previous = progress.history[question.id] || { attempts: 0, correct: 0 }
@@ -152,25 +154,75 @@ export function nextQuestion(session) {
     : { ...session, index: session.index + 1, selected: [] }
 }
 
-// Only restore structurally valid data with known IDs; recompute correctness.
+function snapshotQuestions(items, bank) {
+  const lookup = new Map(bank.map(question => [question.id, question]))
+  return items.map(item => ({ ...item, snapshot: structuredClone(lookup.get(item.id)) }))
+}
+
+// Archive a detached copy, once, before replacing active or after ending it.
+export function archiveSession(progress, now = Date.now()) {
+  if (!progress.active) return progress
+  const active = { ...progress.active, ended: true }
+  if (active.endedAt === undefined && now !== null) active.endedAt = now
+  active.sessionId ||= globalThis.crypto.randomUUID()
+  const sessions = progress.sessions || []
+  return { ...progress, active, sessions: sessions.some(item => item.sessionId === active.sessionId)
+    ? sessions : [...sessions, JSON.parse(JSON.stringify(active))] }
+}
+
+// Snapshots are untrusted imported data. Vue renders their strings as text.
+function validSnapshot(question, id) {
+  return question && question.id === id && [1, 2, 3, 4, 5].includes(question.level)
+    && ['single', 'multiple'].includes(question.kind)
+    && ['topic', 'family', 'lesson', 'prompt', 'category'].every(key => typeof question[key] === 'string')
+    && ['context', 'code', 'runtime', 'language'].every(key => question[key] === undefined || typeof question[key] === 'string')
+    && /^[a-z0-9-]+$/.test(question.lesson)
+    && Array.isArray(question.requirements) && question.requirements.length > 0
+    && question.requirements.every(value => typeof value === 'string' && /^R\d{3}$/.test(value))
+    && Array.isArray(question.options) && question.options.length >= 2
+    && new Set(question.options.map(option => option.id)).size === question.options.length
+    && question.options.every(option => option && typeof option.id === 'string' && typeof option.text === 'string'
+      && typeof option.explanation === 'string' && typeof option.correct === 'boolean')
+    && question.options.some(option => option.correct) && question.options.some(option => !option.correct)
+    && (question.kind === 'single' ? question.options.filter(option => option.correct).length === 1
+      : question.options.filter(option => option.correct).length > 1)
+}
+
+// Legacy sessions lack snapshots: preserve recorded scores and label the recovery.
+// Never claim current bank content is the original content of a legacy attempt.
 export function restoreProgress(raw, bank) {
   const data = JSON.parse(raw)
-  if (!data || data.version !== bankVersion || !data.history || typeof data.history !== 'object' || Array.isArray(data.history)) {
+  if (!data || data.version !== progressVersion || !data.history || typeof data.history !== 'object' || Array.isArray(data.history)) {
     throw new Error('Unsupported quiz history')
   }
   const lookup = new Map(bank.map(question => [question.id, question]))
   const history = {}
   for (const [id, record] of Object.entries(data.history)) {
-    if (!lookup.has(id)) continue
     if (!record || !Number.isInteger(record.attempts) || record.attempts < 1
       || !Number.isInteger(record.correct) || record.correct < 0 || record.correct > record.attempts
       || typeof record.lastCorrect !== 'boolean' || !Number.isFinite(record.lastAt)) throw new Error('Invalid question history')
-    history[id] = record
+    Object.defineProperty(history, id, { value: record, enumerable: true, writable: true, configurable: true })
   }
-  const session = data.active
-  if (session) {
+  const sessions = data.sessions ?? []
+  if (!Array.isArray(sessions)) throw new Error('Invalid session archive')
+  function restoreSession(session, archived = false) {
+    if (!session || !Array.isArray(session.questions)) throw new Error('Invalid saved session')
+    const legacy = session.questions.some(item => !item?.snapshot)
+    if (session.snapshotNotice !== undefined && typeof session.snapshotNotice !== 'string') throw new Error('Invalid recovery notice')
+    const savedLookup = new Map()
+    for (const item of session.questions) {
+      if (!item || typeof item.id !== 'string') throw new Error('Invalid saved question')
+      if (item.snapshot && !validSnapshot(item.snapshot, item.id)) throw new Error('Invalid question snapshot')
+      let question = item.snapshot || lookup.get(item.id)
+      if (!item.snapshot && question?.legacyOptions && Array.isArray(item.order)
+        && item.order.length === question.legacyOptions.length) {
+        question = { ...question, options: question.legacyOptions }
+      }
+      if (!question) throw new Error('A legacy question is no longer available; saved data has not been overwritten')
+      savedLookup.set(item.id, question)
+    }
     const validChoice = (id, values) => Array.isArray(values) && new Set(values).size === values.length
-      && values.every(value => lookup.get(id).options.some(option => option.id === value))
+      && values.every(value => savedLookup.get(id).options.some(option => option.id === value))
     const targeted = session.mode === 'targeted'
     const validLength = targeted
       ? Number.isInteger(session.length) && session.length >= 1 && session.length <= 60
@@ -179,13 +231,13 @@ export function restoreProgress(raw, bank) {
       || session.reviewTopics.some(item => !item || ![1, 2, 3, 4, 5].includes(item.level) || typeof item.topic !== 'string'))) {
       throw new Error('Invalid targeted review topics')
     }
-    if (session.version !== bankVersion || !validLength || (session.mode && !targeted) || !Array.isArray(session.levels)
+    if (session.version !== progressVersion || !validLength || (session.mode && !targeted) || !Array.isArray(session.levels)
       || !session.levels.length || session.levels.some(level => ![1, 2, 3, 4, 5].includes(level))
       || !Array.isArray(session.questions) || session.questions.length !== session.length
       || new Set(session.questions.map(item => item.id)).size !== session.length
-      || session.questions.some(item => !lookup.has(item.id) || !session.levels.includes(lookup.get(item.id).level)
-        || (targeted && !session.reviewTopics.some(target => target.level === lookup.get(item.id).level && target.topic === lookup.get(item.id).topic))
-        || !validChoice(item.id, item.order) || item.order.length !== lookup.get(item.id).options.length)
+      || session.questions.some(item => !savedLookup.has(item.id) || !session.levels.includes(savedLookup.get(item.id).level)
+        || (targeted && !session.reviewTopics.some(target => target.level === savedLookup.get(item.id).level && target.topic === savedLookup.get(item.id).topic))
+        || !validChoice(item.id, item.order) || item.order.length !== savedLookup.get(item.id).options.length)
       || !Number.isInteger(session.index) || session.index < 0 || session.index >= session.length
       || typeof session.ended !== 'boolean' || !Array.isArray(session.answers)
       || session.answers.length < session.index || session.answers.length > session.index + 1
@@ -195,18 +247,31 @@ export function restoreProgress(raw, bank) {
       if (answer.id !== session.questions[index].id || !validChoice(answer.id, answer.selected) || !answer.selected.length) {
         throw new Error('Invalid saved answer')
       }
-      answer.correct = isCorrect(lookup.get(answer.id), answer.selected)
+      if (typeof answer.correct !== 'boolean') throw new Error('Invalid saved score')
+      if (!legacy && !session.snapshotNotice && answer.correct !== isCorrect(savedLookup.get(answer.id), answer.selected)) throw new Error('Saved score does not match snapshot')
     })
     if (session.answers.length > session.index) session.selected = [...session.answers[session.index].selected]
+    if (legacy) {
+      session.questions = snapshotQuestions(session.questions, [...savedLookup.values()])
+      session.snapshotNotice = 'Recovered legacy session: original question text was not saved. Recovered questions and answer keys use the bank available at migration and may differ from the original assessment; recorded scores are retained.'
+    }
+    if (session.sessionId !== undefined && typeof session.sessionId !== 'string') throw new Error('Invalid session identity')
+    if (session.endedAt !== undefined && !Number.isFinite(session.endedAt)) throw new Error('Invalid end time')
+    if (archived && (!session.ended || !session.sessionId)) throw new Error('Invalid archived session')
+    return session
   }
-  return { version: bankVersion, history, active: session || null }
+  const restored = sessions.map(session => restoreSession(session, true))
+  if (new Set(restored.map(session => session.sessionId)).size !== restored.length) throw new Error('Duplicate archived session')
+  let progress = { version: progressVersion, history, active: data.active ? restoreSession(data.active) : null, sessions: restored }
+  if (data.sessions === undefined && progress.active?.ended && !progress.active.sessionId) progress = archiveSession(progress, null)
+  return progress
 }
 
 export function summarize(session, bank) {
   const lookup = new Map(bank.map(question => [question.id, question]))
   const topics = new Map()
   for (const answer of session.answers) {
-    const question = lookup.get(answer.id)
+    const question = session.questions.find(item => item.id === answer.id)?.snapshot || lookup.get(answer.id)
     const label = `${question.level} stars · ${question.topic}`
     const record = topics.get(label) || { topic: label, total: 0, correct: 0 }
     record.total++
