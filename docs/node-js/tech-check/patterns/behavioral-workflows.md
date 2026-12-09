@@ -4,15 +4,15 @@ outline: [2, 3]
 
 # Behavioral patterns: requests and collaboration
 
-Five worked patterns for routing requests, representing operations, coordinating peers, changing state-specific behavior and defining workflow skeletons. Existing [Strategy and Observer](../18-patterns.md#t18-q04) remain their shared worked lessons.
+Behavioral patterns help objects work together. This page covers handler chains, commands, coordination, state changes and shared workflows. See also [Strategy](../18-patterns.md#t18-q04) and [Observer](../18-patterns.md#observer).
 
-Examples are standalone `.mjs` files for Node.js 24.18.0, using built-in modules only. Keep experiments in an owned lab. [Pattern overview](../18-patterns.md) supplies selection criteria; exercises remain your separate practice.
+Start with each explanation and its small example. Run one JavaScript block at a time in a separate `.mjs` file with `node filename.mjs`. No packages are needed. The expandable sections contain longer examples for a second reading. [Back to the pattern overview](../18-patterns.md).
 
 ---
 
 <!-- tech-check: t18-q15; level: 2 -->
 
-### How does Chain of Responsibility stop, delegate and preserve failure?
+## Chain of Responsibility
 
 *Study depth: Intermediate*
 
@@ -26,26 +26,36 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Chain of Responsibility passes a request through handlers that may deal with it or pass it on. **Define how a handler reports “handled,” “pass on” and “failed.”** Also define what happens when no handler accepts the request.
-
-Order matters: an earlier handler can prevent later ones from running. A failure is not automatically a reason to try the next handler; doing so could hide an error or repeat an effect. Make stopping and error behavior part of the agreement.
+A support request passes through several staff members until someone can help. **Each handler can handle the request or pass it to the next handler.** Order matters.
 
 </div>
 
-<span class="notes-section-label">**Keep pass, handled and failed distinct**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-A failed handler does not silently become a request to try the next one.
-
-```mermaid
-flowchart TD
- Request["Request"] --> A["Handler A"]
- A --> Decision{"A outcome"}
- Decision -->|handled| Done["Stop with result"]
- Decision -->|pass| B["Handler B"]
- Decision -->|failed| Error["Propagate failure under contract"]
- B --> End["Apply the same outcomes or explicit no-handler policy"]
+```js
+function helpDesk(request) {
+  if (request === 'password') return 'Help desk: reset password';
+  return technicalSupport(request);
+}
+function technicalSupport(request) {
+  if (request === 'server') return 'Technical support: inspect server';
+  throw new Error('No handler for this request');
+}
+console.log(helpDesk('password')); // Help desk: reset password
+console.log(helpDesk('server')); // Technical support: inspect server
 ```
 
+The help desk handles passwords and forwards other requests. Technical support is the final handler here. Express middleware uses a related idea: a handler can finish the response or call `next()`. Passing a request along is different from ignoring an error.
+
+
+```mermaid
+flowchart LR
+ A["Request"] --> B{"Help desk can handle?"}
+ B -->|Yes| C["Reset password"]
+ B -->|No| D["Technical support"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -112,7 +122,7 @@ Only null delegates; a result envelope handles the request. Throws/rejections st
 
 Swallowing a denial and falling through can bypass policy. An unbounded/dynamically cyclic chain can fail to terminate. This array-based chain has no next callback, so next-called-twice is avoided rather than solved generically. Use direct dispatch for a fixed obvious receiver.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Is every middleware list this exact pattern? It may resemble a chain, but first-handler, all-validator and next/error semantics differ. Explain the actual continuation contract.
 
@@ -128,11 +138,14 @@ Chain of Responsibility passes a request through candidate handlers.
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q16; level: 2 -->
 
-### How does Command separate an operation from its invoker, and what can undo promise?
+## Command
 
 *Study depth: Intermediate*
 
@@ -146,26 +159,34 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Command represents an operation separately from the code that triggers it. The caller can ask for the operation without knowing the details of the component that performs it.
-
-**Define execution, retry and undo separately.** A command object does not prove the caller has permission, make repeated execution safe or guarantee reversal. Restoring a local value you own is different from undoing an external effect, such as a payment, which may require a separate action that can also fail.
+A restaurant waiter records an order and sends it to the kitchen later. **Command stores an action separately from the code that triggers it.** The action can be passed around and executed when needed.
 
 </div>
 
-<span class="notes-section-label">**Separate execution from undo**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-Undo is an explicit operation whose feasibility depends on the effect. External compensation can fail independently.
-
-```mermaid
-flowchart TD
- Invoker["Invoker"] --> Command["Command describes requested operation"]
- Command --> Receiver["Receiver executes after checks"]
- Receiver --> Effect["Result or effect"]
- Effect --> Undo{"Undo or compensation supported?"}
- Undo -->|yes| Reverse["Run separate checked reverse action and observe outcome"]
- Undo -->|no| Contract["Report the defined limitation"]
+```js
+const kitchen = { cook: meal => `Cooking ${meal}` };
+function createMealOrder(meal) {
+  return { execute: () => kitchen.cook(meal) };
+}
+const queue = [createMealOrder('soup'), createMealOrder('pasta')];
+for (const command of queue) {
+  console.log(command.execute());
+}
+// Cooking soup
+// Cooking pasta
 ```
 
+Each command remembers its meal. The queue only needs to know about `execute()`. Node.js job queues use a related separation, though durable queues normally store data rather than JavaScript functions. Retry and undo need their own rules; wrapping an action does not make either safe.
+
+
+```mermaid
+flowchart LR
+ A["Create meal order"] --> B["Queue"] --> C["execute"] --> D["Kitchen cooks meal"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -234,7 +255,7 @@ The command owns the operation request and captured before-state; the store is t
 
 An in-memory already-executed flag is not durable idempotency. Captured credentials can expire, and a queued command must be authorized at execution. Undo can fail or conflict; compensation is a new fallible operation. Use direct service calls when no scheduling/history/invoker separation is needed.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Can a command be plain data? Yes. A type/payload envelope plus a handler can represent it; serialization, compatibility, authorization and deduplication still need explicit design.
 
@@ -250,11 +271,14 @@ Command represents an operation so an invoker can trigger it without knowing its
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q19; level: 2 -->
 
-### How does Mediator coordinate peers without becoming a global dependency hub?
+## Mediator
 
 *Study depth: Intermediate*
 
@@ -268,26 +292,37 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Mediator coordinates a group of components so they do not all need to call each other directly. It gives one interaction a clear place for deciding which component acts next.
-
-**Define operation order, overlapping work and failure handling explicitly.** Centralizing calls does not answer those questions automatically. Keep a mediator focused on one coherent interaction; a global object that handles every event can become difficult to understand and change.
+In a restaurant, the waiter coordinates the kitchen and the table. They do not all need to call each other. **Mediator moves coordination into one component.** Each participant keeps a smaller job.
 
 </div>
 
-<span class="notes-section-label">**Coordinate one focused interaction**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-Peers communicate through the mediator for this workflow. Ordering and failure handling remain explicit mediator responsibilities.
-
-```mermaid
-flowchart TD
- Trigger["One interaction begins"] --> M["Focused mediator"]
- M --> A["Peer A"]
- A -->|outcome| M
- M --> B["Peer B"]
- B -->|outcome| M
- M --> End["Agreed result or failure"]
+```js
+const kitchen = { prepare: meal => `Prepared ${meal}` };
+const table = { serve: dish => `Table receives: ${dish}` };
+const waiter = {
+  order(meal) {
+    const dish = kitchen.prepare(meal);
+    return table.serve(dish);
+  }
+};
+console.log(waiter.order('soup'));
+// Table receives: Prepared soup
 ```
 
+The waiter is the mediator. The kitchen does not know the table, and the table does not know the kitchen. Mediator focuses on communication between participants; Facade focuses on a simple interface for a subsystem. Avoid making one mediator responsible for the whole application.
+
+
+```mermaid
+flowchart LR
+ A["Customer order"] --> B["Waiter: mediator"]
+ B --> C["Kitchen prepares meal"]
+ C --> B
+ B --> D["Table receives meal"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -369,7 +404,7 @@ The peers do not hold references to each other; the mediator owns their collabor
 
 Centralizing unrelated flows creates a god object and hidden event cycles. A Facade emphasizes a simplified entry point; a Mediator emphasizes peer interaction, and one service may play both roles. Use direct composition when there are only two obvious calls and no coordination policy.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Does busy=false mean no remote effects remain? Only under the collaborators’ promised completion contract; detached background work would break that assumption.
 
@@ -385,11 +420,14 @@ Mediator centralizes a set of collaborating peers so they need not call one anot
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q21; level: 2 -->
 
-### How does State change permitted behavior as an object moves through its lifecycle?
+## State
 
 *Study depth: Intermediate*
 
@@ -403,24 +441,46 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-State gives different lifecycle states their own behavior. An object delegates an operation to its current state, and defined transitions determine which state can come next. For example, a draft and a published item may permit different actions.
-
-**A `status` field alone is not the State pattern.** The pattern organizes state-specific behavior. Check that a transition is allowed before changing the object, so a rejected action does not leave it partly modified.
+An order allows different actions before and after payment. **State puts state-specific behavior into separate objects.** The order delegates to its current state, and an action can move it to another state.
 
 </div>
 
-<span class="notes-section-label">**Check before changing the lifecycle**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-This is an illustrative document lifecycle. Each state defines permitted operations and valid transitions.
-
-```mermaid
-flowchart TD
- Draft["Draft: editable behavior"] -->|allowed publish transition| Published["Published: published-state behavior"]
- Published -->|allowed archive transition| Archived["Archived: restricted behavior"]
- Request["Requested operation"] --> Validate["Current state checks operation before mutation"]
- Validate -->|not allowed| Reject["Reject without partial state change"]
+```js
+const paid = {
+  pay() { throw new Error('Already paid'); },
+  ship(order) { order.state = shipped; return 'Order shipped'; }
+};
+const shipped = {
+  pay() { throw new Error('Already paid'); },
+  ship() { throw new Error('Already shipped'); }
+};
+const draft = {
+  pay(order) { order.state = paid; return 'Payment accepted'; },
+  ship() { throw new Error('Pay before shipping'); }
+};
+class Order {
+  constructor() { this.state = draft; }
+  pay() { return this.state.pay(this); }
+  ship() { return this.state.ship(this); }
+}
+const order = new Order();
+console.log(order.pay()); // Payment accepted
+console.log(order.ship()); // Order shipped
 ```
 
+`Order` exposes the same methods throughout its life. The current state decides their behavior. A draft rejects shipping; a paid order permits it. This models behavior only, not a payment provider. Unlike Strategy, state changes follow the object's lifecycle rather than just a caller's algorithm choice.
+
+
+```mermaid
+stateDiagram-v2
+ [*] --> Draft
+ Draft --> Paid: pay
+ Paid --> Shipped: ship
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -489,7 +549,7 @@ The context exposes a stable API, while state-specific handlers decide which act
 
 Directly exposing a writable status bypasses transition guards. Separate processes require authoritative version/transaction checks; a closure cannot synchronize replicas. Strategy chooses an algorithm for a common operation; State models behavior tied to lifecycle/transitions. A switch is clearer when there are few stable states.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Can the context choose its state object internally? Yes. Encapsulation of transition rules matters more than whether each state uses a class or an object of functions.
 
@@ -505,11 +565,14 @@ State delegates behavior according to the current lifecycle state and permitted 
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q22; level: 2 -->
 
-### How does Template Method define a workflow while allowing selected steps to vary?
+## Template Method
 
 *Study depth: Intermediate*
 
@@ -524,25 +587,38 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Template Method defines a workflow in a base class and lets subclasses customize selected steps. **The overall sequence stays fixed while designated steps vary.** Specify what each overridable step may do and what the complete workflow must still guarantee.
-
-JavaScript does not make the template method unchangeable through a `final` keyword. Use clear conventions and contract tests to protect required behavior, such as validation order and cleanup, when subclasses add their own steps.
+Every report follows the same steps, but its final format may differ. **Template Method keeps a workflow in a base class and lets subclasses change selected steps.**
 
 </div>
 
-<span class="notes-section-label">**Keep the workflow fixed and selected steps variable**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-A subclass supplies the permitted variation. Contract checks protect the complete sequence and cleanup.
-
-```mermaid
-flowchart TD
- Template["Template method"] --> Validate["Required validation step"]
- Validate --> Hook["Overridable operation step"]
- Hook --> Finish["Required completion or error handling"]
- Finish --> Cleanup["Owned cleanup under workflow policy"]
- Subclass["Subclass implementation"] -.-> Hook
+```js
+class Report {
+  generate(rows) {
+    const title = 'Sales report';
+    return this.format(title, rows);
+  }
+  format() { throw new Error('Choose a report format'); }
+}
+class TextReport extends Report {
+  format(title, rows) {
+    return `${title}: ${rows.join(', ')}`;
+  }
+}
+console.log(new TextReport().generate(['Book', 'Pen']));
+// Sales report: Book, Pen
 ```
 
+`generate()` defines the workflow. `TextReport` supplies only the formatting step. Factory Method varies creation of an object; Template Method can vary any selected workflow step. JavaScript does not prevent subclasses from overriding `generate()`, so keeping the workflow intact is a design agreement.
+
+
+```mermaid
+flowchart LR
+ A["generate"] --> B["Base class sets title"] --> C["Subclass formats rows"] --> D["Return report"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -616,7 +692,7 @@ Both parsers reuse the inherited parse → validate → save sequence. Invalid p
 
 Calling overridable hooks before required initialization or letting a subclass bypass validation breaks the workflow. Constructor injection/a pipeline of functions may be simpler than inheritance. Unlike Factory Method, the varying step here performs parsing rather than constructing a product; the patterns can coexist but their intents differ.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 How is this different from Strategy? Template Method varies steps through an inherited skeleton; Strategy composes an interchangeable algorithm into a context. Prefer the clearer variation boundary.
 
@@ -632,9 +708,12 @@ Template Method fixes a workflow skeleton and lets subclasses provide selected s
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
+
 ## Revision
 
-Try each question without opening its answer. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
+Use these optional recall exercises after reading the lessons. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
 
 <!-- revision-covers: t18-q15 -->
 

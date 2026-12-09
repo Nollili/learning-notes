@@ -4,15 +4,15 @@ outline: [2, 3]
 
 # Structural patterns
 
-Bridge, Composite, Facade, Flyweight and Proxy complete the structural family. [Adapter and Decorator](../18-patterns.md#t18-q03) already have the shared worked reader-contract lesson; reuse it rather than duplicate its implementation.
+Structural patterns help you connect objects. This page covers Bridge, Composite, Facade, Flyweight and Proxy. The main page also explains [Adapter](../18-patterns.md#t18-q03) and [Decorator](../18-patterns.md#decorator).
 
-Examples are standalone `.mjs` files for Node.js 24.18.0, using built-in modules only. Keep experiments in an owned lab. [Pattern overview](../18-patterns.md) supplies selection criteria; exercises remain your separate practice.
+Start with each explanation and its small example. Run one JavaScript block at a time in a separate `.mjs` file with `node filename.mjs`. No packages are needed. The expandable sections contain longer examples for a second reading. [Back to the pattern overview](../18-patterns.md).
 
 ---
 
 <!-- tech-check: t18-q10; level: 2 -->
 
-### How does Bridge let two dimensions of a design vary independently?
+## Bridge
 
 *Study depth: Intermediate*
 
@@ -26,24 +26,49 @@ Source mapping: [R063](../requirements.md#r063), [R163](../requirements.md#r163)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Bridge separates two aspects of a design that need to change independently. One side exposes the operation the caller uses; the other supplies how that operation is carried out. **Connect the two sides instead of creating a subclass for every possible combination.**
-
-An Adapter makes an existing interface compatible with another interface. Bridge is chosen to let both sides evolve independently from the start, rather than mainly to repair an incompatibility.
+A shop sends different messages through different channels. The message type and delivery channel can change separately. **Bridge connects two parts that can vary independently.** Here, an order message works with either email or SMS.
 
 </div>
 
-<span class="notes-section-label">**Connect the two independent dimensions**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-The abstraction delegates to a selected implementation instead of requiring a subclass for every pair.
-
-```mermaid
-flowchart TD
- A["Operation abstraction A"] --> I["Implementation interface"]
- B["Operation abstraction B"] --> I
- I --> X["Implementation X"]
- I --> Y["Implementation Y"]
+```js
+class OrderMessage {
+  constructor(channel) {
+    this.channel = channel;
+  }
+  send(orderId) {
+    return this.channel.send(`Order ${orderId} is ready`);
+  }
+}
+class RefundMessage {
+  constructor(channel) {
+    this.channel = channel;
+  }
+  send(orderId) {
+    return this.channel.send(`Order ${orderId} was refunded`);
+  }
+}
+const email = { send: text => `Email: ${text}` };
+const sms = { send: text => `SMS: ${text}` };
+console.log(new OrderMessage(email).send(42));
+// Email: Order 42 is ready
+console.log(new RefundMessage(sms).send(42));
+// SMS: Order 42 was refunded
 ```
 
+Message classes decide the content; channel objects decide how it is sent. You can combine either message with either channel. These channels only return strings; they do not contact real providers. Bridge plans for two kinds of variation; Adapter helps an existing incompatible interface fit.
+
+
+```mermaid
+flowchart LR
+ A["Order message"] --> C["Email channel"]
+ A --> D["SMS channel"]
+ B["Refund message"] --> C
+ B --> D
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -109,7 +134,7 @@ The two report classes and two implementation objects produce all four combinati
 
 Extracting a Bridge for one stable combination adds wiring without useful variation. Check which axis changed before adding another subclass. For small requirements, two composed functions may be clearer than the class representation.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Can a Bridge be introduced during refactoring? Yes; the distinction from Adapter is intent and responsibility, not a required point in the project timeline.
 
@@ -125,11 +150,14 @@ Bridge separates an abstraction from its implementation so both can evolve indep
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q11; level: 2 -->
 
-### How does Composite give leaves and groups one usable contract?
+## Composite
 
 *Study depth: Intermediate*
 
@@ -143,25 +171,34 @@ Source mapping: [R063](../requirements.md#r063), [R163](../requirements.md#r163)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Composite represents individual items and groups as a tree. Both provide the same operation, so a caller can use a group much as it uses one item. A group applies the operation to its children and combines their results as defined by the application.
-
-**A common interface does not make every tree safe to process.** Limit depth and size, detect or prevent cycles, and decide who may change the children. Also define how group operations combine results and handle failures.
+A shopping basket can contain individual products and gift boxes. A gift box can contain more products or boxes. **Composite gives individual items and groups the same operation.** The caller asks for a price without checking which kind of item it received.
 
 </div>
 
-<span class="notes-section-label">**Use one operation across a tree**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-A group delegates to children through the same contract. The traversal still needs depth, size and cycle rules.
+```js
+const product = cents => ({ price: () => cents });
+const box = items => ({
+  price: () => items.reduce((total, item) => total + item.price(), 0)
+});
+const giftBox = box([product(500), product(300)]);
+const basket = box([giftBox, product(200)]);
+console.log(basket.price()); // 1000 (cents)
+```
+
+Every item has `price()`. A box calls it on each child, including other boxes. This works well for trees such as folders, menus or grouped orders. This small example assumes valid items and no circular references; real input needs checks.
+
 
 ```mermaid
 flowchart TD
- Caller["Caller invokes operation"] --> Root["Composite group"]
- Root --> LeafA["Leaf A: same operation"]
- Root --> GroupB["Nested group: same operation"]
- GroupB --> LeafB["Leaf B"]
- GroupB --> LeafC["Leaf C"]
+ A["Basket: 1000 cents"] --> B["Gift box: 800 cents"]
+ A --> C["Product: 200 cents"]
+ B --> D["Product: 500 cents"]
+ B --> E["Product: 300 cents"]
 ```
 
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -232,7 +269,7 @@ Product and Bundle expose price while the internal traversal applies a common to
 
 Exposing a mutable children array can invalidate ownership and introduce cycles. Unlimited depth or repeated subtrees can exhaust CPU/stack even when each group looks small. A flat list is simpler when nesting is not a real domain concept.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Does Composite require every leaf to support addChild? No. Uniform domain operations do not justify meaningless mutation methods on leaves.
 
@@ -248,11 +285,14 @@ Composite represents a part-whole tree so callers can apply the same operation t
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q12; level: 2 -->
 
-### How does Facade simplify a subsystem without pretending it is transactional?
+## Facade
 
 *Study depth: Intermediate*
 
@@ -266,31 +306,36 @@ Source mapping: [R063](../requirements.md#r063), [R163](../requirements.md#r163)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-A Facade gives callers one focused, simpler way to use a subsystem with several parts. It hides details the caller does not need to coordinate directly.
-
-**A simpler entry point does not change the underlying failure guarantees.** If its second step fails, the first step may already have changed something. Design authorization, transactions and rollback separately; putting calls behind one method does not automatically provide them.
+Booking a trip may involve a hotel and a train. **Facade gives the caller one simple entry point to several components.** The caller does not need to know their individual method names or order.
 
 </div>
 
-<span class="notes-section-label">**A facade hides coordination, not partial effects**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-If step two fails, step one may already have changed state. Any compensation or transaction must be designed separately.
-
-```mermaid
-sequenceDiagram
- participant C as Caller
- participant F as Facade
- participant A as Subsystem A
- participant B as Subsystem B
- C->>F: One focused operation
- F->>A: Step one
- A-->>F: Completed effect
- F->>B: Step two
- B-->>F: Failure
- F-->>C: Failure under the facade contract
- Note over A,B: Step one is not automatically undone
+```js
+const hotel = { reserve: name => `Hotel reserved for ${name}` };
+const train = { book: name => `Train booked for ${name}` };
+const travelDesk = {
+  bookTrip(name) {
+    return [hotel.reserve(name), train.book(name)];
+  }
+};
+console.log(travelDesk.bookTrip('Anna').join('\n'));
+// Hotel reserved for Anna
+// Train booked for Anna
 ```
 
+`travelDesk` is the facade. It coordinates the two services. These are local demonstrations, not real bookings. If a real train booking fails after the hotel succeeds, a facade does not automatically undo the hotel booking. Use it to simplify a subsystem, not to hide failures.
+
+
+```mermaid
+flowchart LR
+ A["Caller"] --> B["Travel desk: bookTrip"]
+ B --> C["Hotel: reserve"]
+ B --> D["Train: book"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -347,7 +392,7 @@ The caller asks for preview, not a sequence of low-level calls. The returned DTO
 
 A facade that grows into every business workflow becomes a dependency hub. Split by cohesive use case. For actual multi-step writes, define the transaction or compensation boundary explicitly; catching an error does not undo earlier calls. Compare with a plain application service: the same object can play both roles.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 How is this different from Adapter? The facade simplifies a multi-collaborator use case rather than translating one incompatible provider interface.
 
@@ -363,11 +408,14 @@ A Facade offers a focused entry point to a subsystem.
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q13; level: 2 -->
 
-### How does Flyweight share intrinsic state without leaking per-request data?
+## Flyweight
 
 *Study depth: Intermediate*
 
@@ -381,23 +429,32 @@ Source mapping: [R063](../requirements.md#r063), [R163](../requirements.md#r163)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Flyweight saves memory by sharing data that many objects have in common. This shared data is called intrinsic state. Data that changes per user, task or use is extrinsic state and is supplied separately.
-
-**Share common immutable data; keep user-specific mutable data separate.** Otherwise one request can affect another. Limit how much shared data is retained too: a cache that grows forever can lose the memory benefit the pattern was intended to provide.
+A map may show thousands of trees. Each tree has its own position, but many use the same picture. **Flyweight shares common data while keeping per-item data separate.**
 
 </div>
 
-<span class="notes-section-label">**Separate shared data from per-use data**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-Common immutable data can be reused. Request-specific mutable values stay with their callers.
+```js
+const oakStyle = Object.freeze({ image: 'oak.svg', color: 'green' });
+const trees = [
+  { x: 10, y: 20, style: oakStyle },
+  { x: 80, y: 40, style: oakStyle }
+];
+console.log(trees[0].style === trees[1].style); // true
+console.log(trees[0].x === trees[1].x); // false
+```
+
+Both trees refer to the same style object, but keep separate positions. The shared style is called intrinsic state; position is extrinsic state. Use this when repeated data uses meaningful memory. A cache that keeps every style forever can create a new memory problem.
+
 
 ```mermaid
 flowchart TD
- A["Use A: its own mutable context"] --> Shared["Shared immutable intrinsic data"]
- B["Use B: its own mutable context"] --> Shared
- Shared --> Limit["Bound retention of shared entries"]
+ A["Tree at 10,20"] --> C["Shared oak style"]
+ B["Tree at 80,40"] --> C
 ```
 
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -450,7 +507,7 @@ Only two descriptors can be retained. Text is passed per operation and not captu
 
 Caching by arbitrary text/user/tenant can retain private data and grow without bound. Sharing mutable descriptors couples callers. Use direct immutable constants for a tiny static domain; use a measured bounded cache/eviction policy only when the actual key space requires it.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 How does Flyweight differ from Singleton? Flyweight can maintain many shared instances keyed by intrinsic state; Singleton restricts a particular capability to one instance in its scope.
 
@@ -466,11 +523,14 @@ Flyweight shares reusable intrinsic state while callers supply changing extrinsi
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q14; level: 2 -->
 
-### How can Proxy control access while preserving the reader contract?
+## Proxy
 
 *Study depth: Intermediate*
 
@@ -485,25 +545,43 @@ Source mapping: [R063](../requirements.md#r063), [R163](../requirements.md#r163)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-A Proxy stands in for another object or component and controls how callers reach it. It may check permission, delay loading or make a remote call while providing the expected reader interface.
-
-**Check access using the correct caller identity and sufficiently current permission data.** Preserve the reader's results and errors, including remote failures. JavaScript's `Proxy` feature can intercept operations, but using a trap does not by itself create a complete or correct authorization system.
+A photo viewer may delay loading a large image until someone opens it. **Proxy stands in front of another object and controls access to it.** It offers the same operation to the caller.
 
 </div>
 
-<span class="notes-section-label">**Keep access control in the proxy path**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-The proxy preserves the reader contract while deciding whether and how to call the real reader.
-
-```mermaid
-flowchart TD
- Caller["Caller and trusted identity"] --> Proxy["Proxy reader"]
- Proxy --> Check{"Current permission allows read?"}
- Check -->|yes| Real["Real reader or remote reader"]
- Real --> Outcome["Preserve agreed result or failure"]
- Check -->|no| Deny["Return the contract-defined denial"]
+```js
+function createPhotoProxy(filename) {
+  let photo;
+  return {
+    display() {
+      if (!photo) {
+        console.log(`Loading ${filename}`);
+        photo = { display: () => `Showing ${filename}` };
+      }
+      return photo.display();
+    }
+  };
+}
+const photo = createPhotoProxy('holiday.jpg');
+console.log(photo.display()); // Loading holiday.jpg, then Showing holiday.jpg
+console.log(photo.display()); // Showing holiday.jpg
 ```
 
+The first call creates the photo object; the second reuses it. This models lazy loading without reading a real file. A proxy can also check access or cache results. The design pattern does not require JavaScript's built-in `Proxy` API.
+
+
+```mermaid
+flowchart LR
+ A["display"] --> B["Photo proxy"]
+ B --> C{"Photo loaded?"}
+ C -->|No| D["Create photo"]
+ C -->|Yes| E["Show photo"]
+ D --> E
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -570,7 +648,7 @@ The reader is not invoked on denial or invalid input. Revocation is visible beca
 
 A permission check followed by a separate write can race with revocation/state changes; the authoritative operation needs the appropriate atomic policy. A remote proxy adds transport/deadline/partial-failure concerns. Prefer direct injection when no access/remote/lazy boundary exists. Decorator emphasizes added behavior; Proxy emphasizes controlled substitution/access.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Is hiding a button equivalent to this protection proxy? No. Every protected server operation still needs authoritative authorization; client visibility is only presentation.
 
@@ -588,9 +666,12 @@ A Proxy stands in for another capability to control access, loading or remote in
 
 Security reference: [OWASP authorization checks and fail-closed behavior](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). The proxy fixture does not implement authentication.
 
+:::::
+
+
 ## Revision
 
-Try each question without opening its answer. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
+Use these optional recall exercises after reading the lessons. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
 
 <!-- revision-covers: t18-q10 -->
 

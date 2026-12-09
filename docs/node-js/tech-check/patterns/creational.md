@@ -4,15 +4,15 @@ outline: [2, 3]
 
 # Creational patterns
 
-Five patterns for controlling construction and ownership. Prefer the simplest creation boundary that expresses the required variation.
+Creational patterns help you create objects. These five patterns offer different ways to choose, assemble, copy or share them.
 
-Examples are standalone `.mjs` files for Node.js 24.18.0, using built-in modules only. Keep experiments in an owned lab. [Pattern overview](../18-patterns.md) supplies selection criteria; exercises remain your separate practice.
+Start with each explanation and its small example. Run one JavaScript block at a time in a separate `.mjs` file with `node filename.mjs`. No packages are needed. The expandable sections contain longer examples for a second reading. [Back to the pattern overview](../18-patterns.md).
 
 ---
 
 <!-- tech-check: t18-q05; level: 2 -->
 
-### How does Factory Method vary construction inside a stable workflow?
+## Factory Method
 
 *Study depth: Intermediate*
 
@@ -26,25 +26,42 @@ Source mapping: [R063](../requirements.md#r063), [R162](../requirements.md#r162)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Factory Method keeps a workflow in a creator class and lets a subclass override the method that creates a needed component. **The workflow stays the same while the created component changes.** For example, an import workflow can keep its reading and validation steps while a subclass chooses the parser.
-
-A standalone function that selects and returns an object is a useful simple factory, but it is not automatically the classic Factory Method pattern. Choose based on whether you actually need that overridable creation step.
+A delivery company prepares every parcel in the same way, but different branches choose different transport. **A subclass chooses the object used by an inherited workflow.** A subclass is a class that extends another class. Here, `deliver()` is the workflow and `createTransport()` is the factory method.
 
 </div>
 
-<span class="notes-section-label">**Vary creation inside the workflow**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-The creator owns the sequence. The subclass customizes the designated construction step.
-
-```mermaid
-flowchart TD
- Workflow["Creator import workflow"] --> Read["Read input"]
- Read --> Factory["Call overridable createParser"]
- Factory --> Parser["Subclass supplies compatible parser"]
- Parser --> Parse["Parse and validate using the fixed workflow"]
- Parse --> Result["Return agreed result"]
+```js
+class Delivery {
+  createTransport() {
+    throw new Error('Choose a transport');
+  }
+  deliver(parcel) {
+    const transport = this.createTransport();
+    return transport.send(parcel);
+  }
+}
+class BikeDelivery extends Delivery {
+  createTransport() {
+    return { send: parcel => `Bike delivers ${parcel}` };
+  }
+}
+console.log(new BikeDelivery().deliver('books'));
+// Bike delivers books
 ```
 
+`BikeDelivery` inherits `deliver()`. When that method calls `this.createTransport()`, the bike version runs. Another subclass could supply a van without changing the delivery steps. Use this when you already need an inherited workflow; passing a transport directly is often simpler.
+
+
+```mermaid
+flowchart LR
+ A["deliver books"] --> B["createTransport"]
+ B --> C["Bike transport"]
+ C --> D["send books"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -106,7 +123,7 @@ The workflow validates input and output regardless of which concrete creator sup
 
 An override that weakens the output contract breaks substitution. Trace which factory method actually ran before blaming serialization. Constructor injection or a direct encoder argument avoids inheritance when the workflow has no other useful creator abstraction.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Why is JsonReport different from a createEncoder(type) switch? The subclass supplies a creation hook used by an inherited workflow; the switch is a separate simple-factory idiom.
 
@@ -122,11 +139,14 @@ A creator defines a workflow and delegates creation through an overridable metho
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q06; level: 2 -->
 
-### How does Abstract Factory keep a family of collaborators compatible?
+## Abstract Factory
 
 *Study depth: Intermediate*
 
@@ -140,26 +160,42 @@ Source mapping: [R063](../requirements.md#r063), [R162](../requirements.md#r162)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-An Abstract Factory creates a related set of components through agreed interfaces. For example, one factory might supply readers and writers that use the same storage backend. **The components must work together as a compatible family**, rather than merely coming from several methods named `create...`.
-
-This arrangement does not make different storage backends behave identically. Transactions, errors and other behavior still need explicit rules and tests.
+Imagine a shop that sells matching furniture sets. A modern set includes a modern chair and a modern table. **One factory creates a family of objects that belong together.** The customer can choose a different family without changing how they use its products.
 
 </div>
 
-<span class="notes-section-label">**Keep each family compatible**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-Select a factory family first. Its reader and writer must agree on the storage contract.
+```js
+const modernFurniture = {
+  createChair: () => ({ describe: () => 'Modern chair' }),
+  createTable: () => ({ describe: () => 'Modern table' })
+};
+const classicFurniture = {
+  createChair: () => ({ describe: () => 'Classic chair' }),
+  createTable: () => ({ describe: () => 'Classic table' })
+};
+function furnishRoom(factory) {
+  return [factory.createChair().describe(), factory.createTable().describe()];
+}
+console.log(furnishRoom(modernFurniture).join(', '));
+// Modern chair, Modern table
+console.log(furnishRoom(classicFurniture).join(', '));
+// Classic chair, Classic table
+```
+
+`furnishRoom()` uses the same method names for either family. In Node.js, a factory might provide a reader and writer for the same storage system. Use this when several related components must change together; one object does not usually need a whole family factory.
+
 
 ```mermaid
 flowchart TD
- Choice["Choose storage family"] --> File["File family factory"]
- Choice --> DB["Database family factory"]
- File --> FR["File reader"]
- File --> FW["Compatible file writer"]
- DB --> DR["Database reader"]
- DB --> DW["Compatible database writer"]
+ A["Choose furniture factory"] --> B["Modern family"]
+ A --> C["Classic family"]
+ B --> D["Modern chair and table"]
+ C --> E["Classic chair and table"]
 ```
 
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -220,7 +256,7 @@ Every product from this factory shares its private Map, while another factory ha
 
 Mixing a reader from one family with a writer from another loses the compatibility guarantee. Contract-test both halves and their interaction. A single composition factory returning ready collaborators is often simpler; Abstract Factory earns its cost when product families vary together.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Does “same interface” mean a memory and SQL implementation are interchangeable? Only when they preserve the relevant behavior, including errors, visibility, ownership and concurrency.
 
@@ -236,11 +272,14 @@ An Abstract Factory supplies a related family of products behind agreed interfac
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q07; level: 2 -->
 
-### When does Builder help, and how does build avoid leaking mutable state?
+## Builder
 
 *Study depth: Intermediate*
 
@@ -254,25 +293,41 @@ Source mapping: [R063](../requirements.md#r063), [R162](../requirements.md#r162)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-A Builder collects the steps or options needed to create a complex object, then produces a validated result. Use it when those steps make construction clearer than a simple options object would.
-
-**A finished result should not change when the builder is used again**, unless that sharing is explicitly intended. Returning the builder's mutable internal object can let later builder calls accidentally alter a previously built result. Decide whether `build()` makes an independent copy or transfers the result once.
+A sandwich order may have several optional ingredients. **Builder creates a result in small, named steps.** The builder stores the unfinished order; `build()` returns the finished result.
 
 </div>
 
-<span class="notes-section-label">**Do not return the mutable builder state accidentally**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-A completed result needs the independence or transfer semantics promised by build.
-
-```mermaid
-flowchart TD
- Steps["Configure builder through meaningful steps"] --> State["Mutable builder state"]
- State --> Build["build validates and creates or transfers result"]
- Build --> Result["Finished result with defined ownership"]
- State --> Later["Later builder changes"]
- Later --> Check["Must not alter earlier result unless sharing was explicit"]
+```js
+class SandwichBuilder {
+  constructor() {
+    this.ingredients = ['bread'];
+  }
+  add(ingredient) {
+    this.ingredients.push(ingredient);
+    return this;
+  }
+  build() {
+    return { ingredients: [...this.ingredients] };
+  }
+}
+const builder = new SandwichBuilder();
+const lunch = builder.add('cheese').add('tomato').build();
+builder.add('lettuce');
+console.log(lunch.ingredients.join(', '));
+// bread, cheese, tomato
 ```
 
+Returning `this` lets us connect calls with dots. `build()` copies the array, so adding lettuce later does not change `lunch`. These ingredients are strings; nested objects would need a separate copying decision. A plain options object is simpler for a small fixed order.
+
+
+```mermaid
+flowchart LR
+ A["Bread"] --> B["Add cheese"] --> C["Add tomato"] --> D["build: copy ingredients"] --> E["Finished sandwich"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -332,7 +387,7 @@ Input arrays and finished arrays are copied; nested columns are frozen too. The 
 
 Fluent methods do not automatically make a Builder useful. Validate complete cross-field invariants at build when individual steps cannot establish them. Returning this.#columns directly or freezing only the outer object reintroduces aliasing. A one-shot builder must document that it cannot be reused.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Why validate again at build? Individual valid steps can combine into an invalid product; the finished-product boundary owns the complete invariant.
 
@@ -348,11 +403,14 @@ Builder collects meaningful construction steps before producing a validated prod
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q08; level: 2 -->
 
-### How does Prototype create from an exemplar without confusing copying and delegation?
+## Prototype
 
 *Study depth: Intermediate*
 
@@ -366,24 +424,38 @@ Source mapping: [R063](../requirements.md#r063), [R162](../requirements.md#r162)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Prototype creates a new object by cloning an existing example. Define which data is copied, which data may be shared and which behavior the clone must preserve. **Mutable data that the new object should own needs an independent copy.** A shallow copy can still share nested objects.
-
-**`Object.create(source)` creates delegation, not a snapshot.** Property lookup can reach the original object through the prototype chain. That is different from copying its current data into an independent object.
+An office uses the same report template every week. **Prototype creates a new object by copying an existing example.** The new report can change without changing the template.
 
 </div>
 
-<span class="notes-section-label">**Compare cloning with delegation**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-An independent clone owns the mutable data it needs. Object.create follows a lookup relationship instead of taking a snapshot.
-
-```mermaid
-flowchart TD
- Source["Exemplar object"] --> Clone["Explicit cloning policy"]
- Clone --> Copy["New object with independent owned mutable data"]
- Child["Object.create source"] -->|missing own property lookup| Source
- Source --> Change["Later source changes may affect delegated lookup"]
+```js
+const template = {
+  title: 'Weekly report',
+  sections: ['Sales', 'Orders'],
+  clone() {
+    return { ...this, sections: [...this.sections] };
+  }
+};
+const report = template.clone();
+report.title = 'December report';
+report.sections.push('Returns');
+console.log(template.sections.join(', ')); // Sales, Orders
+console.log(report.sections.join(', ')); // Sales, Orders, Returns
 ```
 
+`clone()` copies the outer object and its array of strings. The method is shared, but the mutable array is separate. This is different from JavaScript prototype inheritance: `Object.create(template)` creates a lookup relationship, not an independent copy. Use cloning when an existing object is a useful starting template.
+
+
+```mermaid
+flowchart LR
+ A["Report template"] -->|clone| B["New report"]
+ A --> C["Original sections"]
+ B --> D["Separate sections array"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -439,7 +511,7 @@ clone explicitly reconstructs the class and copies its tag array. structuredClon
 
 Adding a nested object requires an updated clone contract. A generic JSON roundtrip loses unsupported values and representation information. Prefer plain immutable data or an explicit constructor when cloning a rich object would hide identity/resource semantics.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Can Prototype share immutable objects? Yes if deliberately documented; independence is required only for the state the clone promises to own.
 
@@ -455,11 +527,14 @@ Prototype creates a new product from an existing exemplar through a defined clon
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/globals.html#structuredclonevalue-options). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q09; level: 2 -->
 
-### What does Singleton guarantee, and when is explicit application ownership safer?
+## Singleton
 
 *Study depth: Intermediate*
 
@@ -474,24 +549,37 @@ Source mapping: [R063](../requirements.md#r063), [R162](../requirements.md#r162)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-A Singleton provides one instance within a defined scope and a way to access it. Be precise about that scope: one application context or loaded module does not mean one instance across all processes and server replicas.
-
-**A singleton's mutable state is shared by its callers.** Storing the current user there can mix data between requests, and an unlimited cache can keep growing. Explicitly creating and passing an application-owned object often makes its lifetime, cleanup and tests easier to understand.
+Several parts of an application may need the same configuration. **Singleton provides one shared instance within a defined scope.** In this example, every call to `getConfig()` in this module returns the same object.
 
 </div>
 
-<span class="notes-section-label">**Name the singleton scope**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-All callers in one scope reach the same instance. Another process has its own instance unless an external design provides shared state.
+```js
+let config;
+function getConfig() {
+  if (!config) {
+    config = Object.freeze({ currency: 'EUR' });
+  }
+  return config;
+}
+const checkoutConfig = getConfig();
+const reportConfig = getConfig();
+console.log(checkoutConfig === reportConfig); // true
+console.log(checkoutConfig.currency); // EUR
+```
+
+The first call creates the object. Later calls reuse it. `Object.freeze()` prevents changes to this flat configuration. Another Node.js process has its own memory and instance. Do not store the current request's user in shared state. Passing configuration to components explicitly often makes tests easier.
+
 
 ```mermaid
 flowchart TD
- A["Caller A in application context"] --> One["One shared instance in this scope"]
- B["Caller B in application context"] --> One
- Other["Another process or application context"] --> Separate["Its own instance"]
- Owner["Explicit application owner"] -.->|constructs, supplies and closes| One
+ A["Checkout"] --> C["getConfig"]
+ B["Reports"] --> C
+ C --> D["Same configuration object"]
 ```
 
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -536,7 +624,7 @@ This is one instance per explicitly created application owner. Another owner del
 
 Fail rather than silently accept contradictory second configuration. Do not put currentUser on a shared capability. Prefer injecting the configuration object directly when global discovery is unnecessary. A resource-owning singleton still needs startup failure handling and disposal; object uniqueness does not solve lifecycle.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Why call this scoped Singleton rather than claim one object forever? The scope is part of the guarantee; the example deliberately makes it reviewable and test-isolatable.
 
@@ -552,9 +640,12 @@ Singleton restricts access to one instance within a defined owner/scope.
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
+
 ## Revision
 
-Try each question without opening its answer. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
+Use these optional recall exercises after reading the lessons. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
 
 <!-- revision-covers: t18-q05 -->
 

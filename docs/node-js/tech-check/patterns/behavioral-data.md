@@ -4,15 +4,15 @@ outline: [2, 3]
 
 # Behavioral patterns: expressions, traversal and history
 
-Four worked patterns for bounded expression semantics, traversal/resource ownership, opaque snapshots and operations over stable node types. These examples use owned in-memory data; production parsers/cursors/history need their actual boundary contracts.
+These four patterns help you evaluate rules, visit values one at a time, restore saved state and add operations to existing object types. Start with the small examples before exploring the longer versions.
 
-Examples are standalone `.mjs` files for Node.js 24.18.0, using built-in modules only. Keep experiments in an owned lab. [Pattern overview](../18-patterns.md) supplies selection criteria; exercises remain your separate practice.
+Start with each explanation and its small example. Run one JavaScript block at a time in a separate `.mjs` file with `node filename.mjs`. No packages are needed. The expandable sections contain longer examples for a second reading. [Back to the pattern overview](../18-patterns.md).
 
 ---
 
 <!-- tech-check: t18-q17; level: 2 -->
 
-### How does Interpreter evaluate a small language without executing arbitrary code?
+## Interpreter
 
 *Study depth: Intermediate*
 
@@ -26,26 +26,37 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Interpreter represents the rules of a small language and defines how its expressions produce a result. For example, it can evaluate a limited filter expression against a record.
-
-**A deliberately limited language is different from running arbitrary JavaScript.** Allow only the intended syntax, and limit nesting depth and evaluation work. An expression can be syntactically valid while the record it examines is invalid, so check those separately.
+A shop may let staff combine simple filtering rules. **Interpreter represents the rules of a small language and evaluates them.** Here, the language has a minimum-price rule and an AND rule.
 
 </div>
 
-<span class="notes-section-label">**Evaluate only the intended language**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-Syntax bounds and record validation protect different parts of the interpreter contract.
+```js
+const atLeast = cents => ({
+  interpret: product => product.price >= cents
+});
+const and = (left, right) => ({
+  interpret: product => left.interpret(product) && right.interpret(product)
+});
+const inStock = { interpret: product => product.stock > 0 };
+const rule = and(atLeast(1000), inStock);
+console.log(rule.interpret({ price: 1500, stock: 2 })); // true
+console.log(rule.interpret({ price: 1500, stock: 0 })); // false
+```
+
+Each expression knows how to evaluate itself. The AND expression combines two smaller expressions. This example builds expressions directly; parsing text would be another step. A simple `if` is better for one fixed rule. Never use `eval()` to run rules supplied by users.
+
 
 ```mermaid
 flowchart TD
- Expression["Filter expression"] --> Parse["Parse allowed grammar with size and depth limits"]
- Parse --> Tree["Bounded expression tree"]
- Record["Record to inspect"] --> Validate["Validate record data"]
- Tree --> Eval["Evaluate within a work budget"]
- Validate --> Eval
- Eval --> Result["Result or deliberate failure"]
+ A["AND rule"] --> B["Price at least 1000 cents"]
+ A --> C["Stock greater than zero"]
+ B --> D["Both true: product matches"]
+ C --> D
 ```
 
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -132,7 +143,7 @@ Compilation visits every expression before runtime short-circuiting, so an inval
 
 Adding unbounded regex, recursion or general property paths changes the resource/security contract. An AST without a clear grammar is not a safe language by itself. A normal parameterized query/filter object is simpler when no language is needed; avoid translating unchecked fields directly into SQL.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Is JSON.parse an Interpreter for this domain? It parses JSON syntax; this filter’s grammar and price/stock semantics are still your application responsibility.
 
@@ -148,11 +159,14 @@ Interpreter represents a grammar and defines how its expressions are evaluated.
 
 [Documentation](https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q18; level: 2 -->
 
-### How does Iterator expose traversal while preserving resource ownership?
+## Iterator
 
 *Study depth: Intermediate*
 
@@ -166,26 +180,39 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Iterator lets callers visit values one at a time without knowing how the collection stores them. A generator is one way to implement this traversal protocol.
-
-**Define cleanup when traversal finishes, stops early or fails.** If traversal opens a file or cursor, decide which code closes it. Simply creating an iterator should not quietly leave an eagerly opened resource without a clear cleanup path.
+A playlist lets you move through songs one at a time without handling its storage yourself. **Iterator provides a standard way to visit values in a collection.** JavaScript can do this with a generator and `for...of`.
 
 </div>
 
-<span class="notes-section-label">**Close traversal on early exit**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-This is a resource-owning generator design. The owner must also handle manually abandoned iterators.
-
-```mermaid
-flowchart TD
- Start["Start traversal"] --> Open["Acquire owned cursor when iteration begins"]
- Open --> Next["Request next value"]
- Next --> Use["Consumer processes value"]
- Use -->|continue| Next
- Use -->|break| Close["Iterator closing runs owned cleanup"]
- Next -->|exhaustion or producer failure| Close
+```js
+function* playlist() {
+  yield 'Morning song';
+  yield 'Evening song';
+}
+const songs = playlist();
+console.log(songs.next().value); // Morning song
+console.log(songs.next().value); // Evening song
+console.log(songs.next().done); // true
+for (const song of playlist()) {
+  console.log(song);
+}
+// Morning song
+// Evening song
 ```
 
+`function*` declares a generator. Each `yield` supplies one value and pauses until the next request. Calling `playlist()` again creates a fresh iterator. For iterators that open files or other resources, early stopping must also release those resources.
+
+
+```mermaid
+flowchart LR
+ A["next"] --> B["Morning song"]
+ B --> C["next"] --> D["Evening song"]
+ D --> E["next: done"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -270,7 +297,7 @@ Generator execution begins at the first pull, when open runs. The for-of break c
 
 Opening a cursor before returning an unstarted generator is a common leak: return before its first next does not enter that generator’s finally. Explicitly own a never-consumed resource or acquire it lazily. A throwing close can replace a primary failure unless the API preserves both. Use arrays when the collection is small and already materialized.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Does early break undo values already processed? No. Traversal cleanup and rollback of consumer effects are separate contracts.
 
@@ -286,11 +313,14 @@ Iterator provides sequential traversal without exposing a collection’s represe
 
 [Documentation](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-generator-objects). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q20; level: 2 -->
 
-### How does Memento restore owned state without exposing its internals?
+## Memento
 
 *Study depth: Intermediate*
 
@@ -304,27 +334,49 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Memento lets an object, called the originator, save its own state and restore it later. Another component, called the caretaker, holds the saved snapshots without needing to understand or change their contents.
-
-**A snapshot restores only the state covered by that object's design.** It does not automatically undo an external effect. Define what is saved and how restoration works; holding a snapshot is not the same as having a general rollback mechanism.
+A text editor can save a draft before an edit. **Memento stores a snapshot that the original object can restore later.** The code keeping the snapshot does not need to edit its contents.
 
 </div>
 
-<span class="notes-section-label">**Let the originator restore its own snapshot**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-The caretaker stores an opaque memento. Restoration covers only the state promised by the originator.
-
-```mermaid
-sequenceDiagram
- participant O as Originator
- participant C as Caretaker
- O-->>C: Save opaque snapshot
- O->>O: Change owned state
- C->>O: Ask originator to restore saved snapshot
- O->>O: Validate and restore covered state
- Note over O,C: External effects are outside this snapshot unless explicitly designed otherwise
+```js
+function createEditor() {
+  let text = '';
+  const snapshots = new WeakMap();
+  return {
+    write(value) { text = value; },
+    read() { return text; },
+    save() {
+      const token = {};
+      snapshots.set(token, text);
+      return token;
+    },
+    restore(token) {
+      if (!snapshots.has(token)) throw new Error('Unknown snapshot');
+      text = snapshots.get(token);
+    }
+  };
+}
+const editor = createEditor();
+editor.write('Hello');
+const saved = editor.save();
+editor.write('Changed');
+editor.restore(saved);
+console.log(editor.read()); // Hello
 ```
 
+The editor stores text privately. `save()` returns a token; a `WeakMap` connects that token to the saved text without exposing the text in the token. Only this editor can restore its snapshots. Restoring local text cannot undo an email or other external action.
+
+
+```mermaid
+flowchart LR
+ A["Text: Hello"] -->|save| B["Snapshot token"]
+ A -->|edit| C["Text: Changed"]
+ B -->|restore| D["Text: Hello again"]
+```
+
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -391,7 +443,7 @@ WeakMap entries bind opaque tokens to their originator’s string snapshots. The
 
 An unbounded caretaker history still retains memory. A mutable object snapshot needs an explicit copy policy; an alias is not a memento. Cross-user history can expose private state. For persistence, define versioned checkpoint data and authorization separately. A direct immutable-state history is often simpler when opacity is not useful.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Is Memento the same as event sourcing? No. A snapshot captures state; an event log records events under a separate durability/replay contract. A system can use both.
 
@@ -407,11 +459,14 @@ Memento lets an originator capture/restores its state through snapshots held by 
 
 [Documentation](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). References explain runtime mechanics; the design choices and bounded contracts are the teaching examples above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q23; level: 2 -->
 
-### How does Visitor add operations to a stable object structure?
+## Visitor
 
 *Study depth: Intermediate*
 
@@ -426,26 +481,44 @@ Source mapping: [R063](../requirements.md#r063), [R164](../requirements.md#r164)
 
 <p class="notes-core-answer__title">Core answer</p>
 
-Visitor puts operations on a family of node types into separate visitor objects. Each node calls the visitor method intended for its type. This is useful when the node types are fairly stable but you often need new operations over them.
-
-**Adding an operation is easier, but adding a node type means updating the visitors.** Choose the pattern for that trade-off, not merely because a method is named `accept()`. Define how missing visitor methods or unsupported node types fail.
+A shop has different product types. It may need several operations over them, such as shipping estimates and labels. **Visitor keeps an operation separate from the objects it visits.** Each object directs the visitor to its type-specific method.
 
 </div>
 
-<span class="notes-section-label">**Dispatch by node type**</span>
+<span class="notes-section-label">**Everyday example**</span>
 
-A visitor adds one operation across supported types. Adding another node type requires revisiting those visitors.
+```js
+class Book {
+  constructor(title) { this.title = title; }
+  accept(visitor) { return visitor.visitBook(this); }
+}
+class Furniture {
+  constructor(name) { this.name = name; }
+  accept(visitor) { return visitor.visitFurniture(this); }
+}
+const shipping = {
+  visitBook: book => `${book.title}: small parcel`,
+  visitFurniture: item => `${item.name}: delivery van`
+};
+for (const item of [new Book('Node basics'), new Furniture('Desk')]) {
+  console.log(item.accept(shipping));
+}
+// Node basics: small parcel
+// Desk: delivery van
+```
+
+Each `accept()` selects the right visitor method. A new label visitor can provide another operation without changing the product classes. Adding a new product type requires updating visitors. Use this when object types are fairly stable and operations change often; a direct function is simpler for small cases.
+
 
 ```mermaid
 flowchart TD
- Walk["Traversal calls node.accept visitor"] --> Type{"Node type"}
- Type -->|type A| A["visitor.visitA node"]
- Type -->|type B| B["visitor.visitB node"]
- Type -->|unsupported| Fail["Defined missing-method or unsupported-type failure"]
- A --> Result["Visitor operation result"]
- B --> Result
+ A["Product accepts visitor"] --> B["Book: visitBook"]
+ A --> C["Furniture: visitFurniture"]
+ B --> D["Small parcel"]
+ C --> E["Delivery van"]
 ```
 
+::::: details Further reading and practice
 
 :::: details Deeper explanation and additional examples
 
@@ -519,7 +592,7 @@ accept selects literal versus add; each visitor then implements its operation ac
 
 A visitor missing a node method fails at runtime in this JS representation; typed exhaustiveness/contracts can improve diagnostics. Do not let visitors mutate supposedly immutable nodes or hide authorization/effects in a formatting operation. Interpreter can use a visitor, but grammar semantics and operation organization are distinct concerns.
 
-<span class="notes-section-label">**Examiner follow-up**</span>
+<span class="notes-section-label">**A useful distinction**</span>
 
 Why not just put evaluate and format methods on nodes? That is often simpler for few stable operations. Visitor helps when operations vary more often than the node family.
 
@@ -537,9 +610,12 @@ Visitor separates operations from a stable family of node types.
 
 Security reference: [OWASP Node.js guidance](https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html) supports avoiding untrusted-code execution; the bounded Interpreter is a domain-specific data evaluator.
 
+:::::
+
+
 ## Revision
 
-Try each question without opening its answer. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
+Use these optional recall exercises after reading the lessons. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
 
 <!-- revision-covers: t18-q17 -->
 

@@ -247,6 +247,30 @@ export const nodeTechCheckPaths = [
         "type": "Explanation"
       },
       {
+        "id": "/node-js/tech-check/patterns/creational",
+        "title": "Creational patterns",
+        "href": "/node-js/tech-check/patterns/creational",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/patterns/structural",
+        "title": "Structural patterns",
+        "href": "/node-js/tech-check/patterns/structural",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/patterns/behavioral-workflows",
+        "title": "Behavioral workflows",
+        "href": "/node-js/tech-check/patterns/behavioral-workflows",
+        "type": "Explanation"
+      },
+      {
+        "id": "/node-js/tech-check/patterns/behavioral-data",
+        "title": "Behavioral data and traversal",
+        "href": "/node-js/tech-check/patterns/behavioral-data",
+        "type": "Explanation"
+      },
+      {
         "id": "/node-js/tech-check/progressive-projects#project-2-http-application",
         "title": "Build an HTTP application",
         "href": "/node-js/tech-check/progressive-projects#project-2-http-application",

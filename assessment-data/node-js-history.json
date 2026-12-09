@@ -5,8 +5,8 @@
     {
       "id": "session-2026-11-19T19:48:42.201123+00:00",
       "createdAt": "2026-11-19T19:48:42.201123+00:00",
-      "updatedAt": "2026-11-19T20:01:19.470007+00:00",
-      "status": "in_progress",
+      "updatedAt": "2026-12-07T15:34:41.310234+00:00",
+      "status": "paused",
       "settings": {
         "track": "Tech Check",
         "initialMaximumTarget": 1,
@@ -31,7 +31,7 @@
       "pendingInteraction": {
         "type": "answer",
         "questionId": "q-2026-11-19T20:01:19.470007+00:00",
-        "question": "Question 3 \u2014 Read a JSON file\n\nUse Node.js 22, CommonJS (.cjs). Implement async function readPreferences(filePath). Read the UTF-8 file asynchronously, parse its JSON, and return the parsed value. If reading fails or JSON is invalid, let the returned promise reject with the original error. Do not log or replace errors. Use only built-in Node.js modules. No validation of the parsed value is required.\n\n```js\nasync function readPreferences(filePath) {\n  // Your implementation\n}\n```\n\nExample file contents: {\"theme\":\"dark\",\"fontSize\":16}. await readPreferences(filePath) should return { theme: \"dark\", fontSize: 16 }. Missing files and invalid JSON must reject. You may use an IDE, documentation, and execution. Paste your code here or identify a local solution file."
+        "question": "Question 3 — Read a JSON file\n\nUse Node.js 22, CommonJS (.cjs). Implement async function readPreferences(filePath). Read the UTF-8 file asynchronously, parse its JSON, and return the parsed value. If reading fails or JSON is invalid, let the returned promise reject with the original error. Do not log or replace errors. Use only built-in Node.js modules. No validation of the parsed value is required.\n\n```js\nasync function readPreferences(filePath) {\n  // Your implementation\n}\n```\n\nExample file contents: {\"theme\":\"dark\",\"fontSize\":16}. await readPreferences(filePath) should return { theme: \"dark\", fontSize: 16 }. Missing files and invalid JSON must reject. You may use an IDE, documentation, and execution. Paste your code here or identify a local solution file."
       },
       "remainingWork": [
         "assessment",
@@ -167,7 +167,7 @@
         "Serverless"
       ],
       "coveragePlan": {
-        "approximateMainQuestions": "15\u201320",
+        "approximateMainQuestions": "15–20",
         "approach": "Interleave types and groups; shorter coding tasks; retain broader shared-topic scope; split R153 and R154 categories.",
         "completed": [
           {
@@ -199,7 +199,968 @@
         "2": "partially correct with important omissions",
         "3": "meets requirement",
         "4": "correct, reasoned and handles relevant edge cases"
-      }
+      },
+      "pauseReason": "Student requested a fresh session; pending interaction preserved."
+    },
+    {
+      "id": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-07T15:34:41.310234+00:00",
+      "updatedAt": "2026-12-08T15:02:49.366541+00:00",
+      "status": "completed",
+      "settings": {
+        "track": "Tech Check",
+        "initialMaximumTarget": 2,
+        "scope": "all",
+        "exerciseConstraints": {
+          "codingTasks": false,
+          "outputTracing": true,
+          "allowedTypes": [
+            "theory",
+            "debugging by inspection",
+            "practical scenario",
+            "output tracing"
+          ],
+          "reportLimitation": "Implementation ability is not directly assessed or verified."
+        },
+        "length": "full",
+        "frameworks": [
+          "Express",
+          "NestJS"
+        ],
+        "databases": [
+          "PostgreSQL"
+        ],
+        "databaseFamiliarity": {
+          "PostgreSQL": "a bit"
+        },
+        "cloudPlatforms": [
+          "AWS"
+        ],
+        "feedbackStyle": "coached",
+        "runtime": {
+          "nodeVersion": "22",
+          "moduleFormat": "CommonJS"
+        }
+      },
+      "setupAnswers": [
+        {
+          "field": "track_and_target",
+          "answer": "tech check 1-2 stars up to L2 levels",
+          "timestamp": "2026-12-07T15:35:54.093910+00:00",
+          "interpretation": "Ambiguous; clarification requested because tracks are independent."
+        },
+        {
+          "field": "track_and_target_clarification",
+          "answer": "tech check 1 star and 2 stars questions",
+          "timestamp": "2026-12-07T15:35:54.093910+00:00",
+          "interpretation": "Tech Check cumulative through 2 stars; no Level Up target."
+        },
+        {
+          "field": "scope",
+          "answer": "all topics",
+          "timestamp": "2026-12-07T15:36:13.985532+00:00"
+        },
+        {
+          "field": "exerciseConstraints",
+          "answer": "can I have a session without me coding? call order tasks are fine",
+          "timestamp": "2026-12-07T15:36:55.780448+00:00"
+        },
+        {
+          "field": "length",
+          "answer": "full",
+          "timestamp": "2026-12-07T15:37:12.762694+00:00"
+        },
+        {
+          "field": "frameworks",
+          "answer": "express nest",
+          "timestamp": "2026-12-07T15:37:31.450247+00:00"
+        },
+        {
+          "field": "databases",
+          "answer": "postgres a bit",
+          "timestamp": "2026-12-07T15:38:04.151031+00:00"
+        },
+        {
+          "field": "cloudPlatforms",
+          "answer": "aws",
+          "timestamp": "2026-12-07T15:39:09.728764+00:00"
+        },
+        {
+          "field": "feedbackStyle",
+          "answer": "coached",
+          "timestamp": "2026-12-07T15:39:59.452440+00:00"
+        }
+      ],
+      "coverage": [],
+      "currentQuestion": "q-2026-12-08T14:59:33.246137+00:00",
+      "pendingInteraction": {
+        "type": "finished",
+        "message": "Session completed at student-requested total of 30 main questions."
+      },
+      "remainingWork": [],
+      "report": {
+        "requested": {
+          "track": "Tech Check",
+          "initialMaximumTarget": 2,
+          "scope": "all",
+          "exerciseConstraints": {
+            "codingTasks": false,
+            "outputTracing": true,
+            "allowedTypes": [
+              "theory",
+              "debugging by inspection",
+              "practical scenario",
+              "output tracing"
+            ],
+            "reportLimitation": "Implementation ability is not directly assessed or verified."
+          },
+          "length": "full",
+          "frameworks": [
+            "Express",
+            "NestJS"
+          ],
+          "databases": [
+            "PostgreSQL"
+          ],
+          "databaseFamiliarity": {
+            "PostgreSQL": "a bit"
+          },
+          "cloudPlatforms": [
+            "AWS"
+          ],
+          "feedbackStyle": "coached",
+          "runtime": {
+            "nodeVersion": "22",
+            "moduleFormat": "CommonJS"
+          }
+        },
+        "completedMainQuestions": 30,
+        "scoredQuestions": 29,
+        "excludedQuestions": [
+          {
+            "id": "q-2026-12-08T08:37:50.792800+00:00",
+            "reason": "Question wording cued that the current catch does not produce the expected message; student identified cue."
+          }
+        ],
+        "independent": {
+          "scoreSum": 55,
+          "maximumScore": 116,
+          "percentage": 47.4
+        },
+        "perTopic": {
+          "Modules": {
+            "questionCount": 1,
+            "scoreSum": 1,
+            "maximumScore": 4,
+            "percentage": 25.0
+          },
+          "Testing": {
+            "questionCount": 2,
+            "scoreSum": 3,
+            "maximumScore": 8,
+            "percentage": 37.5
+          },
+          "Events and event loop": {
+            "questionCount": 3,
+            "scoreSum": 9,
+            "maximumScore": 12,
+            "percentage": 75.0
+          },
+          "Networking and HTTPS": {
+            "questionCount": 2,
+            "scoreSum": 4,
+            "maximumScore": 8,
+            "percentage": 50.0
+          },
+          "Core APIs": {
+            "questionCount": 3,
+            "scoreSum": 7,
+            "maximumScore": 12,
+            "percentage": 58.3
+          },
+          "Core JavaScript": {
+            "questionCount": 3,
+            "scoreSum": 3,
+            "maximumScore": 12,
+            "percentage": 25.0
+          },
+          "Node.js runtime and CLI": {
+            "questionCount": 3,
+            "scoreSum": 7,
+            "maximumScore": 12,
+            "percentage": 58.3
+          },
+          "Frameworks": {
+            "questionCount": 1,
+            "scoreSum": 1,
+            "maximumScore": 4,
+            "percentage": 25.0
+          },
+          "Asynchronous programming and generators": {
+            "questionCount": 3,
+            "scoreSum": 5,
+            "maximumScore": 12,
+            "percentage": 41.7
+          },
+          "Debugging": {
+            "questionCount": 1,
+            "scoreSum": 0,
+            "maximumScore": 4,
+            "percentage": 0.0
+          },
+          "Architecture and patterns": {
+            "questionCount": 2,
+            "scoreSum": 5,
+            "maximumScore": 8,
+            "percentage": 62.5
+          },
+          "NPM and package configuration": {
+            "questionCount": 1,
+            "scoreSum": 1,
+            "maximumScore": 4,
+            "percentage": 25.0
+          },
+          "Documentation and code quality": {
+            "questionCount": 2,
+            "scoreSum": 5,
+            "maximumScore": 8,
+            "percentage": 62.5
+          },
+          "Serverless": {
+            "questionCount": 1,
+            "scoreSum": 2,
+            "maximumScore": 4,
+            "percentage": 50.0
+          },
+          "Error handling": {
+            "questionCount": 1,
+            "scoreSum": 2,
+            "maximumScore": 4,
+            "percentage": 50.0
+          }
+        },
+        "byQuestionType": {
+          "output tracing": {
+            "questionCount": 8,
+            "scoreSum": 12,
+            "maximumScore": 32,
+            "percentage": 37.5
+          },
+          "practical scenario": {
+            "questionCount": 12,
+            "scoreSum": 25,
+            "maximumScore": 48,
+            "percentage": 52.1
+          },
+          "debugging by inspection": {
+            "questionCount": 5,
+            "scoreSum": 10,
+            "maximumScore": 20,
+            "percentage": 50.0
+          },
+          "theory": {
+            "questionCount": 4,
+            "scoreSum": 8,
+            "maximumScore": 16,
+            "percentage": 50.0
+          }
+        },
+        "outcomes": {
+          "solution_revealed": 10,
+          "independently_correct": 7,
+          "hinted_then_correct": 7,
+          "hinted_then_solution_revealed": 2,
+          "hinted_then_explained": 3
+        },
+        "assistance": {
+          "independentlyCorrect": 7,
+          "hintedThenCorrect": 7,
+          "explanationOrSolutionNeeded": 15,
+          "explicitSkips": 0
+        },
+        "strengths": [
+          "Graceful shutdown Q19: 4/4 independently, including cleanup ordering and bounded wait.",
+          "Backpressure Q6: 3/4, identified drain and pausing production; local buffering semantics clarified.",
+          "Environment flags and CLI behavior Q8/Q18: 3/4 each.",
+          "Adapter Q28 and lint-versus-tests Q27: 3/4 each."
+        ],
+        "misconceptions": [
+          "CommonJS cache and shallow copies share object references (Q1/Q7).",
+          "Detached methods do not retain this receiver (Q21).",
+          "Async keyword does not offload CPU computation (Q24).",
+          "Promise.all rejection does not cancel other operations (Q17).",
+          "Timer callback errors escape an earlier synchronous try/catch (Q4, excluded practice).",
+          "Caret ranges, generator completion, async return documentation and relative fs paths needed help."
+        ],
+        "reviewProgress": [
+          {
+            "concept": "Closure retention from prior session",
+            "questionNumber": 29,
+            "independentScore": 2,
+            "assessment": "Recognized closure and predicted output, but requested explanation of retention. No independent mastery confirmed. Initial question included leading retention/arrow probes; no independent credit inferred from those cues."
+          }
+        ],
+        "studyActions": [
+          "Trace object identity and call receivers: CommonJS exports, shallow copies, detached methods/bind, and closures. Explain each without notes the next day.",
+          "Trace async execution: sync work versus microtasks/I/O, CPU blocking, catch recovery, timers and cancellation. Predict before execution and compare.",
+          "Practice application boundaries: middleware next, real components versus test doubles, and domain/infrastructure error mapping. Select concrete boundary tests."
+        ],
+        "requirements": {
+          "assessedMoreThanOnce": [
+            "R009",
+            "R012",
+            "R016",
+            "R020",
+            "R042",
+            "R109",
+            "R112",
+            "R118",
+            "R157"
+          ],
+          "lightlySampledOnce": [
+            "R005",
+            "R013",
+            "R017",
+            "R018",
+            "R021",
+            "R024",
+            "R026",
+            "R031",
+            "R033",
+            "R034",
+            "R035",
+            "R036",
+            "R044",
+            "R045",
+            "R049",
+            "R053",
+            "R056",
+            "R057",
+            "R062",
+            "R063",
+            "R069",
+            "R106",
+            "R107",
+            "R108",
+            "R115",
+            "R123",
+            "R148",
+            "R149",
+            "R150",
+            "R152",
+            "R156",
+            "R158",
+            "R163",
+            "R165",
+            "R166",
+            "R167",
+            "R168"
+          ],
+          "onlyExcludedPractice": [
+            "R014"
+          ],
+          "notSampled": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R006",
+            "R007",
+            "R008",
+            "R010",
+            "R011",
+            "R015",
+            "R023",
+            "R025",
+            "R027",
+            "R028",
+            "R029",
+            "R030",
+            "R032",
+            "R039",
+            "R040",
+            "R041",
+            "R043",
+            "R046",
+            "R052",
+            "R054",
+            "R055",
+            "R064",
+            "R067",
+            "R068",
+            "R070",
+            "R071",
+            "R072",
+            "R074",
+            "R081",
+            "R082",
+            "R090",
+            "R091",
+            "R092",
+            "R093",
+            "R099",
+            "R100",
+            "R101",
+            "R102",
+            "R105",
+            "R110",
+            "R111",
+            "R113",
+            "R114",
+            "R116",
+            "R117",
+            "R119",
+            "R120",
+            "R121",
+            "R122",
+            "R124",
+            "R125",
+            "R126",
+            "R127",
+            "R128",
+            "R129",
+            "R130",
+            "R131",
+            "R151",
+            "R153",
+            "R154",
+            "R155",
+            "R159",
+            "R160",
+            "R161",
+            "R162",
+            "R164",
+            "R169"
+          ],
+          "note": "Counts indicate question coverage, not proven requirement mastery. Hands-on implementation requirements remain unverified; secondary mappings do not add score weight."
+        },
+        "aboveTarget": {
+          "questions": 0,
+          "conclusion": "No above-target competence established; shared-topic broader scope was not treated as an upward probe."
+        },
+        "limits": [
+          "Hands-on implementation not assessed.",
+          "One explicitly cued question excluded (Q4). Q30 correction assisted by targeted wording; Q29 leading subquestions limit independent reasoning conclusions.",
+          "Code snippets executed on local Node.js v24.18.0 rather than declared Node.js 22; relied on stable semantics, no Node 22 execution claimed. Conceptual scenarios were inspected, not executed.",
+          "All eligible topic groups were touched, but many eligible requirements and subtopics were not sampled. Framework questions used Express; NestJS-specific knowledge was not sampled.",
+          "Active time across breaks could not be measured reliably. Student chose to finish after 30 questions.",
+          "Scores describe first independent attempts on this practice sample, not official Tech Check certification or Level Up L2 readiness."
+        ],
+        "unresolvedQuestions": []
+      },
+      "eligibleRequirements": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016",
+        "R017",
+        "R018",
+        "R020",
+        "R021",
+        "R023",
+        "R024",
+        "R025",
+        "R026",
+        "R027",
+        "R028",
+        "R029",
+        "R030",
+        "R031",
+        "R032",
+        "R033",
+        "R034",
+        "R035",
+        "R036",
+        "R039",
+        "R040",
+        "R041",
+        "R042",
+        "R043",
+        "R044",
+        "R045",
+        "R046",
+        "R049",
+        "R052",
+        "R053",
+        "R054",
+        "R055",
+        "R056",
+        "R057",
+        "R062",
+        "R063",
+        "R064",
+        "R067",
+        "R068",
+        "R069",
+        "R070",
+        "R071",
+        "R072",
+        "R074",
+        "R081",
+        "R082",
+        "R090",
+        "R091",
+        "R092",
+        "R093",
+        "R099",
+        "R100",
+        "R101",
+        "R102",
+        "R105",
+        "R106",
+        "R107",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114",
+        "R115",
+        "R116",
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122",
+        "R123",
+        "R124",
+        "R125",
+        "R126",
+        "R127",
+        "R128",
+        "R129",
+        "R130",
+        "R131",
+        "R148",
+        "R149",
+        "R150",
+        "R151",
+        "R152",
+        "R153",
+        "R154",
+        "R155",
+        "R156",
+        "R157",
+        "R158",
+        "R159",
+        "R160",
+        "R161",
+        "R162",
+        "R163",
+        "R164",
+        "R165",
+        "R166",
+        "R167",
+        "R168",
+        "R169"
+      ],
+      "eligibleTopics": [
+        "Core JavaScript",
+        "Node.js runtime and CLI",
+        "Modules",
+        "NPM and package configuration",
+        "Asynchronous programming and generators",
+        "Events and event loop",
+        "Core APIs",
+        "Frameworks",
+        "Serverless",
+        "Error handling",
+        "Debugging",
+        "Testing",
+        "Documentation and code quality",
+        "Networking and HTTPS",
+        "Architecture and patterns"
+      ],
+      "selectedTopics": [
+        "Core JavaScript",
+        "Node.js runtime and CLI",
+        "Modules",
+        "NPM and package configuration",
+        "Asynchronous programming and generators",
+        "Events and event loop",
+        "Core APIs",
+        "Frameworks",
+        "Serverless",
+        "Error handling",
+        "Debugging",
+        "Testing",
+        "Documentation and code quality",
+        "Networking and HTTPS",
+        "Architecture and patterns"
+      ],
+      "selectionNotes": [
+        "Cumulative Tech Check through 2 stars; broader shared-topic scope retained.",
+        "R153 limited to basic/intermediate framework category; R154 framework concepts only. R160–R161 errors only. R170–R171 excluded.",
+        "Underspecified overview labels are not treated as official detailed grading criteria.",
+        "No coding tasks at student request; implementation ability will remain unverified."
+      ],
+      "coveragePlan": {
+        "approximateMainQuestions": "40–60 plus follow-ups, flexible",
+        "approach": "Interleave topics and theory, tracing, debugging by inspection, and scenarios; retain breadth and review prior weaknesses without advance labels.",
+        "completed": [
+          {
+            "questionId": "q-2026-12-07T15:39:59.452440+00:00",
+            "primaryTopic": "Modules",
+            "requirementIds": [
+              "R026",
+              "R108"
+            ],
+            "independentScore": 1,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-07T15:58:31.254834+00:00",
+            "primaryTopic": "Testing",
+            "requirementIds": [
+              "R020",
+              "R053"
+            ],
+            "independentScore": 1,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T08:29:06.025875+00:00",
+            "primaryTopic": "Events and event loop",
+            "requirementIds": [
+              "R034",
+              "R009",
+              "R157"
+            ],
+            "independentScore": 3,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T08:37:50.792800+00:00",
+            "primaryTopic": "Error handling",
+            "requirementIds": [
+              "R016",
+              "R014"
+            ],
+            "independentScore": null,
+            "assistedScore": null,
+            "outcome": "solution_revealed",
+            "scoringExcluded": true,
+            "exclusionReason": "Question wording cued that the current catch does not produce the expected message; student identified cue."
+          },
+          {
+            "questionId": "q-2026-12-08T09:05:27.644733+00:00",
+            "primaryTopic": "Networking and HTTPS",
+            "requirementIds": [
+              "R158"
+            ],
+            "independentScore": 2,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T09:09:52.297117+00:00",
+            "primaryTopic": "Core APIs",
+            "requirementIds": [
+              "R012",
+              "R042",
+              "R115",
+              "R118"
+            ],
+            "independentScore": 3,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T09:15:11.696515+00:00",
+            "primaryTopic": "Core JavaScript",
+            "requirementIds": [
+              "R148"
+            ],
+            "independentScore": 1,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T09:33:36.038370+00:00",
+            "primaryTopic": "Node.js runtime and CLI",
+            "requirementIds": [
+              "R024",
+              "R109"
+            ],
+            "independentScore": 3,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T09:38:28.561971+00:00",
+            "primaryTopic": "Frameworks",
+            "requirementIds": [
+              "R123",
+              "R167",
+              "R168"
+            ],
+            "independentScore": 1,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T09:49:50.105707+00:00",
+            "primaryTopic": "Asynchronous programming and generators",
+            "requirementIds": [
+              "R152"
+            ],
+            "independentScore": 1,
+            "assistedScore": 2,
+            "outcome": "hinted_then_solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T10:02:33.431091+00:00",
+            "primaryTopic": "Debugging",
+            "requirementIds": [
+              "R018",
+              "R049"
+            ],
+            "independentScore": 0,
+            "assistedScore": 2,
+            "outcome": "hinted_then_explained"
+          },
+          {
+            "questionId": "q-2026-12-08T10:16:03.209998+00:00",
+            "primaryTopic": "Architecture and patterns",
+            "requirementIds": [
+              "R062"
+            ],
+            "independentScore": 2,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T10:21:53.618962+00:00",
+            "primaryTopic": "NPM and package configuration",
+            "requirementIds": [
+              "R069"
+            ],
+            "independentScore": 1,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T10:29:23.546189+00:00",
+            "primaryTopic": "Documentation and code quality",
+            "requirementIds": [
+              "R021"
+            ],
+            "independentScore": 2,
+            "assistedScore": 2,
+            "outcome": "hinted_then_solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T10:34:49.533629+00:00",
+            "primaryTopic": "Serverless",
+            "requirementIds": [
+              "R056",
+              "R057"
+            ],
+            "independentScore": 2,
+            "assistedScore": 2,
+            "outcome": "hinted_then_explained"
+          },
+          {
+            "questionId": "q-2026-12-08T11:01:55.078680+00:00",
+            "primaryTopic": "Networking and HTTPS",
+            "requirementIds": [
+              "R045"
+            ],
+            "independentScore": 2,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T11:07:14.661624+00:00",
+            "primaryTopic": "Asynchronous programming and generators",
+            "requirementIds": [
+              "R009",
+              "R031"
+            ],
+            "independentScore": 2,
+            "assistedScore": null,
+            "outcome": "hinted_then_explained"
+          },
+          {
+            "questionId": "q-2026-12-08T11:13:21.127458+00:00",
+            "primaryTopic": "Node.js runtime and CLI",
+            "requirementIds": [
+              "R112",
+              "R109"
+            ],
+            "independentScore": 3,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T11:26:01.491003+00:00",
+            "primaryTopic": "Events and event loop",
+            "requirementIds": [
+              "R035",
+              "R112"
+            ],
+            "independentScore": 4,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T11:31:49.698847+00:00",
+            "primaryTopic": "Core APIs",
+            "requirementIds": [
+              "R013",
+              "R036",
+              "R042"
+            ],
+            "independentScore": 2,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T11:47:53.647288+00:00",
+            "primaryTopic": "Core JavaScript",
+            "requirementIds": [
+              "R149"
+            ],
+            "independentScore": 0,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T11:56:24.104870+00:00",
+            "primaryTopic": "Testing",
+            "requirementIds": [
+              "R020"
+            ],
+            "independentScore": 2,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T11:59:42.967136+00:00",
+            "primaryTopic": "Core APIs",
+            "requirementIds": [
+              "R107",
+              "R012",
+              "R005"
+            ],
+            "independentScore": 2,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T12:33:41.513878+00:00",
+            "primaryTopic": "Node.js runtime and CLI",
+            "requirementIds": [
+              "R106",
+              "R118"
+            ],
+            "independentScore": 1,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T13:53:51.636208+00:00",
+            "primaryTopic": "Error handling",
+            "requirementIds": [
+              "R017",
+              "R044",
+              "R016"
+            ],
+            "independentScore": 2,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T13:58:40.706882+00:00",
+            "primaryTopic": "Events and event loop",
+            "requirementIds": [
+              "R033",
+              "R156",
+              "R157"
+            ],
+            "independentScore": 2,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T14:07:31.871595+00:00",
+            "primaryTopic": "Documentation and code quality",
+            "requirementIds": [
+              "R165",
+              "R166",
+              "R020"
+            ],
+            "independentScore": 3,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T14:21:36.513724+00:00",
+            "primaryTopic": "Architecture and patterns",
+            "requirementIds": [
+              "R063",
+              "R163"
+            ],
+            "independentScore": 3,
+            "assistedScore": null,
+            "outcome": "independently_correct"
+          },
+          {
+            "questionId": "q-2026-12-08T14:44:30.459736+00:00",
+            "primaryTopic": "Core JavaScript",
+            "requirementIds": [
+              "R150"
+            ],
+            "independentScore": 2,
+            "assistedScore": null,
+            "outcome": "solution_revealed"
+          },
+          {
+            "questionId": "q-2026-12-08T14:59:33.246137+00:00",
+            "primaryTopic": "Asynchronous programming and generators",
+            "requirementIds": [
+              "R009",
+              "R016"
+            ],
+            "independentScore": 2,
+            "assistedScore": 3,
+            "outcome": "hinted_then_correct"
+          }
+        ],
+        "revisedApproximateMainQuestions": 30,
+        "remainingMainQuestionsIncludingNext": 0,
+        "revisionReason": "Student explicitly requested one final question, 30 total, then finish."
+      },
+      "rubric": {
+        "0": "no demonstrated understanding",
+        "1": "major gaps",
+        "2": "partially correct with important omissions",
+        "3": "meets requirement",
+        "4": "correct, reasoned and handles relevant edge cases"
+      },
+      "timeBudget": {
+        "activeElapsedMinutes": null,
+        "measurementReliable": false,
+        "note": "Conversation spans breaks; active duration cannot be inferred. Student requested one final question then report at timing checkpoint."
+      },
+      "completedAt": "2026-12-08T15:02:49.366541+00:00"
     }
   ],
   "questions": [
@@ -251,7 +1212,7 @@
       "hints": [
         {
           "timestamp": "2026-11-19T19:53:07.759696+00:00",
-          "text": "You\u2019re on the right track: it is a closure, and next belongs to the surrounding function. An ordinary function could form the same closure; arrow syntax is not what causes it. Think about what happens to the local next variable each time makeTicketCounter(40) is called."
+          "text": "You’re on the right track: it is a closure, and next belongs to the surrounding function. An ordinary function could form the same closure; arrow syntax is not what causes it. Think about what happens to the local next variable each time makeTicketCounter(40) is called."
         }
       ],
       "outcome": "hinted_then_explained",
@@ -278,7 +1239,7 @@
       "id": "q-2026-11-19T19:58:38.705254+00:00",
       "sessionId": "session-2026-11-19T19:48:42.201123+00:00",
       "createdAt": "2026-11-19T19:58:38.705254+00:00",
-      "text": "Question 2 \u2014 npm scenario\n\nA teammate clones a Node.js project. Its package.json contains:\n\n```json\n{\n  \"scripts\": {\n    \"check\": \"eslint src\",\n    \"start\": \"node src/main.cjs\"\n  },\n  \"devDependencies\": {\n    \"eslint\": \"9.0.0\"\n  }\n}\n```\n\nThe repository also contains a matching package-lock.json, but no node_modules directory. Node.js and npm are installed.\n\nWhat commands should your teammate run to install the locked dependencies and then run the check script? Explain whether ESLint needs to be installed globally.",
+      "text": "Question 2 — npm scenario\n\nA teammate clones a Node.js project. Its package.json contains:\n\n```json\n{\n  \"scripts\": {\n    \"check\": \"eslint src\",\n    \"start\": \"node src/main.cjs\"\n  },\n  \"devDependencies\": {\n    \"eslint\": \"9.0.0\"\n  }\n}\n```\n\nThe repository also contains a matching package-lock.json, but no node_modules directory. Node.js and npm are installed.\n\nWhat commands should your teammate run to install the locked dependencies and then run the check script? Explain whether ESLint needs to be installed globally.",
       "primaryTopic": "NPM and package configuration",
       "requirementIds": [
         "R006",
@@ -311,7 +1272,7 @@
       "id": "q-2026-11-19T20:01:19.470007+00:00",
       "sessionId": "session-2026-11-19T19:48:42.201123+00:00",
       "createdAt": "2026-11-19T20:01:19.470007+00:00",
-      "text": "Question 3 \u2014 Read a JSON file\n\nUse Node.js 22, CommonJS (.cjs). Implement async function readPreferences(filePath). Read the UTF-8 file asynchronously, parse its JSON, and return the parsed value. If reading fails or JSON is invalid, let the returned promise reject with the original error. Do not log or replace errors. Use only built-in Node.js modules. No validation of the parsed value is required.\n\n```js\nasync function readPreferences(filePath) {\n  // Your implementation\n}\n```\n\nExample file contents: {\"theme\":\"dark\",\"fontSize\":16}. await readPreferences(filePath) should return { theme: \"dark\", fontSize: 16 }. Missing files and invalid JSON must reject. You may use an IDE, documentation, and execution. Paste your code here or identify a local solution file.",
+      "text": "Question 3 — Read a JSON file\n\nUse Node.js 22, CommonJS (.cjs). Implement async function readPreferences(filePath). Read the UTF-8 file asynchronously, parse its JSON, and return the parsed value. If reading fails or JSON is invalid, let the returned promise reject with the original error. Do not log or replace errors. Use only built-in Node.js modules. No validation of the parsed value is required.\n\n```js\nasync function readPreferences(filePath) {\n  // Your implementation\n}\n```\n\nExample file contents: {\"theme\":\"dark\",\"fontSize\":16}. await readPreferences(filePath) should return { theme: \"dark\", fontSize: 16 }. Missing files and invalid JSON must reject. You may use an IDE, documentation, and execution. Paste your code here or identify a local solution file.",
       "primaryTopic": "Core APIs",
       "requirementIds": [
         "R012",
@@ -332,6 +1293,1636 @@
       "latestScore": null,
       "verificationStatus": "Awaiting submitted code",
       "status": "awaiting_answer"
+    },
+    {
+      "id": "q-2026-12-07T15:39:59.452440+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-07T15:39:59.452440+00:00",
+      "text": "Question 1 — Shared settings\n\nRuntime: Node.js 22, CommonJS. These three files are in the same directory and run in a fresh process.\n\n```js\n// settings.cjs\nmodule.exports = { mode: 'draft' };\n```\n\n```js\n// editor.cjs\nconst settings = require('./settings.cjs');\nsettings.mode = 'published';\n```\n\n```js\n// main.cjs\nconst settings = require('./settings.cjs');\nrequire('./editor.cjs');\nconsole.log(settings.mode);\n```\n\nWhat does `node main.cjs` print, and why? Submit your prediction before running the code.",
+      "primaryTopic": "Modules",
+      "requirementIds": [
+        "R026",
+        "R108"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain CommonJS caching and shared exported object identity in a single process",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "commonjs-shared-export-object-mutated-by-side-effect-module",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-07T15:48:27.920005+00:00",
+          "answer": "draft",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Incorrect output prediction; no reasoning supplied. No correct explanation demonstrated."
+        },
+        {
+          "timestamp": "2026-12-07T15:49:56.400530+00:00",
+          "answer": "so that overwrites draft? what is this concept?",
+          "assistance": "hinted; explanation requested",
+          "score": null,
+          "evaluation": "Tentatively recognizes the property update and requests concept explanation; not an independent corrected answer."
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 1,
+      "verificationStatus": "Executed exact three-file snippet using local Node.js v24.18.0: published. Requested context is Node.js 22; CommonJS caching behavior here is not version-sensitive across these versions.",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-07T15:48:27.920005+00:00",
+          "text": "The prediction is incorrect. Consider whether both require calls receive separate objects or the same exported object. Also, does editor.cjs execute when main.cjs requires it? Would you like to retry with your reasoning, or receive the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-07T15:49:56.400530+00:00",
+        "text": "Yes. The output is published. This combines CommonJS module caching and shared object references. The first require executes settings.cjs and caches its exported object. Requiring editor.cjs executes its top-level code. Its require of settings.cjs receives the same cached object, and assigning settings.mode changes the property on that object. main.cjs therefore observes published. const prevents rebinding the variable but does not freeze the object. This is object mutation, not replacing the export or overwriting the source file."
+      },
+      "outcome": "solution_revealed",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-07T15:58:03.253934+00:00",
+          "studentQuestion": "and if require('./editor.cjs'); this wasnt there, it would have been draft right?",
+          "explanation": "Yes. In the shown fresh process, removing require('./editor.cjs') means editor.cjs is never executed, so its assignment never runs. The exported object's mode stays draft and main.cjs prints draft. A file's presence in the directory does not execute it.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-07T15:58:31.254834+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-07T15:58:31.254834+00:00",
+      "text": "Question 2 — Testing a delivery endpoint\n\nAn Express endpoint, POST /deliveries, validates a request, saves a delivery to PostgreSQL, and calls an external courier API.\n\nYou want an automated test that checks whether the HTTP route, validation, and database storage work together. The test must not contact the real courier service.\n\nHow would you set up this test, what would you replace with a test double, and what would you assert? No code is needed.",
+      "primaryTopic": "Testing",
+      "requirementIds": [
+        "R020",
+        "R053"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Describe an integration test using the real HTTP application and isolated test database, substituting the external courier boundary and checking HTTP behavior and persisted data. Alternative valid isolation approaches accepted.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "express-delivery-http-validation-postgres-integration-external-courier-double",
+      "attempts": [
+        {
+          "timestamp": "2026-12-07T16:00:38.894170+00:00",
+          "answer": "I would mock the actual endpoint, so the call wont go to the courier\nI woult alsocreate a test postgres table or mock posthres and check if the save in postgres was called\n\notherwise I dont know",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Suggests test database and save-call assertion, but proposes mocking the endpoint under test and alternatively database, which would bypass required integration. HTTP/validation and persisted-state assertions missing."
+        },
+        {
+          "timestamp": "2026-12-07T16:01:18.588752+00:00",
+          "answer": "give me the explanation",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 1,
+      "verificationStatus": "Conceptual scenario; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-07T16:00:38.894170+00:00",
+          "text": "You correctly identified that the courier call needs isolation, and a test database is a useful direction. The gap is which parts must remain real: mocking your own POST /deliveries endpoint would bypass the route and validation you want to test. Mocking PostgreSQL and checking that save was called would not verify actual database storage. Hint: keep the components named in the test goal working together, and replace only the external boundary. Would you like to retry describing the setup and assertions, or receive the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-07T16:01:18.588752+00:00",
+        "text": "This is an integration test. Exercise the real Express route with an HTTP test request, keeping real validation, application logic, and PostgreSQL access. Use an isolated test database or schema with the required schema and clean state between tests. Replace the outbound courier client or intercept its HTTP requests with controlled responses; do not mock the application endpoint under test. For a valid request, assert the contract-defined success status and response, query the test database for expected persisted fields, and check the courier received the expected request. For invalid input, assert the contract-defined validation error, no inserted delivery, and no courier call. A save-call spy alone checks interaction, not successful persistence. Supertest and an HTTP interceptor or injected fake client are possible tools, not required choices."
+      },
+      "outcome": "solution_revealed"
+    },
+    {
+      "id": "q-2026-12-08T08:29:06.025875+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T08:29:06.025875+00:00",
+      "text": "Question 3 — Event listeners\n\nRuntime: Node.js 22, CommonJS (.cjs).\n\n```js\nconst { EventEmitter } = require('node:events');\nconst bus = new EventEmitter();\n\nbus.on('ready', () => {\n  console.log('listener');\n  Promise.resolve().then(() => console.log('promise'));\n});\n\nconsole.log('before');\nbus.emit('ready');\nconsole.log('after');\n```\n\nWhat is the exact order of the four logged messages, and why? In particular, does emit wait for the listener function to return before the next statement runs? Submit your prediction before executing the code.",
+      "primaryTopic": "Events and event loop",
+      "requirementIds": [
+        "R034",
+        "R009",
+        "R157"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain synchronous EventEmitter listener invocation and deferred promise handlers after the current synchronous work",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "synchronous-event-emitter-listener-schedules-promise-between-surrounding-logs",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T08:32:35.793870+00:00",
+          "answer": "before\nlistener\nafter\npromise",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Correct prediction; reasoning requested neutrally before grading."
+        },
+        {
+          "timestamp": "2026-12-08T08:32:35.793870+00:00",
+          "answer": "promise is queued in the promise que so the syncroonous console log 'after' runs, then the promise resolvs",
+          "assistance": "independent clarification",
+          "score": 3,
+          "evaluation": "Correct ordering and deferred promise-handler reasoning. Terminology imprecise: the promise is already fulfilled; its then handler is queued as a microtask. Explicit synchronous emit return explanation not supplied."
+        }
+      ],
+      "originalScore": 3,
+      "latestScore": 3,
+      "verificationStatus": "Exact snippet executed using local Node.js v24.18.0; output confirmed before, listener, after, promise. Requested context Node.js 22; behavior used here is stable across these versions.",
+      "status": "resolved",
+      "outcome": "independently_correct",
+      "feedback": "Correct order and main scheduling reasoning. EventEmitter invokes this listener synchronously and emit returns after the listener returns. Promise.resolve creates an already fulfilled promise; then queues its handler as a microtask. The handler executes after the current synchronous work, including after. It is the handler that runs later, not this promise becoming fulfilled."
+    },
+    {
+      "id": "q-2026-12-08T08:37:50.792800+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T08:37:50.792800+00:00",
+      "text": "Question 4 — A missing error message\n\nRuntime: Node.js 22, CommonJS (.cjs), with default error handling and no other registered handlers.\n\n```js\nfunction scheduleRefresh() {\n  try {\n    setTimeout(() => {\n      throw new Error('Refresh failed');\n    }, 0);\n  } catch (error) {\n    console.log('Caught:', error.message);\n  }\n}\n\nscheduleRefresh();\n```\n\nA developer expects the catch block to print Caught: Refresh failed. Will it? Explain why, and describe where you would handle this error to make that message appear. No code is required. Submit your prediction before executing the snippet.",
+      "primaryTopic": "Error handling",
+      "requirementIds": [
+        "R016",
+        "R014"
+      ],
+      "type": "debugging by inspection",
+      "expectedProficiency": "Explain that a surrounding synchronous try/catch does not catch an exception thrown by a later timer callback; place handling within that callback or use an explicitly rejecting promise with awaited handling.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "timer-callback-throw-outside-surrounding-try-catch-dynamic-execution",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T08:44:48.665868+00:00",
+          "answer": "you gave away the solution with '**where you would handle this error** to make that message appear' ;D\n\nbut 0 timeout is always rather a 1 ms so the code can continue id there is no other call that keeps it in that block. so I would try to catch this like try{schedulerefresh()}catch(e){catch it here}",
+          "assistance": "question contained outcome cue",
+          "score": null,
+          "evaluation": "Recognizes deferred timer callback but proposes an outer synchronous catch that cannot catch the later throw."
+        },
+        {
+          "timestamp": "2026-12-08T08:46:02.777100+00:00",
+          "answer": "tell me",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": null,
+      "latestScore": null,
+      "verificationStatus": "Exact original snippet executed with Node.js v24.18.0: uncaught Error, exit 1, no Caught log. Requested context Node.js 22; relevant timer/catch behavior stable across versions.",
+      "status": "resolved",
+      "scoringExcluded": true,
+      "exclusionReason": "Question wording cued that the current catch does not produce the expected message; student identified cue.",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T08:44:48.665868+00:00",
+          "text": "The wording cued the output outcome, so this question is excluded from scoring. You correctly noticed the timer callback runs later. A try/catch around scheduleRefresh() has the same limitation as the original: it has finished by the time the callback throws. The important issue is when the callback executes, not its exact delay. Think about which code is still executing at the moment of the throw. Would you like to retry the handling location, or get the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T08:46:02.777100+00:00",
+        "text": "Put try/catch inside the timer callback, surrounding the code that throws. scheduleRefresh registers a timer and returns; both its own synchronous catch and a catch around calling scheduleRefresh have finished before the callback executes. Later, the callback throws on a separate call stack, so the original snippet has an uncaught exception and Node exits by default. Handling inside the callback catches the error and logs Caught: Refresh failed. A zero delay does not make the callback synchronous; exact timer delay is irrelevant to the catch boundary. Merely making scheduleRefresh async or awaiting setTimeout does not convert the callback exception to a promise rejection."
+      },
+      "outcome": "solution_revealed",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T09:05:27.644733+00:00",
+          "studentQuestion": "but if I throw in a try, that NEVER gets caufht in that try's catch?",
+          "explanation": "A synchronous throw executed inside try is caught by its catch. A timer callback may be written inside try but executes after that try finishes; execution timing determines the catch boundary.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T09:05:27.644733+00:00",
+          "studentQuestion": "so basically the timer delays it so much that the code already ran forward?",
+          "explanation": "The synchronous code continues and the try finishes before the timer callback runs. The duration is not the cause: even zero delay schedules the callback for later, after current synchronous execution.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T09:05:27.644733+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T09:05:27.644733+00:00",
+      "text": "Question 5 — Retrying a request\n\nA client sends POST /orders with a JSON body. The server creates the order, but the connection drops before the client receives the response. The client sends the same POST request again.\n\nCan this create two orders? Explain how HTTP idempotency relates to this situation and describe a way for the API to make such retries safe. No code is needed.",
+      "primaryTopic": "Networking and HTTPS",
+      "requirementIds": [
+        "R158"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Explain that POST is not inherently idempotent and repeated requests may duplicate side effects; describe a stable request identifier/idempotency key with server-side duplicate detection and reuse of the original result. Accept equivalent valid designs without requiring implementation details.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "http-post-response-lost-order-created-retry-idempotency",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T09:07:35.714665+00:00",
+          "answer": "it is possible that its saved already, we just didnt received a success response. but not sure http idempotency",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Correctly identifies successful persistence despite lost response; idempotency and a safe retry mechanism not explained."
+        },
+        {
+          "timestamp": "2026-12-08T09:09:00.210265+00:00",
+          "answer": "we should use an id for each order post so if the same id post req goes in, the server can see that it already have the order placed and can send a respons 'saved'",
+          "assistance": "hinted",
+          "score": 3,
+          "evaluation": "Correctly proposes stable request/order identifier, duplicate detection, and returning saved confirmation without another creation."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual HTTP scenario; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T09:07:35.714665+00:00",
+          "text": "Correct: the first order may already exist even though the client never received confirmation. Idempotency means repeating the same operation has the same intended effect on server state as performing it once. Hint: how could the server recognize that the second request is a retry of the same order attempt, rather than a new order? Would you like to retry with that hint, or receive the full explanation?"
+        }
+      ],
+      "outcome": "hinted_then_correct",
+      "feedback": "Correct retry strategy: the client supplies a stable ID for one order attempt and reuses it on retries. The server recognizes that ID, avoids creating another order, and returns the original result. This is commonly called an idempotency key. A plain POST is not inherently idempotent; the API implements this behavior. Generate a new key for a genuinely new order, not for each retry. Duplicate detection and creation must be atomic, for example through a database uniqueness constraint, to protect against concurrent retries."
+    },
+    {
+      "id": "q-2026-12-08T09:09:52.297117+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T09:09:52.297117+00:00",
+      "text": "Question 6 — Exporting a large file\n\nA Node.js service sends a 6 GB file to a client over HTTP. The server has 1 GB of available memory, and the client sometimes receives data much more slowly than the server can read it from disk.\n\nWould you use fs.readFile or a readable stream for this task? Explain your choice and how the service should handle the difference between the disk's reading speed and the client's receiving speed. No code is needed.",
+      "primaryTopic": "Core APIs",
+      "requirementIds": [
+        "R012",
+        "R042",
+        "R115",
+        "R118"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Choose streaming to avoid buffering the entire large file; explain backpressure as slowing/pausing upstream reads when downstream cannot keep up. Shared-topic broader scope, not an upward probe. No API names required for meets-requirement credit.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "large-file-http-export-limited-memory-slow-client-backpressure",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T09:12:43.882484+00:00",
+          "answer": "I would look for the drain signal, that shows if the sent data is processed already, so I can send again. its called backpressure",
+          "assistance": "independent after neutral clarification",
+          "score": 3,
+          "evaluation": "Identifies backpressure and waiting for drain before resuming writes, implicitly choosing streams. Needs precision that drain concerns local writable buffer capacity, not remote client processing. Explicit readFile memory comparison not supplied."
+        }
+      ],
+      "originalScore": 3,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual scenario; no execution required",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T09:12:43.882484+00:00",
+          "studentQuestion": "so the reading is the slow, rhe processing could take it much faster? phrasing unclear",
+          "response": "The disk reads faster than the client can receive the data. The client receiving speed is the bottleneck; no separate processing step is involved. How would you transfer the file without exceeding available memory?",
+          "assistance": "neutral scenario clarification"
+        }
+      ],
+      "outcome": "independently_correct",
+      "feedback": "Correct backpressure approach. Use a readable stream to transfer chunks instead of fs.readFile, which buffers the whole file. In manual forwarding, a false return from writable.write(chunk) signals to stop supplying more data until drain. Drain indicates the writable buffer has emptied enough to resume; it does not confirm the remote client has processed all data. pipe or pipeline can coordinate backpressure automatically.",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T09:15:11.696515+00:00",
+          "studentQuestion": "how do I call a readable stream to life?",
+          "explanation": "For a file, const fs = require('node:fs'); const source = fs.createReadStream('./large-file.zip'); creates a readable stream without buffering the whole file. source.pipe(response) starts flow into a writable HTTP response and manages backpressure. Production code also needs error handling; pipeline helps coordinate errors and cleanup.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T09:15:11.696515+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T09:15:11.696515+00:00",
+      "text": "Question 7 — Updating a shipment\n\nRuntime: Node.js 22, CommonJS (.cjs).\n\n```js\nconst original = {\n  destination: { city: 'Oslo' },\n  priority: 'normal'\n};\n\nconst revised = { ...original };\nrevised.destination.city = 'Lisbon';\nrevised.priority = 'urgent';\n\nconsole.log(original.destination.city);\nconsole.log(original.priority);\n```\n\nWhat are the two logged values, and why? Submit your prediction before running the code.",
+      "primaryTopic": "Core JavaScript",
+      "requirementIds": [
+        "R148"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain shallow object spread, shared nested object identity, and independent top-level property assignment",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "spread-shallow-copy-nested-shipment-city-mutation-top-level-priority-reassignment",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T09:20:48.524329+00:00",
+          "answer": "oslo and normal. we logged the original, not the revised",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Top-level priority prediction correct; city incorrect. Reasoning assumes nested data is independent after spread; shallow-copy sharing not recognized."
+        },
+        {
+          "timestamp": "2026-12-08T09:21:32.645209+00:00",
+          "answer": "ahg explain",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 1,
+      "verificationStatus": "Exact snippet executed using local Node.js (v24.18.0 verified earlier): Lisbon, normal. Requested Node.js 22; object spread semantics here are version-independent across these runtimes.",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T09:20:48.524329+00:00",
+          "text": "normal is correct, but the city prediction needs another look. Object spread makes a shallow copy. Does it also create a new destination object, or do the two outer objects still refer to the same nested object? Would you like to retry with that hint, or receive the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T09:21:32.645209+00:00",
+        "text": "Output: Lisbon, normal. Object spread creates a new outer object and copies property values. destination is an object reference, so both outer objects point to the same nested object. revised.destination.city = 'Lisbon' mutates that shared object, visible through original.destination. priority is a primitive string stored in a separate property on each outer object; assigning revised.priority changes only revised. A shallow copy duplicates the outer object without recursively duplicating nested objects."
+      },
+      "outcome": "solution_revealed",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T09:33:36.038370+00:00",
+          "studentQuestion": "thats a really odd thing to happen. why this happens/allowed?",
+          "explanation": "Spread copies property values one level. An object-valued property holds a reference, so the reference is copied. Shallow copying avoids implicitly duplicating shared or large structures. Explicit nested spread can copy chosen levels; structuredClone can deep-copy compatible data. Circular structures require cycle-aware cloning, rather than naive recursion.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T09:33:36.038370+00:00",
+          "studentQuestion": "how to do a deep copy?",
+          "explanation": "Use structuredClone(original) for compatible data; nested objects become independent. Supports dates, maps, sets and cycles, but cannot clone functions and does not preserve custom class prototypes. JSON stringify/parse has narrower semantics and fails on cycles.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T09:33:36.038370+00:00",
+          "studentQuestion": "**`structuredClone` is this a built in?**",
+          "explanation": "Yes, structuredClone is a built-in global in Node.js 17 and later, including Node.js 22; no import or package required. Also available in modern browsers.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T09:33:36.038370+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T09:33:36.038370+00:00",
+      "text": "Question 8 — A feature flag\n\nRuntime: Node.js 22, CommonJS (.cjs). The process is started with the environment variable SEND_EMAILS set to the text false.\n\n```js\nif (process.env.SEND_EMAILS) {\n  console.log('Email sending enabled');\n} else {\n  console.log('Email sending disabled');\n}\n```\n\nWhich message is printed, and why? Describe how you would interpret this environment variable so that the text true enables sending and the text false disables it. No code is required. Submit your prediction before executing the snippet.",
+      "primaryTopic": "Node.js runtime and CLI",
+      "requirementIds": [
+        "R024",
+        "R109"
+      ],
+      "type": "debugging by inspection",
+      "expectedProficiency": "Recognize environment variable values are strings and nonempty false is truthy; explicitly compare/parse allowed string values rather than using Boolean coercion.",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "environment-string-false-truthiness-email-feature-flag",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T09:37:08.605981+00:00",
+          "answer": "I need the === true or false, this way it just checks if the env variable exist",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Suggests explicit comparison, but string versus boolean unclear; describes condition as existence check."
+        },
+        {
+          "timestamp": "2026-12-08T09:37:08.605981+00:00",
+          "answer": "```sql\nEmail sending enabled and check strings bcause env variables are all strings\n```",
+          "assistance": "independent clarification",
+          "score": 3,
+          "evaluation": "Correct output and explicit string comparison after neutral clarification. Truthiness versus existence distinction needs precision."
+        }
+      ],
+      "originalScore": 3,
+      "latestScore": 3,
+      "verificationStatus": "Snippet executed with SEND_EMAILS=false using local Node.js v24.18.0 (version verified earlier): Email sending enabled. Requested Node.js 22; relevant string truthiness behavior is stable across versions.",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T09:37:08.605981+00:00",
+          "prompt": "When you say === true or === false, do you mean boolean values or strings 'true' and 'false'? Also, which message does the current code print?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "outcome": "independently_correct",
+      "feedback": "Correct: prints Email sending enabled because the nonempty string 'false' is truthy. Compare process.env.SEND_EMAILS === 'true' to enable only the exact true string. The original if checks truthiness, not strictly existence: an existing variable with an empty string is falsy. A missing variable is undefined."
+    },
+    {
+      "id": "q-2026-12-08T09:38:28.561971+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T09:38:28.561971+00:00",
+      "text": "Question 9 — A request that never finishes\n\nAn Express application registers these handlers in this order:\n\n```js\napp.use((req, res, next) => {\n  console.log('Request received');\n});\n\napp.get('/health', (req, res) => {\n  res.status(200).send('OK');\n});\n```\n\nA client sends GET /health. Assume the server is running normally and no other middleware is registered.\n\nDescribe what happens to the request and explain your reasoning. Would you change anything? No code is required.",
+      "primaryTopic": "Frameworks",
+      "requirementIds": [
+        "R123",
+        "R167",
+        "R168"
+      ],
+      "type": "debugging by inspection",
+      "expectedProficiency": "Explain middleware registration order, lack of implicit advancement, and that middleware must send/end response or call next to pass control. Identify missing next and uncompleted request.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "express-logging-middleware-missing-next-before-health-route",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T09:40:36.984180+00:00",
+          "answer": "health check should come first, so if the server is down no other request will be sent. here I'm not sure if the get's response will be caught by req received console log",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Confuses health check ordering with request admission and request logging with response handling. Does not identify missing middleware advancement or unfinished response."
+        },
+        {
+          "timestamp": "2026-12-08T09:45:04.884559+00:00",
+          "answer": "explain to me",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 1,
+      "verificationStatus": "Conceptual Express middleware scenario; not executed. Behavior common to Express 4 and 5.",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T09:40:36.984180+00:00",
+          "text": "The health route does not control whether other requests are sent; if the server is down, neither handler can run. The logging middleware receives the incoming request, not the route's response. Hint: Express starts with the first matching handler. What is the next parameter for, and does this middleware use it or send a response? Would you like to retry, or get the full explanation?"
+        }
+      ],
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T09:45:04.884559+00:00",
+          "studentQuestion": "hm if health is first that will catch ID as well? like /123 as /id I mean.",
+          "explanation": "A GET /:id route can match /health with req.params.id equal to health. Literal /health does not match /123. Registration order matters if a handler completes the response; a preceding handler that calls next can pass control onward. In the actual snippet, pathless app.use matches all request paths.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T09:49:50.105707+00:00",
+          "studentQuestion": "where should /health be placed?",
+          "explanation": "A common arrangement places a simple health route after logging middleware that calls next, before authentication and broad parameter routes such as /:id. Exact placement and access policy depend on which middleware the health check should traverse.",
+          "scored": false
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T09:45:04.884559+00:00",
+        "text": "For GET /health, Express first invokes the pathless app.use middleware and logs Request received. That middleware neither sends/ends a response nor calls next(), so Express does not advance to the health route. The client waits without receiving OK, until some timeout or disconnection. For logging middleware, call next() after logging so Express can invoke the matching health handler, which sends status 200 and OK. Merely returning from ordinary middleware does not advance the chain. Moving /health above it would let that route respond but leave the broken logging middleware for other requests. The health endpoint reports status to a caller; it does not prevent clients from sending other requests."
+      },
+      "outcome": "solution_revealed"
+    },
+    {
+      "id": "q-2026-12-08T09:49:50.105707+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T09:49:50.105707+00:00",
+      "text": "Question 10 — A generator\n\nRuntime: Node.js 22, CommonJS (.cjs).\n\n```js\nfunction* stages() {\n  console.log('started');\n  yield 'queued';\n  return 'finished';\n}\n\nconst iterator = stages();\nconsole.log('created');\nconsole.log(iterator.next());\nconsole.log(iterator.next());\nconsole.log(iterator.next());\n```\n\nPredict the logged messages and the value/done fields of each logged result object. Explain when the generator body executes. Submit your prediction before running the code.",
+      "primaryTopic": "Asynchronous programming and generators",
+      "requirementIds": [
+        "R152"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain lazy generator invocation, next-driven execution, yield versus return and iterator completion. Synchronous generator; no asynchronous scheduling required.",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "generator-lazy-start-yield-return-next-after-completion",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T09:52:41.206231+00:00",
+          "answer": "started\ncreated\nqueued\nfinished\n{empty}\n\nbecauee on invoking when assigning to iterator, the first console runs",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Identifies yielded and returned values but assumes eager body execution, omits iterator result fields and incorrectly describes post-completion result as empty."
+        },
+        {
+          "timestamp": "2026-12-08T09:55:17.047413+00:00",
+          "answer": "then its\ncreated\nstarted {value: queued, done false} -> on the samesequence bcause first yield will stop the execution\n{value: finished, done false}\n{value: , done true}",
+          "assistance": "hinted",
+          "score": 2,
+          "evaluation": "Correct lazy start and yield pause. Return result incorrectly has done false; post-completion value left unspecified."
+        },
+        {
+          "timestamp": "2026-12-08T09:56:09.976381+00:00",
+          "answer": "tell me",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 2,
+      "verificationStatus": "Exact snippet executed using local Node.js v24.18.0 (version verified earlier): created; started; {value: queued, done: false}; {value: finished, done: true}; {value: undefined, done: true}. Requested Node.js 22; generator semantics stable across these versions.",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T09:52:41.206231+00:00",
+          "text": "You identified queued and finished as values produced along the way. The key gap is that calling a generator function creates an iterator without running its body. The body starts on the first next() call. Also, next() returns an object with value and done, rather than the bare yielded value. Using those hints, would you like to retry the output, or receive the full explanation?"
+        },
+        {
+          "timestamp": "2026-12-08T09:55:17.047413+00:00",
+          "text": "You corrected the lazy start and the first yielded result. started is logged inside the first next() call, before the outer console.log prints its result. The remaining gap is return versus yield: yield pauses the generator, whereas return finishes it. What should done be on the call that reaches return? On later calls, the value is specifically undefined. Would you like to retry those last two result objects, or receive the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T09:56:09.976381+00:00",
+        "text": "Output: created; started; { value: 'queued', done: false }; { value: 'finished', done: true }; { value: undefined, done: true }. stages() creates an iterator without running its body. First next executes the internal log then pauses at yield and returns queued with done false. Second next resumes after yield and executes return, finishing immediately with finished and done true. Third next does not rerun the body and returns undefined with done true. The internal started log occurs before the outer console.log receives and prints the first next result. Yield pauses; return finishes."
+      },
+      "outcome": "hinted_then_solution_revealed"
+    },
+    {
+      "id": "q-2026-12-08T10:02:33.431091+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T10:02:33.431091+00:00",
+      "text": "Question 11 — Investigating a wrong total\n\nA local Node.js application calculates an invoice total incorrectly. You can reproduce the problem, but several functions contribute to the calculation and you do not know which one introduces the wrong value.\n\nHow would you investigate this with a debugger? Describe how you would pause execution, inspect the relevant values, and follow the calculation through function calls. Name any Node.js debugging option or tool you know. No code is needed.",
+      "primaryTopic": "Debugging",
+      "requirementIds": [
+        "R018",
+        "R049"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Describe useful breakpoint placement, inspecting variables and call stack, stepping into/over/out of functions, and a valid Node debugging entry point such as IDE launch/attach or --inspect/--inspect-brk. No exact flag required if an actionable IDE workflow is described.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "invoice-wrong-total-reproducible-debugger-breakpoints-stepping-inspection",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T10:04:32.525468+00:00",
+          "answer": "honestly dont know",
+          "assistance": "independent",
+          "score": 0,
+          "evaluation": "No debugging workflow demonstrated; assistance offered."
+        },
+        {
+          "timestamp": "2026-12-08T10:06:48.764731+00:00",
+          "answer": "yea but not sure what are node specific debuggers. so w/o that I would pause at calculation points where I can see sums in the calculation functuion call stack to see ",
+          "assistance": "hinted",
+          "score": 2,
+          "evaluation": "Describes pausing at calculation points and inspecting sums/call stack; Node tool/launch and stepping workflow not yet known."
+        }
+      ],
+      "originalScore": 0,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual scenario; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T10:04:32.525468+00:00",
+          "text": "A debugger lets you pause a running program at a breakpoint and inspect its variables. Think about placing that pause just before the invoice calculation: what inputs would you inspect, and how might checking values between calculation steps help locate the first wrong result? Would you like to try with that hint, or receive a walkthrough?"
+        }
+      ],
+      "feedback": "Pausing at calculation points and inspecting intermediate sums and the call stack is a sound approach. Use a debugger to find the first point where actual values differ from expected values. Node has a built-in inspector; VS Code debugger or Chrome DevTools can connect. node --inspect app.cjs enables attachment, while node --inspect-brk app.cjs also pauses before user code starts. A VS Code Node launch configuration can launch directly. Step over runs a function call without entering it, step into enters it, step out runs until the current function returns; inspect inputs, intermediate totals and return values. This tooling explanation is teaching after a hinted answer, not independent evidence.",
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T10:06:48.764731+00:00",
+        "text": "Pausing at calculation points and inspecting intermediate sums and the call stack is a sound approach. Use a debugger to find the first point where actual values differ from expected values. Node has a built-in inspector; VS Code debugger or Chrome DevTools can connect. node --inspect app.cjs enables attachment, while node --inspect-brk app.cjs also pauses before user code starts. A VS Code Node launch configuration can launch directly. Step over runs a function call without entering it, step into enters it, step out runs until the current function returns; inspect inputs, intermediate totals and return values. This tooling explanation is teaching after a hinted answer, not independent evidence."
+      },
+      "outcome": "hinted_then_explained",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T10:16:03.209998+00:00",
+          "studentQuestion": "how good was my answer?",
+          "explanation": "Follow-up scored 2/4 with a hint: useful pausing, sum inspection and call-stack ideas; launching/attaching and stepping details missing. Initial independent answer remains 0/4. Call stack shows caller chain; variable inspection shows values.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T10:16:03.209998+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T10:16:03.209998+00:00",
+      "text": "Question 12 — Two ways to cancel a booking\n\nAn application lets users cancel a booking through an Express HTTP endpoint. A scheduled background job also cancels bookings that have expired.\n\nCancellation must check whether cancellation is allowed, change the booking's database status, and request a refund when applicable. Currently, all that logic is inside the HTTP route handler.\n\nHow would you organize the code so that both entry points can perform cancellation consistently? Explain the responsibilities of the pieces you propose. No code or specific design-pattern name is required.",
+      "primaryTopic": "Architecture and patterns",
+      "requirementIds": [
+        "R062"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Extract shared cancellation use case/business logic into reusable service callable by HTTP and background entry points; separate HTTP request/response concerns from business rules and persistence/refund boundaries. Accept reasonable alternative structures without requiring terminology.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "shared-booking-cancellation-http-route-and-expiration-job-service-boundary",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T10:21:03.195710+00:00",
+          "answer": "I would add one cancellation function that both case can call.\n\nfor usel cancellation I have to check all these:\n- Check whether cancellation is allowed.\n- Change the booking’s database status.\n- Request a refund when applicable.\n\nbut for scheduled I guess refund is not allowed so I would only check for refund in case of an user requested cancel",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Identifies shared cancellation function, but assumes unsupported refund exclusion for scheduled cancellations and does not specify transport boundary."
+        },
+        {
+          "timestamp": "2026-12-08T10:21:03.195710+00:00",
+          "answer": "in the rout handler only the function call should stay\n\nthe new cancel function would have its own file/module so all rules and the function would live in the file, and I can call it from anywhere",
+          "assistance": "hinted clarification after unsupported-rule correction",
+          "score": 3,
+          "evaluation": "Places shared cancellation rules in reusable module and keeps route thin; HTTP input/output responsibilities require nuance."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual scenario; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T10:21:03.195710+00:00",
+          "text": "A shared cancellation function is a good direction. The scenario does not specify that scheduled cancellations are ineligible for refunds, so we should not assume that rule. Where would you put cancellation and refund eligibility rules, and what would remain in the HTTP handler and scheduled job?"
+        }
+      ],
+      "outcome": "hinted_then_correct",
+      "feedback": "Shared cancellation service/module owns the eligibility rules and cancellation workflow, callable from both HTTP and scheduled entry points. Keep it independent of Express req/res. The HTTP handler still extracts input/caller context and maps results/errors to HTTP responses. The scheduled job finds expired bookings and invokes the same service with appropriate context. Refund eligibility follows explicit business rules, not an assumed distinction between scheduled and user cancellation."
+    },
+    {
+      "id": "q-2026-12-08T10:21:53.618962+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T10:21:53.618962+00:00",
+      "text": "Question 13 — A dependency range\n\nA package.json contains:\n\n```json\n{\n  \"dependencies\": {\n    \"parcel-helper\": \"^2.4.1\"\n  }\n}\n```\n\nAssume this is an ordinary stable package following semantic versioning. Which of these versions satisfy the declared range: 2.4.0, 2.4.5, 2.9.0, 3.0.0? Explain your reasoning and what a major-version change signals. No commands or code are required; this is about the range, not which version a lockfile selects.",
+      "primaryTopic": "NPM and package configuration",
+      "requirementIds": [
+        "R069"
+      ],
+      "type": "theory",
+      "expectedProficiency": "Interpret caret range for a stable major >=1 as >=2.4.1 <3.0.0, select 2.4.5 and 2.9.0, and explain major change as signaling incompatible public API changes under SemVer.",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "stable-major-caret-dependency-range-candidates-semver-major-meaning",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T10:25:18.784550+00:00",
+          "answer": "**`3.0.0` because ^&#x20;**",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Recognizes caret as relevant but selects excluded next-major version; permitted range and major-change meaning not demonstrated."
+        },
+        {
+          "timestamp": "2026-12-08T10:27:27.217475+00:00",
+          "answer": "ay right, the first non 0 number cannot be moved to the next number, so its 2.9.0?",
+          "assistance": "hinted",
+          "score": 2,
+          "evaluation": "Correct caret leftmost-nonzero principle and eligible 2.9.0; omits eligible patch update and major-version meaning."
+        },
+        {
+          "timestamp": "2026-12-08T10:27:27.217475+00:00",
+          "answer": "3.0.0 is the major change",
+          "assistance": "hinted",
+          "score": 2,
+          "evaluation": "Correctly identifies major bump, but does not explain its compatibility signal or complete matching versions."
+        },
+        {
+          "timestamp": "2026-12-08T10:28:55.202359+00:00",
+          "answer": "**what does that tell users about compatibility with their existing code? there can be breaking changes so watch out!**\n`2.4.5` is at least  `2.4.1` just with patches",
+          "assistance": "hinted",
+          "score": 3,
+          "evaluation": "Correctly identifies major-version breaking-change signal and eligible patch update; combined with preceding retry gives both matching versions."
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual stable SemVer caret-range question; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T10:25:18.784550+00:00",
+          "text": "3.0.0 is outside this range. For a stable version whose major number is at least 1, the caret allows compatible updates within the same major version, starting at the specified version. Think of 2.4.1 as the lower bound. Which listed versions fit, and what does a major-version change indicate? Would you like to retry with that hint, or get the full explanation?"
+        },
+        {
+          "timestamp": "2026-12-08T10:27:27.217475+00:00",
+          "text": "Yes, 2.9.0 qualifies and the leftmost nonzero component rule is right. There is one more matching version. Which one, and what does a major-version change signal?"
+        },
+        {
+          "timestamp": "2026-12-08T10:27:27.217475+00:00",
+          "text": "Yes, moving from 2.x to 3.0.0 is a major-version change. The remaining question is what that tells users about compatibility with existing code. Also consider whether 2.4.5 is at least 2.4.1 and stays below 3.0.0. Would you like to finish with those hints, or get the full explanation?"
+        }
+      ],
+      "outcome": "hinted_then_correct",
+      "feedback": "Correct after hints. ^2.4.1 means >=2.4.1 and <3.0.0 for these stable versions. Both 2.4.5 and 2.9.0 satisfy it; 2.4.0 is below the lower bound and 3.0.0 changes the major. Under SemVer a major bump signals incompatible public API changes, while patch bumps are backward-compatible fixes and minor bumps are backward-compatible additions. SemVer expresses the package author compatibility contract, not proof that updates are bug-free."
+    },
+    {
+      "id": "q-2026-12-08T10:29:23.546189+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T10:29:23.546189+00:00",
+      "text": "Question 14 — Documenting a lookup\n\nA JavaScript module exports an async function named findCustomerByEmail(email).\n\nIts behavior is:\n- email must be a string.\n- It returns a promise that fulfills with a customer object when a match exists.\n- If no match exists, the promise fulfills with null.\n- If the database fails, the promise rejects with an error.\n\nWhat would you include in its JSDoc so another developer can use it correctly? Explain how you would represent the parameter and return types, and distinguish a missing customer from a database failure. You do not need to write a comment or exact tag syntax.",
+      "primaryTopic": "Documentation and code quality",
+      "requirementIds": [
+        "R021"
+      ],
+      "type": "theory",
+      "expectedProficiency": "Describe JSDoc parameter string type and meaning, Promise<Customer|null> return, null no-match semantics and rejection on database failure. Accept equivalent prose and no exact tag syntax required.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "jsdoc-async-customer-lookup-promise-null-versus-rejection-contract",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T10:32:16.769831+00:00",
+          "answer": "@param string\n@return object | null\n@throws promise rejection error",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Identifies parameter type, fulfilled result alternatives and rejection, but omits Promise wrapper in return type and explicit null versus database failure semantics. Exact tag syntax not required."
+        },
+        {
+          "timestamp": "2026-12-08T10:33:08.878919+00:00",
+          "answer": "@param string\\\n@return Promise\\\n@throws Promise\n?",
+          "assistance": "hinted",
+          "score": 2,
+          "evaluation": "Correct Promise return wrapper, but omits fulfillment type and confuses rejection reason with Promise."
+        },
+        {
+          "timestamp": "2026-12-08T10:33:42.310309+00:00",
+          "answer": "complete",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual documentation scenario; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T10:32:16.769831+00:00",
+          "text": "You identified the string parameter, the possible customer/null result, and rejection errors. The missing part is the immediate return type: an async function does not directly return the customer object or null. What wraps those values? Also explain what null and rejection each mean. Would you like to retry with that hint, or see a complete example?"
+        },
+        {
+          "timestamp": "2026-12-08T10:33:08.878919+00:00",
+          "text": "Promise is right for the return wrapper. Keep the fulfillment type too: Promise<...> describes what value becomes available when it succeeds. A rejection carries an Error; it does not throw a Promise. The documentation should also say that null means no customer matched, while rejection means the lookup failed. Would you like to retry the return description, or see the complete example?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T10:33:42.310309+00:00",
+        "text": "/**\n * Finds a customer by email.\n * @param {string} email - The email address to look up.\n * @returns {Promise<Object|null>} A promise that fulfills with the matching\n *   customer, or null if no customer matches. Rejects with an Error if the\n *   database lookup fails.\n */\nThe return is a Promise; its fulfillment value is a customer object or null. No match is a successful lookup returning null, while database failure rejects with an Error. The promise itself is not thrown. A defined Customer typedef can replace Object for a more specific contract. Rejection behavior is documented explicitly in the returns description to avoid relying on throws alone to distinguish asynchronous rejection from synchronous throwing."
+      },
+      "outcome": "hinted_then_solution_revealed"
+    },
+    {
+      "id": "q-2026-12-08T10:34:49.533629+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T10:34:49.533629+00:00",
+      "text": "Question 15 — Remembering processed events\n\nAn AWS Lambda function processes payment events. Its Node.js module contains a Set outside the handler:\n\n```js\nconst processedIds = new Set();\n\nexports.handler = async (event) => {\n  if (processedIds.has(event.id)) return;\n\n  await recordPayment(event);\n  processedIds.add(event.id);\n};\n```\n\nAssume recordPayment writes the payment to a database. The developer claims this Set guarantees that each event ID is recorded at most once across all Lambda invocations.\n\nDo you agree? Explain your reasoning and what kind of mechanism would be needed for that guarantee. No code is required.",
+      "primaryTopic": "Serverless",
+      "requirementIds": [
+        "R056",
+        "R057"
+      ],
+      "type": "debugging by inspection",
+      "expectedProficiency": "Explain module memory may survive warm reuse but is not durable or shared across independent Lambda execution environments. Duplicate prevention requires durable shared idempotency with atomic uniqueness/conditional write coordinated with recording; no exact AWS API required.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "lambda-module-set-payment-events-warm-reuse-not-global-durable-idempotency",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T10:44:49.218655+00:00",
+          "answer": "that set only lives until the program runs, so it wont work as a 'db' for processed ids, eg if the lambda crashes and restarts, it will be empty",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Correctly rejects durable guarantee because process memory is lost in a fresh environment. Shared concurrent environments and durable atomic duplicate prevention not explained."
+        },
+        {
+          "timestamp": "2026-12-08T10:44:49.218655+00:00",
+          "answer": "I cant answer the follow up",
+          "assistance": "independent clarification",
+          "score": null,
+          "evaluation": "No additional mechanism supplied; retains partial credit for correct memory-lifetime reasoning."
+        },
+        {
+          "timestamp": "2026-12-08T11:01:55.078680+00:00",
+          "answer": "sounds good, sould I create a db table for processed IDs? wouldnt that be overkill?",
+          "assistance": "hinted",
+          "score": 2,
+          "evaluation": "Suggests durable processed-ID table but atomic duplicate prevention not independently explained; requests teaching on design tradeoff."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual scenario; no Lambda execution performed",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T10:44:49.218655+00:00",
+          "prompt": "What would you use instead, and how would you prevent two invocations processing the same event at the same time from both recording it?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "hints": [
+        {
+          "timestamp": "2026-12-08T10:44:49.218655+00:00",
+          "text": "Your memory-lifetime explanation is correct. Hint: think about a shared database rather than local memory, and a database rule that prevents two rows from having the same event ID. Would you like to try with that hint, or get the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T11:01:55.078680+00:00",
+        "text": "A separate processed-events table is one option, but for one payment per event, a unique event_id on the payment row can prevent duplicate inserts atomically. Check-then-insert alone races. Multiple writes and a processed marker should commit in the same transaction. Local Set may survive warm reuse but is lost in fresh environments and not shared across separate execution environments."
+      },
+      "outcome": "hinted_then_explained"
+    },
+    {
+      "id": "q-2026-12-08T11:01:55.078680+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:01:55.078680+00:00",
+      "text": "Question 16 — A certificate error\n\nA Node.js service calls a partner API over HTTPS. The request fails with a certificate validation error. A teammate proposes disabling certificate verification so the request succeeds.\n\nWhat protection would be lost by doing that, and how would you investigate and resolve the problem? No code or exact command syntax is required.",
+      "primaryTopic": "Networking and HTTPS",
+      "requirementIds": [
+        "R045"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Explain certificate verification authenticates expected server identity/trust and disabling enables impersonation/MITM despite encryption; investigate hostname, expiration, certificate chain/trusted CA and appropriate trust configuration or partner repair. No detailed cryptography required.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "partner-https-certificate-error-disable-verification-identity-trust-repair",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:03:58.408771+00:00",
+          "answer": "would loose the secure http which is important against attacks when communicating through the internet. I would check if the server has the correct certs, and install them if it doenst have",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Recognizes security risk and certificate inspection direction, but does not distinguish server authentication from encryption or identify specific validation checks."
+        },
+        {
+          "timestamp": "2026-12-08T11:04:38.595137+00:00",
+          "answer": "explain",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual scenario; no network request executed",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T11:03:58.408771+00:00",
+          "text": "Checking the certificates is a useful start. One distinction: disabling certificate verification does not necessarily remove encryption or turn HTTPS into HTTP. Think about this: an encrypted connection to an attacker is still encrypted. What must the client verify about the server it connected to? Would you like to retry with that hint, or get the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T11:04:38.595137+00:00",
+        "text": "Certificate verification checks that the peer certificate authenticates the expected hostname through a trusted certificate chain and is valid for the connection. Disabling it may leave TLS encryption active but removes assurance that the peer is the intended partner, enabling impersonation/man-in-the-middle attacks. Inspect the exact error, requested hostname and certificate names, validity dates and system clock, chain completeness and trusted issuer. The partner should repair an expired, wrong-hostname or incomplete server chain. For a legitimate private CA, configure the Node client to trust that verified CA. Installing arbitrary certificates or disabling checks is not the fix; which side needs correction depends on the diagnosed cause."
+      },
+      "outcome": "solution_revealed"
+    },
+    {
+      "id": "q-2026-12-08T11:07:14.661624+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:07:14.661624+00:00",
+      "text": "Question 17 — Waiting for a batch\n\nA service starts three independent asynchronous image uploads and passes their promises to Promise.all(). One upload rejects; the other two are still running.\n\nWhat happens to the promise returned by Promise.all(), and what happens to the other uploads? If you needed the success or failure result of every upload, which promise API would you choose and why? No code is needed.",
+      "primaryTopic": "Asynchronous programming and generators",
+      "requirementIds": [
+        "R009",
+        "R031"
+      ],
+      "type": "theory",
+      "expectedProficiency": "Explain Promise.all rejects on an input rejection without automatically canceling ongoing operations; Promise.allSettled waits for all settlements and supplies status plus value/reason for each.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "parallel-image-uploads-promise-all-rejection-no-cancellation-allsettled-results",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:09:14.879500+00:00",
+          "answer": "all fails because one failed. if selective success is also fine, I would use promise.allsetled",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Correct aggregate rejection and allSettled choice; remaining uploads not addressed."
+        },
+        {
+          "timestamp": "2026-12-08T11:09:14.879500+00:00",
+          "answer": "tyeky are stopped",
+          "assistance": "independent clarification",
+          "score": 2,
+          "evaluation": "Incorrectly assumes Promise.all rejection cancels already-running uploads. Other requested API distinctions correct."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual promise API scenario; no execution required",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T11:09:14.879500+00:00",
+          "prompt": "What happens to the two uploads already running when Promise.all rejects—are they stopped or do they continue?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "hints": [
+        {
+          "timestamp": "2026-12-08T11:09:14.879500+00:00",
+          "text": "The remaining uploads are not automatically stopped. Promise.all combines their results; it does not provide cancellation of the underlying work. Hint: distinguish the state of the returned promise from the state of the operations it observes. Would you like to retry the overall explanation, or get the full explanation?"
+        }
+      ],
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T11:13:21.127458+00:00",
+          "studentQuestion": "so it can finish the uploading?",
+          "explanation": "Yes, ongoing uploads can finish successfully after Promise.all rejects. Aggregate rejection does not undo or cancel uploads. allSettled waits for every outcome and returns status with value or reason.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T11:13:21.127458+00:00",
+          "studentQuestion": "but then with a retry it re uploads the same? how to solve this?",
+          "explanation": "Retrying the whole batch can repeat successful uploads. Collect outcomes with allSettled and retry failures only; use stable upload IDs or storage keys for idempotent retry handling when responses are lost. Same-key behavior depends on storage.",
+          "scored": false
+        }
+      ],
+      "outcome": "hinted_then_explained",
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T11:13:21.127458+00:00",
+        "text": "Promise.all rejects on one rejection but does not cancel other uploads. allSettled collects all outcomes. Retry failed operations and use stable IDs for duplicate protection."
+      }
+    },
+    {
+      "id": "q-2026-12-08T11:13:21.127458+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:13:21.127458+00:00",
+      "text": "Question 18 — A command-line tool in a script\n\nYou are designing a Node.js CLI that reads a configuration file and prints a JSON report. Another program will run it and parse its output.\n\nIf the configuration file is missing, what should the CLI write to standard output and standard error, and what exit status should it report? Explain how the calling program can distinguish success from failure. No code or exact numeric failure code is required.",
+      "primaryTopic": "Node.js runtime and CLI",
+      "requirementIds": [
+        "R112",
+        "R109"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Keep stdout for machine-readable success output, write useful diagnostics to stderr, use nonzero failure exit status and zero for success; caller checks status rather than parsing arbitrary messages.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "cli-json-report-missing-config-stdout-stderr-exit-status-automation",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:22:32.020426+00:00",
+          "answer": "enoent for not existing config file, 'no such file or directory' is the error message. exit status is 1",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Correct expected error and nonzero exit status; output stream handling not specified."
+        },
+        {
+          "timestamp": "2026-12-08T11:22:32.020426+00:00",
+          "answer": "stderr carries the errors, should write to the cli something like no entry, dont try",
+          "assistance": "independent clarification",
+          "score": 3,
+          "evaluation": "Correct diagnostic stream and failure status across answers. Explicit empty stdout and success-status convention need clarification."
+        }
+      ],
+      "originalScore": 3,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual CLI scenario; no execution required",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T11:22:32.020426+00:00",
+          "prompt": "Which stream should carry the error message—stdout or stderr—and what should the CLI write to the other stream in this failure case?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "outcome": "independently_correct",
+      "feedback": "Use stderr for a useful diagnostic such as Cannot read config.json: no such file or directory (ENOENT). Leave stdout empty in this failure case so it contains no invalid or misleading JSON report. Exit 1 indicates failure; 0 indicates success. The calling program checks exit status before accepting stdout as a successful report. A nonzero exit status is the reliable failure signal rather than the presence of stderr text alone.",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T11:26:01.491003+00:00",
+          "studentQuestion": "ah so it simply wont continue with exit 1, and just print a useful error?",
+          "explanation": "Once the CLI exits with status 1 it has finished and the caller sees failure. process.exitCode = 1 only sets the eventual status and does not immediately stop execution, so return from the failed workflow. process.exit(1) stops immediately but can truncate pending output.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T11:26:01.491003+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:26:01.491003+00:00",
+      "text": "Question 19 — Stopping a service\n\nA Node.js HTTP service receives SIGTERM during a deployment. It has a database connection pool and some HTTP requests in progress.\n\nWhat does this signal mean to the application, and what steps would you take to shut down gracefully? Describe what should happen to new requests, in-progress work, and database connections. No code or exact API names are required.",
+      "primaryTopic": "Events and event loop",
+      "requirementIds": [
+        "R035",
+        "R112"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Recognize termination request and describe stopping acceptance of new requests, allowing bounded completion of in-flight work, closing database connections after dependent work, and eventually exiting without indefinite hangs. No exact APIs or orchestration details required.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "sigterm-http-deployment-graceful-shutdown-inflight-pool-close-order",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:31:23.379002+00:00",
+          "answer": "implement a graceful shutdown, meaning not cutting all in progress work immediately, but do not start new processes, and set a timer until what time should we wait and then we can forcefully exit",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Describes draining work and bounded shutdown; says new processes where requests/work is intended; database ordering not yet addressed."
+        },
+        {
+          "timestamp": "2026-12-08T11:31:23.379002+00:00",
+          "answer": "at the end, so if there was a db write in progress, that has a chance to finish",
+          "assistance": "independent clarification",
+          "score": 4,
+          "evaluation": "Correct shutdown ordering and rationale with deadline. Database resources retained while in-flight dependent work completes."
+        }
+      ],
+      "originalScore": 4,
+      "latestScore": 4,
+      "verificationStatus": "Conceptual process lifecycle scenario; no execution required",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T11:31:23.379002+00:00",
+          "prompt": "Where would closing the database connection pool fit in that sequence, and why?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "outcome": "independently_correct",
+      "feedback": "Correct: SIGTERM requests process termination. Begin shutdown by stopping acceptance of new requests/work, let active requests finish while database access remains available, then close the pool and other resources and exit. A deadline prevents indefinite shutdown; force termination if cleanup cannot finish within it. Cancel the deadline timer once graceful shutdown completes so it does not keep the process alive. Installing a SIGTERM listener means application code must arrange eventual termination."
+    },
+    {
+      "id": "q-2026-12-08T11:31:49.698847+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:31:49.698847+00:00",
+      "text": "Question 20 — Text arriving in chunks\n\nA Node.js application receives UTF-8 text as Buffer chunks from a stream. It calls chunk.toString('utf8') on each chunk separately and joins the resulting strings.\n\nThe original data is valid UTF-8, but some non-ASCII characters occasionally become replacement characters (�) in the result.\n\nWhat could cause this, and how would you decode the data correctly? No code or exact API names are required.",
+      "primaryTopic": "Core APIs",
+      "requirementIds": [
+        "R013",
+        "R036",
+        "R042"
+      ],
+      "type": "debugging by inspection",
+      "expectedProficiency": "Explain UTF-8 multibyte character bytes can span chunks and independent decoding loses incomplete sequences. Use stateful streaming decoder retaining incomplete bytes, readable setEncoding utf8, or concatenate byte buffers before decoding if memory permits. No exact API name required.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "valid-utf8-buffer-chunk-boundary-independent-tostring-replacement-character",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:39:00.501207+00:00",
+          "answer": "never parse chunks on its own because in a stream, bites of the same letter can come separately so they wont make sense. dont remember the exact code, but gather chunks and parse if there wase a space or a /n",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Correctly identifies split multibyte character; proposes delimiter-driven accumulation, conflating character decoding with record parsing. Exact API name not required; correct general byte accumulation direction partial."
+        },
+        {
+          "timestamp": "2026-12-08T11:39:56.392983+00:00",
+          "answer": "explain",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual UTF-8 chunk scenario; no execution required unless disputed",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T11:39:00.501207+00:00",
+          "text": "You correctly identified that the bytes of one UTF-8 character can arrive in different chunks. Waiting for a space or newline is not required for character decoding; that concerns splitting text into words or lines. Hint: what information would a decoder need to retain from one chunk to combine it with the next? Alternatively, could you combine the raw byte buffers before decoding if memory permits? Would you like to retry the strategy, or see the complete explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T11:39:56.392983+00:00",
+        "text": "UTF-8 characters may occupy multiple bytes; chunk boundaries can split their byte sequences. Independent Buffer.toString calls cannot recover incomplete sequences and may produce replacement characters. Use one persistent StringDecoder('utf8') across chunks, calling write for each and end once at stream completion; it retains incomplete bytes for the next chunk. Alternatively, readable.setEncoding('utf8') provides decoded string chunks with boundary handling. Buffer.concat(chunks).toString('utf8') works if buffering the entire input is acceptable. Decode bytes into text first, then parse words/lines separately; a text line may still span decoded chunks."
+      },
+      "outcome": "solution_revealed",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T11:47:53.647288+00:00",
+          "studentQuestion": "show me a full decoder code",
+          "explanation": "Demonstrated const { StringDecoder } = require('node:string_decoder'); const decoder = new StringDecoder('utf8'); with Buffer chunks [0xe2,0x82] and [0xac,0x21], decoder.write on each, and decoder.end once. Outputs empty string, euro plus exclamation, empty string. Same instance retains incomplete bytes; end flushes and replaces incomplete trailing sequences.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T11:47:53.647288+00:00",
+          "studentQuestion": "where is the stream in this snippet?",
+          "explanation": "Clarified prior array simulated chunks. Showed fs.createReadStream('./input.txt'), one StringDecoder, data handler writing decoder.write(chunk) to stdout, end handler writing decoder.end(), and error handler logging and setting process.exitCode = 1. Mentioned setEncoding utf8 as simpler alternative. Example illustrates decoding; stdout backpressure not implemented in teaching snippet.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T11:47:53.647288+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:47:53.647288+00:00",
+      "text": "Question 21 — Passing a method\n\nRuntime: Node.js 22, CommonJS (.cjs), with strict mode enabled as shown.\n\n```js\n'use strict';\n\nconst labeler = {\n  prefix: 'BOX',\n  format(id) {\n    return `${this.prefix}-${id}`;\n  }\n};\n\nconst formatLabel = labeler.format;\nconsole.log(formatLabel(7));\n```\n\nWhat happens when this code runs, and why? Describe a way to make formatLabel usable as a standalone function that still uses labeler's prefix. Submit your prediction before executing the snippet. No implementation is required.",
+      "primaryTopic": "Core JavaScript",
+      "requirementIds": [
+        "R149"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain detached ordinary method call has undefined this in strict mode and throws TypeError on this.prefix; use bind(labeler) or a wrapper that calls labeler.format with receiver.",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "strict-detached-object-method-this-prefix-bind-or-wrapper",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS",
+        "strictMode": true
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:49:36.297840+00:00",
+          "answer": "would work if its:\n\n```javascript\nconst labeler = {\n  prefix: 'BOX',\n  format: format(id) {\n    return `${this.prefix}-${id}`;\n  }\n};\n```",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Proposes invalid syntax rather than output prediction; this binding understanding not yet demonstrated. Prediction remains pending; no independent score finalized."
+        },
+        {
+          "timestamp": "2026-12-08T11:50:48.845196+00:00",
+          "answer": "explain",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 0,
+      "latestScore": null,
+      "verificationStatus": "Exact original strict CommonJS snippet executed on Node.js v24.18.0: TypeError reading prefix of undefined, exit 1. Requested Node.js 22; relevant this binding semantics stable across versions.",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T11:49:36.297840+00:00",
+          "text": "The original format(id) { ... } is already valid method syntax. format: format(id) { ... } is invalid; the longer valid form is format: function(id) { ... }. Both valid forms have the same this behavior here. Hint: compare labeler.format(7) with const formatLabel = labeler.format; formatLabel(7). Which object, if any, is the receiver of the second call? Would you like to retry the prediction, or get the full explanation?"
+        }
+      ],
+      "outcome": "solution_revealed",
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T11:50:48.845196+00:00",
+        "text": "The original snippet throws TypeError because formatLabel(7) calls an ordinary function without a receiver. In strict mode this is undefined, so accessing this.prefix throws before console.log receives a value. labeler.format(7) instead uses labeler as receiver. Assigning labeler.format to a variable copies the function reference but does not bind this. const formatLabel = labeler.format.bind(labeler) produces a function with this fixed to labeler; it returns BOX-7 for 7. A wrapper such as id => labeler.format(id) also preserves the method call receiver. Ordinary function this depends on invocation unless explicitly bound."
+      },
+      "scoringNote": "No output or this-binding explanation demonstrated independently; invalid syntax proposal followed by explanation request. Independent score 0; no corrected ability score inferred."
+    },
+    {
+      "id": "q-2026-12-08T11:56:24.104870+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:56:24.104870+00:00",
+      "text": "Question 22 — Testing a delivery fee\n\nA pure function calculateDeliveryFee(orderTotal) follows these rules:\n- orderTotal must be a finite, non-negative number; otherwise it throws an error.\n- Orders of 50 or more have a delivery fee of 0.\n- Orders below 50 have a delivery fee of 5.\n\nWhich specific inputs and expected outcomes would you choose for its unit tests, and why? You do not need to write test code; aim for meaningful cases rather than a long list.",
+      "primaryTopic": "Testing",
+      "requirementIds": [
+        "R020"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Choose representative valid cases and boundary just below/at threshold, zero valid lower bound, and representative invalid negative/non-number/nonfinite cases with throws. Credit meaningful reasoning without demanding exhaustive JavaScript edge-case inventory.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "pure-delivery-fee-unit-tests-threshold-finite-nonnegative-validation",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T11:59:42.967136+00:00",
+          "answer": "finite, non-negative number:\ntry with -1 throws\n1.3 throws\n2 shoudl not throw\n\nOrder >= **50 delivery should be 0**\nOrder < **50 delivery is 5**",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Correct negative rejection and broad fee rules, but incorrectly rejects fractional finite input; concrete threshold boundaries and nonfinite cases missing."
+        },
+        {
+          "timestamp": "2026-12-08T11:59:42.967136+00:00",
+          "answer": "complete and neqt question",
+          "assistance": "solution requested; explicitly authorized advancement",
+          "score": null
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Conceptual test-design scenario; no execution required",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T11:59:42.967136+00:00",
+          "text": "1.3 is finite and non-negative, so the contract allows it. Finite excludes values such as Infinity; it does not mean integer. Retry specific boundary inputs or see complete examples?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T11:59:42.967136+00:00",
+        "text": "Examples: -1 throws; 0 -> 5 (valid lower bound); 1.3 -> 5 (fraction allowed); 49.99 -> 5, 50 -> 0, 50.01 -> 0 (threshold boundaries); Infinity and NaN throw (not finite); string 50 throws (not a number). Choose meaningful representative and boundary cases rather than only restating rule categories."
+      },
+      "outcome": "solution_revealed"
+    },
+    {
+      "id": "q-2026-12-08T11:59:42.967136+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T11:59:42.967136+00:00",
+      "text": "Question 23 — Finding a bundled file\n\nRuntime: Node.js 22, CommonJS (.cjs).\n\nA script is stored at /opt/report-tool/main.cjs. Its bundled template is /opt/report-tool/templates/report.html. The script contains:\n\n```js\nconst fs = require('node:fs');\nconst template = fs.readFileSync('./templates/report.html', 'utf8');\n```\n\nA user starts it from /home/alex using node /opt/report-tool/main.cjs. Assume the files exist at the stated locations and permissions are sufficient.\n\nWhich file path does this code try to read? Explain how you would make the template lookup work regardless of the directory from which the user launches the script. No implementation is required.",
+      "primaryTopic": "Core APIs",
+      "requirementIds": [
+        "R107",
+        "R012",
+        "R005"
+      ],
+      "type": "debugging by inspection",
+      "expectedProficiency": "Explain fs relative path resolves from process.cwd, giving /home/alex/templates/report.html; anchor bundled asset to CommonJS __dirname with path.join/resolve rather than caller cwd. Accept equivalent module-location-based strategy.",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "commonjs-bundled-template-fs-relative-path-caller-cwd-versus-dirname",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T12:12:38.678702+00:00",
+          "answer": "not 100% how the path would look like in this case, but would use the path package and directory as current dir",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Suggests path module but base directory ambiguous and original lookup not identified."
+        },
+        {
+          "timestamp": "2026-12-08T12:12:38.678702+00:00",
+          "answer": "template should use **`/opt/report-tool` as&#x20;**`templates/report.html` will live there, next to the cjs file",
+          "assistance": "independent clarification",
+          "score": 2,
+          "evaluation": "Correct intended base and directory-based fix in prose; original relative fs resolution not explained."
+        },
+        {
+          "timestamp": "2026-12-08T12:13:33.259428+00:00",
+          "answer": "`/home/alex/templates/report.html`?",
+          "assistance": "hinted",
+          "score": 3,
+          "evaluation": "Correct actual resolved path after working-directory hint; earlier correctly chose script directory as intended base."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual path resolution scenario; no execution performed",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T12:12:38.678702+00:00",
+          "prompt": "By current dir, do you mean /home/alex where the command was launched or /opt/report-tool where the script lives? Which should the template lookup use?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "hints": [
+        {
+          "timestamp": "2026-12-08T12:12:38.678702+00:00",
+          "text": "Correct: the lookup should be anchored to /opt/report-tool. The remaining piece is what the original code does. Hint: relative paths passed to fs are resolved from the process working directory, not automatically from the script directory. Given the launch directory, what full path does ./templates/report.html resolve to? Would you like to retry that part, or get the full explanation?"
+        }
+      ],
+      "outcome": "hinted_then_correct",
+      "feedback": "Correct. The original code resolves ./templates/report.html against process.cwd(), yielding /home/alex/templates/report.html. For this CommonJS script, path.join(__dirname, 'templates', 'report.html') anchors the lookup to /opt/report-tool, the directory of the current module. path is built into Node, so no npm installation is required.",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T12:33:41.513878+00:00",
+          "studentQuestion": "it looks differnet is mjs right? how? also next question",
+          "explanation": "In Node.js 22 file-based ES modules, use import path from 'node:path'; path.join(import.meta.dirname, 'templates', 'report.html'). CommonJS __dirname is not available in ES modules. Alternatively new URL('./templates/report.html', import.meta.url) gives a file URL that fs APIs accept. Both anchor to module location, unlike process.cwd().",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T12:33:41.513878+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T12:33:41.513878+00:00",
+      "text": "Question 24 — An async calculation\n\nA Node.js HTTP service has an endpoint that calculates a large report. The calculation is CPU-intensive synchronous JavaScript and takes about three seconds. During that calculation, other lightweight endpoints respond slowly.\n\nA developer proposes declaring the calculation function async and awaiting its result, while leaving its calculation code unchanged.\n\nWould that fix the responsiveness problem? Explain why, and describe an approach that could let the service keep handling other requests during the calculation. No code is required.",
+      "primaryTopic": "Node.js runtime and CLI",
+      "requirementIds": [
+        "R106",
+        "R118"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Explain async/await alone does not offload CPU-bound synchronous work and event loop remains blocked. Suggest worker thread/separate worker process or cooperative chunking yielding to event loop, with appropriate conceptual rationale. No implementation required; shared core scope rather than separate higher-level performance coverage.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "async-keyword-cpu-heavy-report-blocks-http-event-loop-offload",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T13:00:35.831783+00:00",
+          "answer": "I would say if its async the ping-pong will be able to run",
+          "assistance": "independent",
+          "score": 1,
+          "evaluation": "Incorrectly assumes async declaration allows synchronous CPU loop to run without blocking request handling."
+        },
+        {
+          "timestamp": "2026-12-08T13:49:22.063726+00:00",
+          "answer": "donnoooo explain in detail",
+          "assistance": "solution requested",
+          "score": null
+        }
+      ],
+      "originalScore": 1,
+      "latestScore": 1,
+      "verificationStatus": "Conceptual runtime scenario; no execution required",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T13:00:35.831783+00:00",
+          "studentQuestion": "give me a snippet to imagine",
+          "response": "Provided the proposed change as a snippet, then asked whether /ping can respond promptly while the report calculates. No execution required.",
+          "code": "async function calculateReport() {\n  let total = 0;\n  // Imagine this synchronous calculation takes about 3 seconds.\n  for (let i = 0; i < 2_000_000_000; i++) {\n    total += i;\n  }\n  return total;\n}\napp.get('/report', async (req, res) => {\n  const total = await calculateReport();\n  res.json({ total });\n});\napp.get('/ping', (req, res) => {\n  res.send('pong');\n});",
+          "assistance": "neutral concrete illustration"
+        }
+      ],
+      "hints": [
+        {
+          "timestamp": "2026-12-08T13:00:35.831783+00:00",
+          "text": "The async keyword makes the function return a promise, but does not automatically move its code to another thread. Hint: in this snippet, what would cause the for loop to pause and give the event loop a chance to handle /ping? Would you like to retry with that hint, or get the full explanation?"
+        }
+      ],
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T13:49:22.063726+00:00",
+        "text": "An async function executes synchronously until it reaches an await or returns/throws. In this example calculateReport has no await, so calling it runs the entire CPU loop on the main JavaScript thread before returning a fulfilled promise. In await calculateReport(), JavaScript must evaluate the function call before await can suspend the route handler. Thus the main thread is blocked during the loop and cannot run the /ping handler. Async changes the return contract, not the execution thread. Await helps responsiveness when waiting for genuinely asynchronous operations such as fs.promises.readFile, whose waiting does not occupy the main JS thread. For expensive JavaScript calculations use a worker thread (preferably a bounded reusable pool in a service) or separate worker process, await its result in the main thread and keep handling requests. Another design splits work into small chunks and yields to event-loop turns, e.g. setImmediate; this improves responsiveness without parallelism and needs careful chunk sizes. Promise.resolve awaits alone do not guarantee I/O fairness because microtasks can starve the event loop. Example total/count figures are illustrative, not verified timings."
+      },
+      "outcome": "solution_revealed",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T13:53:51.636208+00:00",
+          "studentQuestion": "answer for what would cause the `for` loop to pause and give the event loop a chance to handle `/ping`?",
+          "explanation": "Nothing in original loop yields. Illustrated periodic await setImmediate from node:timers/promises; chunk size illustrative. Promise.resolve microtask yielding does not ensure I/O fairness.",
+          "scored": false
+        },
+        {
+          "timestamp": "2026-12-08T13:53:51.636208+00:00",
+          "studentQuestion": "what was the putpose of this question? feels like noone would do setimmediate in a for loop in prod",
+          "explanation": "Purpose was distinguishing async waiting from CPU work, not requiring setImmediate knowledge. Acknowledged hint oversteered toward pausing. Worker thread/process is typically more appropriate for this expensive calculation; cooperative yielding is an optional bounded-work technique. No penalty for not proposing setImmediate.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T13:53:51.636208+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T13:53:51.636208+00:00",
+      "text": "Question 25 — Two failures, one response\n\nAn API endpoint looks up a booking. Its service can fail in two ways:\n- The requested booking does not exist.\n- The database is temporarily unavailable.\n\nCurrently, the route catches either failure and responds with HTTP 404 and the message Booking not found.\n\nHow would you distinguish these failures in the application and decide what response to send for each? Explain why the distinction matters. No code or exact error-class names are required.",
+      "primaryTopic": "Error handling",
+      "requirementIds": [
+        "R017",
+        "R044",
+        "R016"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Distinguish domain not-found from infrastructure failure using typed errors/codes or explicit result, map not-found to 404 and outage to appropriate 5xx (500/503 accepted with rationale), avoid misleading not-found and leaking internals. No need for advanced hierarchy.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "booking-not-found-versus-database-outage-error-classification-http-mapping",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T13:55:35.965715+00:00",
+          "answer": "we need a separation becausedatabase temporary unavail is retryable but booking doesnt exist is not as it woll not exist later too.\n\nhow many questions are left?",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Correct motivation for distinguishing retryable outage from missing resource; error representation and response mapping not supplied yet."
+        },
+        {
+          "timestamp": "2026-12-08T13:56:40.437703+00:00",
+          "answer": "404 on not existing booking, the other not sure what status number would be.",
+          "assistance": "independent clarification",
+          "score": 2,
+          "evaluation": "Correct not-found response and retryability reasoning in earlier answer. Outage response category and distinct error representation not supplied."
+        },
+        {
+          "timestamp": "2026-12-08T13:57:49.175004+00:00",
+          "answer": "5xx for db issue, error.type would be something like service unavail",
+          "assistance": "hinted",
+          "score": 3,
+          "evaluation": "Correct server-error family and explicit service-unavailable error classification; combines with earlier correct 404 and retryability explanation."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual scenario; no execution required",
+      "status": "resolved",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T13:55:35.965715+00:00",
+          "studentQuestion": "how many questions are left?",
+          "explanation": "On question 25, 24 resolved including one excluded from scoring. Full estimate 40–60 main questions implies about 15–35 more after current, flexible based on coverage. Early report available.",
+          "scored": false
+        }
+      ],
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T13:55:35.965715+00:00",
+          "prompt": "How would the route recognize which failure occurred, and which HTTP status would you use for each?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "hints": [
+        {
+          "timestamp": "2026-12-08T13:56:40.437703+00:00",
+          "text": "404 is correct for a missing booking. You do not need an exact number to reason about the outage: should it belong to the 4xx client-error family or the 5xx server-error family? Also consider giving the two failures distinct error types or codes so the route can tell them apart. Would you like to retry with that hint, or get the full explanation?"
+        }
+      ],
+      "outcome": "hinted_then_correct",
+      "feedback": "Correct after hint: distinguish not-found from database/service-unavailable using explicit application error types or codes. Map missing booking to 404 and a known temporary inability to serve due to database outage to 503 Service Unavailable; 500 is appropriate for unexpected internal failures. error.type is a possible application-defined property, not a standard property automatically provided by every JavaScript Error. Preserve original cause/details for internal diagnostics and send a safe client-facing message."
+    },
+    {
+      "id": "q-2026-12-08T13:58:40.706882+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T13:58:40.706882+00:00",
+      "text": "Question 26 — Scheduling from an I/O callback\n\nRuntime: Node.js 22, CommonJS (.cjs). Assume reading this file succeeds. No other application code schedules work.\n\n```js\nconst fs = require('node:fs');\n\nfs.readFile(__filename, () => {\n  console.log('file');\n  setTimeout(() => console.log('timeout'), 0);\n  setImmediate(() => console.log('immediate'));\n  Promise.resolve().then(() => console.log('promise'));\n});\n```\n\nPredict the order of the four messages and explain your reasoning. Submit your prediction before executing the snippet.",
+      "primaryTopic": "Events and event loop",
+      "requirementIds": [
+        "R033",
+        "R156",
+        "R157"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain synchronous file log, promise microtask after callback, check-phase immediate scheduled from I/O before zero-delay timeout. Specific I/O context removes top-level timer/immediate nondeterminism.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "fs-readfile-io-callback-promise-microtask-immediate-before-timeout",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T14:04:48.592301+00:00",
+          "answer": "file\npromise\ntimeout\nimmediate\n\nfile is sync\npromise and nexttick in mictotask always comes first\ntimeout and immediate would race, but bcause there is a promise that will be queued, the ~1ms passes so the timeout time is arrived, so that runs, then the immediate",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Correct synchronous log inside callback and promise-handler priority; incorrectly reverses immediate/timeout in I/O context and assumes microtask guarantees elapsed timer delay. nextTick not present; its separate queue is not evaluated here."
+        },
+        {
+          "timestamp": "2026-12-08T14:06:16.770741+00:00",
+          "answer": "setimmediate comes first then timeout",
+          "assistance": "hinted",
+          "score": 3,
+          "evaluation": "Corrects final ordering after I/O-context hint. Phase reasoning supplied in feedback; not independent evidence."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 3,
+      "verificationStatus": "Exact file-based .cjs snippet executed using local Node.js v24.18.0 (version verified earlier): file, promise, immediate, timeout; exit 0. Requested Node.js 22; I/O-callback immediate-before-timeout rule applies to this context in both.",
+      "status": "resolved",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T14:04:48.592301+00:00",
+          "text": "file then promise is correct. The final two need another look: this scheduling happens inside an I/O callback, which differs from scheduling both at top level. A promise handler does not guarantee that 1 ms passes, and a timer becoming eligible does not mean it immediately interrupts the loop. Hint: which event-loop phase runs setImmediate callbacks after I/O? Would you like to retry the final ordering, or get the full explanation?"
+        }
+      ],
+      "outcome": "hinted_then_correct",
+      "feedback": "Correct order: file, promise, immediate, timeout. The file log runs synchronously within the I/O callback. The promise handler runs as a microtask after that callback returns. setImmediate scheduled within this I/O callback runs in the check phase before the zero-delay timer. At top-level the timer/immediate order is not generally guaranteed. Timer delays are eligibility thresholds, not exact execution times; running one promise handler does not guarantee one millisecond passes.",
+      "followUpTeaching": [
+        {
+          "timestamp": "2026-12-08T14:07:31.871595+00:00",
+          "studentQuestion": "but the promise comes first with next ticks right?\n\nbring next q",
+          "explanation": "Both nextTick callbacks and promise handlers run before the immediate/timer in this I/O callback context. If process.nextTick and Promise.then are scheduled directly in that callback, nextTick runs before promise handlers: file, nextTick, promise, immediate, timeout. They use distinct queues; avoid generalizing this to every module/execution context.",
+          "scored": false
+        }
+      ]
+    },
+    {
+      "id": "q-2026-12-08T14:07:31.871595+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T14:07:31.871595+00:00",
+      "text": "Question 27 — A clean lint result\n\nA JavaScript project passes ESLint with no warnings. Its checkout function nevertheless charges a customer twice when a payment request is retried.\n\nDoes the clean ESLint result contradict this bug? Explain what ESLint checks, how its rules relate to a style guide, and what kind of verification would catch this business-behavior problem. No code is required.",
+      "primaryTopic": "Documentation and code quality",
+      "requirementIds": [
+        "R165",
+        "R166",
+        "R020"
+      ],
+      "type": "theory",
+      "expectedProficiency": "Explain static lint rules detect configured code patterns/potential mistakes and conventions, style guide expresses agreed conventions enforceable in part by rules. Clean lint does not prove business correctness; behavior tests exercising retried checkout/side effects are needed.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "eslint-clean-checkout-duplicate-charge-business-correctness-style-guide-vs-tests",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T14:20:51.364983+00:00",
+          "answer": "it does not check code quality or bugs, jist rules we set in the settings, like no unused wars, equality check, complexity checks. unit tests or integration checks could catch the issue",
+          "assistance": "independent",
+          "score": 3,
+          "evaluation": "Correct configured-rule examples and behavior test distinction. Overstates that lint does not address quality/bugs; style-guide relationship implicit rather than explicit."
+        }
+      ],
+      "originalScore": 3,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual code-quality scenario; no execution required",
+      "status": "resolved",
+      "outcome": "independently_correct",
+      "feedback": "Correct central distinction: a clean lint result does not prove correct business behavior. ESLint statically checks configured rules, including unused variables, equality conventions and complexity limits. Those rules can improve code quality and catch some likely bugs; it is too broad to say ESLint does not check quality or bugs at all. A style guide states team conventions and lint rules enforce automatable portions. Tests should exercise a repeated payment request and assert one charge, using unit or integration boundaries appropriate to the system."
+    },
+    {
+      "id": "q-2026-12-08T14:21:36.513724+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T14:21:36.513724+00:00",
+      "text": "Question 28 — Switching shipping providers\n\nYour application expects a shipping provider with this interface:\n\n```js\nawait shipping.createLabel({ address, weightKg });\n// Expected result: { trackingId, labelUrl }\n```\n\nA new vendor's SDK instead exposes:\n\n```js\nawait vendor.bookParcel({ destination, grams });\n// Vendor result: { parcelCode, pdfLink }\n```\n\nHow would you integrate the vendor while keeping the application's existing shipping interface? Explain where the field mapping and unit conversion belong. Name a design pattern if you know one, but a name is not required for a correct design.",
+      "primaryTopic": "Architecture and patterns",
+      "requirementIds": [
+        "R063",
+        "R163"
+      ],
+      "type": "practical scenario",
+      "expectedProficiency": "Describe adapter/wrapper implementing createLabel, translating address to destination and kg to grams, calling SDK and mapping returned fields; isolate vendor details at integration boundary. Pattern name optional.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "shipping-provider-adapter-interface-field-unit-conversion-vendor-sdk",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T14:43:29.487423+00:00",
+          "answer": "adapter I think the name. it translates the app's code to the vendors code without needing to refactor the existing app because of a new vendor",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Correct pattern and purpose; concrete translation placement clarified next."
+        },
+        {
+          "timestamp": "2026-12-08T14:43:29.487423+00:00",
+          "answer": "translations will happen in the adapter",
+          "assistance": "independent clarification",
+          "score": 3,
+          "evaluation": "Correctly isolates translation in adapter and preserves application interface. Exact field mappings and unit arithmetic not articulated; teaching follows."
+        }
+      ],
+      "originalScore": 3,
+      "latestScore": 3,
+      "verificationStatus": "Conceptual design scenario; no execution required",
+      "status": "resolved",
+      "clarifications": [
+        {
+          "timestamp": "2026-12-08T14:43:29.487423+00:00",
+          "prompt": "What would the adapter translate in input and output, and where would kilograms become grams?",
+          "assistance": "neutral clarification"
+        }
+      ],
+      "outcome": "independently_correct",
+      "feedback": "Correct: the adapter exposes createLabel({address, weightKg}), maps address to destination and weightKg * 1000 to grams, calls vendor.bookParcel, and returns {trackingId: parcelCode, labelUrl: pdfLink}. Vendor field names and units stay inside the adapter, allowing application callers to retain their existing contract."
+    },
+    {
+      "id": "q-2026-12-08T14:44:30.459736+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T14:44:30.459736+00:00",
+      "text": "Question 29 — A stored rule\n\nRuntime: Node.js 22, CommonJS (.cjs).\n\n```js\nfunction makeAccessRule(requiredRole) {\n  return function (user) {\n    return user.role === requiredRole;\n  };\n}\n\nconst canPublish = makeAccessRule('editor');\n\nconsole.log(canPublish({ role: 'editor' }));\nconsole.log(canPublish({ role: 'reader' }));\n```\n\nWhat are the two logged values? Explain how the returned function can use requiredRole after makeAccessRule has returned. Would changing the returned function to an arrow function be necessary for this to work? Submit your prediction before running the code.",
+      "primaryTopic": "Core JavaScript",
+      "requirementIds": [
+        "R150"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Explain lexical closure retains access to factory parameter after return; true then false; arrow syntax is not necessary.",
+      "target": 1,
+      "aboveTarget": false,
+      "fingerprint": "closure-returned-role-predicate-retains-factory-parameter-ordinary-function",
+      "reviewConcept": "Closure lexical access after enclosing function returns; arrow syntax is not required",
+      "reviewOfQuestionId": "q-2026-11-19T19:50:36.623710+00:00",
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T14:55:58.118643+00:00",
+          "answer": "true and false",
+          "assistance": "independent",
+          "score": null,
+          "evaluation": "Correct output prediction; reasoning requested neutrally."
+        },
+        {
+          "timestamp": "2026-12-08T14:55:58.118643+00:00",
+          "answer": "closure? but tell me",
+          "assistance": "independent clarification; solution requested",
+          "score": 2,
+          "evaluation": "Correctly names closure, but does not explain retained lexical environment or whether arrow syntax is necessary."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 2,
+      "verificationStatus": "Exact snippet executed using local Node.js v24.18.0 (version verified earlier): true, false. Requested Node.js 22; relevant closure semantics stable across versions.",
+      "status": "resolved",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "outcome": "solution_revealed",
+      "revealedExplanation": {
+        "timestamp": "2026-12-08T14:55:58.118643+00:00",
+        "text": "Yes, this is a closure: the returned function retains access to the lexical environment where it was created, including requiredRole. makeAccessRule('editor') runs once and returns a function; canPublish holds that function, not a command to rerun the factory. Calling canPublish later compares user.role against the retained editor parameter. Returning from the factory does not discard bindings still reachable through the returned function. Ordinary functions and arrow functions can both form closures; arrow syntax is not necessary."
+      }
+    },
+    {
+      "id": "q-2026-12-08T14:59:33.246137+00:00",
+      "sessionId": "session-2026-12-07T15:34:41.310234+00:00",
+      "createdAt": "2026-12-08T14:59:33.246137+00:00",
+      "text": "Question 30\n\nRuntime: Node.js 22, CommonJS (.cjs).\n\n```js\nconsole.log('A');\n\nPromise.reject(new Error('offline'))\n  .catch(() => {\n    console.log('B');\n    return 'cached';\n  })\n  .then((value) => {\n    console.log('C', value);\n  });\n\nconsole.log('D');\n```\n\nWhat does this code log, in order? Submit your prediction before running it.",
+      "primaryTopic": "Asynchronous programming and generators",
+      "requirementIds": [
+        "R009",
+        "R016"
+      ],
+      "type": "output tracing",
+      "expectedProficiency": "Predict A, D, B, C cached; explain synchronous logs before handlers and normal catch return fulfilling downstream promise with cached. Reasoning to be asked neutrally after prediction.",
+      "target": 2,
+      "aboveTarget": false,
+      "fingerprint": "rejected-promise-catch-normal-return-recovery-downstream-then-sync-logs",
+      "runtime": {
+        "nodeVersion": "22",
+        "moduleFormat": "CommonJS"
+      },
+      "attempts": [
+        {
+          "timestamp": "2026-12-08T15:02:49.366541+00:00",
+          "answer": "A\nD\nB\ncached\nC",
+          "assistance": "independent",
+          "score": 2,
+          "evaluation": "Correct synchronous-before-handler order, but treats returned cached as separate output and reverses its relationship with C."
+        },
+        {
+          "timestamp": "2026-12-08T15:02:49.366541+00:00",
+          "answer": "ah right... cached is not in a console log :D\n\nbut\n\nlogs B, cached is returned, in the then value=cached, so its then C, cached",
+          "assistance": "assisted by targeted follow-up cue",
+          "score": 3,
+          "evaluation": "Correctly traces catch return into then and a single C cached log after the follow-up highlighted the extra output."
+        }
+      ],
+      "originalScore": 2,
+      "latestScore": 3,
+      "verificationStatus": "Exact snippet executed using local Node.js v24.18.0 (version verified earlier): A, D, B, C cached. Requested Node.js 22; relevant promise behavior stable across versions.",
+      "status": "resolved",
+      "outcome": "hinted_then_correct",
+      "hints": [
+        {
+          "timestamp": "2026-12-08T15:02:49.366541+00:00",
+          "text": "Explain your reasoning—particularly what logs cached and how it relates to console.log('C', value).",
+          "note": "Targeted probe cued correction; subsequent answer recorded as assisted."
+        }
+      ],
+      "feedback": "A and D execute synchronously. Catch handler then logs B and returns cached, fulfilling its returned promise with that value. The following then logs C cached together. Returning a value does not log it."
     }
   ],
   "reviews": [
@@ -341,6 +2932,199 @@
       "createdAt": "2026-11-19T19:53:07.759696+00:00",
       "status": "due_later_session",
       "concept": "Closure state persistence and separate lexical environments; closures do not require arrow functions",
+      "strategy": "Different exercise first, original exercise in a subsequent session",
+      "reviewAttempts": [
+        {
+          "timestamp": "2026-12-08T14:55:58.118643+00:00",
+          "questionId": "q-2026-12-08T14:44:30.459736+00:00",
+          "independentScore": 2,
+          "outcome": "solution_revealed",
+          "evaluation": "Output correct and closure named; full retention reasoning still needs teaching. No independent mastery confirmed."
+        }
+      ]
+    },
+    {
+      "id": "review-q-2026-12-07T15:39:59.452440+00:00",
+      "questionId": "q-2026-12-07T15:39:59.452440+00:00",
+      "createdAt": "2026-12-07T15:48:27.920005+00:00",
+      "status": "due_later_session",
+      "concept": "CommonJS module cache and shared exported object identity",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-07T15:58:31.254834+00:00",
+      "questionId": "q-2026-12-07T15:58:31.254834+00:00",
+      "createdAt": "2026-12-07T16:00:38.894170+00:00",
+      "status": "due_later_session",
+      "concept": "Integration test boundaries: real route, validation, isolated database; external API double and observable assertions",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T08:37:50.792800+00:00",
+      "questionId": "q-2026-12-08T08:37:50.792800+00:00",
+      "createdAt": "2026-12-08T08:44:48.665868+00:00",
+      "status": "due_later_session",
+      "concept": "Synchronous try/catch scope versus exceptions in later asynchronous callbacks",
+      "strategy": "Fresh uncued exercise in later session; exclude defective original from scoring"
+    },
+    {
+      "id": "review-q-2026-12-08T09:05:27.644733+00:00",
+      "questionId": "q-2026-12-08T09:05:27.644733+00:00",
+      "createdAt": "2026-12-08T09:07:35.714665+00:00",
+      "status": "due_later_session",
+      "concept": "HTTP idempotency and duplicate prevention for retries after a lost response",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T09:15:11.696515+00:00",
+      "questionId": "q-2026-12-08T09:15:11.696515+00:00",
+      "createdAt": "2026-12-08T09:20:48.524329+00:00",
+      "status": "due_later_session",
+      "concept": "Shallow object copy retains shared nested object references",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T09:38:28.561971+00:00",
+      "questionId": "q-2026-12-08T09:38:28.561971+00:00",
+      "createdAt": "2026-12-08T09:40:36.984180+00:00",
+      "status": "due_later_session",
+      "concept": "Express middleware control flow: next versus ending a response; health routes do not govern other client requests",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T09:49:50.105707+00:00",
+      "questionId": "q-2026-12-08T09:49:50.105707+00:00",
+      "createdAt": "2026-12-08T09:52:41.206231+00:00",
+      "status": "due_later_session",
+      "concept": "Lazy generator execution and iterator result value/done fields, including completion",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T10:02:33.431091+00:00",
+      "questionId": "q-2026-12-08T10:02:33.431091+00:00",
+      "createdAt": "2026-12-08T10:04:32.525468+00:00",
+      "status": "due_later_session",
+      "concept": "Debugger workflow: launching/attaching, breakpoints, inspecting variables and call stack, stepping through calculations",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T10:16:03.209998+00:00",
+      "questionId": "q-2026-12-08T10:16:03.209998+00:00",
+      "createdAt": "2026-12-08T10:21:03.195710+00:00",
+      "status": "due_later_session",
+      "concept": "Shared business service and entry-point responsibilities; avoid inventing business rules",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T10:21:53.618962+00:00",
+      "questionId": "q-2026-12-08T10:21:53.618962+00:00",
+      "createdAt": "2026-12-08T10:25:18.784550+00:00",
+      "status": "due_later_session",
+      "concept": "Stable-major caret version ranges and SemVer major incompatibility",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T10:29:23.546189+00:00",
+      "questionId": "q-2026-12-08T10:29:23.546189+00:00",
+      "createdAt": "2026-12-08T10:32:16.769831+00:00",
+      "status": "due_later_session",
+      "concept": "Documenting async Promise return types, nullable fulfillment and rejection semantics",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T10:34:49.533629+00:00",
+      "questionId": "q-2026-12-08T10:34:49.533629+00:00",
+      "createdAt": "2026-12-08T10:44:49.218655+00:00",
+      "status": "due_later_session",
+      "concept": "Serverless local state versus durable shared idempotency and atomic uniqueness",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T11:01:55.078680+00:00",
+      "questionId": "q-2026-12-08T11:01:55.078680+00:00",
+      "createdAt": "2026-12-08T11:03:58.408771+00:00",
+      "status": "due_later_session",
+      "concept": "HTTPS certificate verification authenticates expected server identity; encryption alone does not prevent impersonation",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T11:07:14.661624+00:00",
+      "questionId": "q-2026-12-08T11:07:14.661624+00:00",
+      "createdAt": "2026-12-08T11:09:14.879500+00:00",
+      "status": "due_later_session",
+      "concept": "Promise.all rejection does not cancel already-started operations; allSettled collects outcomes",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T11:31:49.698847+00:00",
+      "questionId": "q-2026-12-08T11:31:49.698847+00:00",
+      "createdAt": "2026-12-08T11:39:00.501207+00:00",
+      "status": "due_later_session",
+      "concept": "UTF-8 byte boundaries versus text record boundaries; stateful decoding across chunks",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T11:47:53.647288+00:00",
+      "questionId": "q-2026-12-08T11:47:53.647288+00:00",
+      "createdAt": "2026-12-08T11:50:48.845196+00:00",
+      "status": "due_later_session",
+      "concept": "Ordinary method this depends on call receiver; detached method and explicit bind",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T11:56:24.104870+00:00",
+      "questionId": "q-2026-12-08T11:56:24.104870+00:00",
+      "createdAt": "2026-12-08T11:59:42.967136+00:00",
+      "status": "due_later_session",
+      "concept": "Finite versus integer values and meaningful boundary/invalid-input unit test selection",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T11:59:42.967136+00:00",
+      "questionId": "q-2026-12-08T11:59:42.967136+00:00",
+      "createdAt": "2026-12-08T12:12:38.678702+00:00",
+      "status": "due_later_session",
+      "concept": "Relative filesystem paths use process working directory; bundled resources should be anchored to module location",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T12:33:41.513878+00:00",
+      "questionId": "q-2026-12-08T12:33:41.513878+00:00",
+      "createdAt": "2026-12-08T13:00:35.831783+00:00",
+      "status": "due_later_session",
+      "concept": "Async functions do not automatically offload synchronous CPU work or prevent event-loop blocking",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T13:53:51.636208+00:00",
+      "questionId": "q-2026-12-08T13:53:51.636208+00:00",
+      "createdAt": "2026-12-08T13:56:40.437703+00:00",
+      "status": "due_later_session",
+      "concept": "Distinguish domain not-found from infrastructure failure and map errors to appropriate HTTP status families",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T13:58:40.706882+00:00",
+      "questionId": "q-2026-12-08T13:58:40.706882+00:00",
+      "createdAt": "2026-12-08T14:04:48.592301+00:00",
+      "status": "due_later_session",
+      "concept": "I/O-callback check-phase immediate versus timer ordering; microtasks do not imply fixed elapsed time",
+      "strategy": "Different exercise first, original exercise in a subsequent session"
+    },
+    {
+      "id": "review-q-2026-12-08T14:44:30.459736+00:00",
+      "questionId": "q-2026-12-08T14:44:30.459736+00:00",
+      "createdAt": "2026-12-08T14:55:58.118643+00:00",
+      "status": "due_later_session",
+      "concept": "Closure lexical access after enclosing function returns; arrow syntax is not required",
+      "strategy": "Fresh closure exercise in a later session; original remains scheduled subsequently"
+    },
+    {
+      "id": "review-q-2026-12-08T14:59:33.246137+00:00",
+      "questionId": "q-2026-12-08T14:59:33.246137+00:00",
+      "createdAt": "2026-12-08T15:02:49.366541+00:00",
+      "status": "due_later_session",
+      "concept": "Promise catch recovery and return values versus console output",
       "strategy": "Different exercise first, original exercise in a subsequent session"
     }
   ]

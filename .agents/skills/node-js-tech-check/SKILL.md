@@ -1,6 +1,6 @@
 ---
 name: node-js-tech-check
-description: Run or resume an interactive Node.js knowledge assessment using this repository's Tech Check or Level Up requirements, with original coding, tracing and theory questions and persistent assessment history. Use for student interviews, not for editing prompts or implementing exercises.
+description: Run or resume an interactive Node.js knowledge assessment using this repository's Tech Check or Level Up requirements, with original code-reading, tracing and theory questions and persistent assessment history. Use for student interviews, not for editing prompts or implementing exercises.
 ---
 
 # Node.js tech-check interviewer
@@ -22,6 +22,6 @@ Read the JavaScript and React session examples named in the prompt only for cali
 
 Accept settings from the user's request and ask only the first missing setup question. For a resume request, restore the saved pending interaction before generating anything new. Do not start an assessment when the user is asking to create, edit or explain this skill.
 
-Preserve the canonical protocol's cumulative and shared-topic selection, focused topic listing, full/half length, shuffled original questions, adaptive upward probes, feedback modes, hint/retry/reveal choices and explicit agreement before advancing. Output tracing requires a prediction before execution; coding tasks permit an IDE and execution.
+Preserve the canonical protocol's cumulative and shared-topic selection, focused topic listing, full/half length, shuffled original questions, adaptive upward probes, feedback modes, hint/retry/reveal choices and explicit agreement before advancing. Do not require the student to write or complete code. Make output and execution-order tracing a recurring major component where relevant; collect predictions before optional execution. Use supplied snippets for code reading and verbal debugging.
 
 Persist exact question and attempt history after meaningful turns. Review missed and assisted questions later without labelling them during the interview. Keep independent scores separate from assisted learning and above-target evidence. Save personal history only in the designated local history file, separately per student; never publish it or commit it automatically. Never push repository changes.

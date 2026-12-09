@@ -4,24 +4,24 @@ outline: [2, 3]
 
 # Design patterns in Node.js applications
 
-This page starts with a short overview of all **23 Gang of Four (GoF) design patterns**, named after the four authors of the classic pattern catalogue. Four standalone questions then explore pattern selection, object creation and ownership, wrappers, and behavior. Each pattern in the overview links to its detailed lesson; the final revision section revisits the four questions.
+This page starts with a short overview of all **23 Gang of Four (GoF) design patterns**, named after the four authors of the classic pattern catalogue. The lessons explain each pattern with simple language, a small example and a practical use case. Each pattern in the overview links to its lesson. Optional recall exercises follow the explanations.
 
-Examples use **plain JavaScript functions and explicit dependencies**, with the [Express catalog](./16-framework-applications.md#application-frameworks) as a running context. Standalone examples run as `.mjs` on Node.js 24.18.0 using built-in modules only.
+Examples use plain JavaScript. Run each small example separately: save it as `example.mjs`, then run `node example.mjs`. No packages are needed. Longer examples use the [Express catalog](./16-framework-applications.md#application-frameworks) for context.
 
-<span class="notes-section-label">**First pass:**</span> Start with the [three-family overview](#full-worked-catalogue), then read the Core answers and diagrams in the four questions. Try the small example in [question 1](#t18-q01) before opening the deeper examples. **You do not need to implement all 23 patterns.** Choose a factory, Adapter or Strategy only when it solves a concrete problem in your application.
+<span class="notes-section-label">**Reading order**</span>
 
-The expandable sections contain longer examples and trade-offs for a second reading. Common mistakes, examiner follow-ups and key takeaways stay visible outside them.
+Start with the three families below. Open a pattern, read its explanation, run the small example, then read the walkthrough. **You do not need to learn all 23 patterns at once.** The expandable sections contain longer examples for a second reading. The examples demonstrate a design idea; they are not complete production applications.
 
 ## Pattern overview and worked catalogue {#full-worked-catalogue}
 
 Use these tables to compare purposes and recognize when a pattern may help. Follow a pattern link for worked code, failure cases, alternatives and practice.
 
-- [Creational patterns](./patterns/creational.md): construction hooks, product families, builders, cloning and scoped single instances.
-- [Structural patterns](./patterns/structural.md): independent variation, trees, subsystem entry points, shared intrinsic state and access proxies.
-- [Behavioral workflows](./patterns/behavioral-workflows.md): handler chains, commands, coordination, state transitions and workflow skeletons.
-- [Behavioral data and traversal](./patterns/behavioral-data.md): bounded expressions, iterators, saved state snapshots and visitors.
+- [Creational patterns](./patterns/creational.md): choose how to create, build, copy or share objects.
+- [Structural patterns](./patterns/structural.md): connect objects, simplify calls and add wrappers.
+- [Behavioral workflows](./patterns/behavioral-workflows.md): pass requests, represent actions and coordinate behavior.
+- [Behavioral data and traversal](./patterns/behavioral-data.md): evaluate rules, visit values and save state.
 
-### Creational — how do we create objects?
+### Creational patterns {#creational-—-how-do-we-create-objects}
 
 <div class="notes-table-scroll notes-pattern-table" tabindex="0" role="region" aria-label="Pattern summary; scroll horizontally on narrow screens">
 
@@ -43,7 +43,7 @@ createCatalogService(repository);
 
 This is a **simple factory**: it creates a component and wires its dependency. A factory function is not automatically the classic Factory Method pattern.
 
-### Structural — how do we connect the parts?
+### Structural patterns {#structural-—-how-do-we-connect-the-parts}
 
 <div class="notes-table-scroll notes-pattern-table" tabindex="0" role="region" aria-label="Pattern summary; scroll horizontally on narrow screens">
 
@@ -52,7 +52,7 @@ This is a **simple factory**: it creates a component and wires its dependency. A
 | [Adapter](./18-patterns.md#t18-q03) | **Converts an existing interface into the interface the caller expects.** For example, `{ sku, title }` → `{ id, name }` when integrating an external or legacy system. |
 | [Bridge](./patterns/structural.md#t18-q10) | Separates two independently changing dimensions, such as report type (sales/inventory) and renderer (HTML/PDF). |
 | [Composite](./patterns/structural.md#t18-q11) | Lets callers **treat individual items and groups alike**, such as calculating the size of files and folders containing more folders. |
-| [Decorator](./18-patterns.md#t18-q03) | **Adds behavior while preserving the promised interface.** For example, wrap a repository with timing or logging. This differs from TypeScript’s `@` decorator syntax. |
+| [Decorator](./18-patterns.md#decorator) | **Adds behavior while preserving the promised interface.** For example, wrap a repository with timing or logging. This differs from TypeScript’s `@` decorator syntax. |
 | [Facade](./patterns/structural.md#t18-q12) | Provides **a simple entry point to several complex components**. For example, `placeOrder()` coordinates inventory, payment and order storage. |
 | [Flyweight](./patterns/structural.md#t18-q13) | Shares common, immutable data to save memory. For example, many game trees share one model but have separate positions. |
 | [Proxy](./patterns/structural.md#t18-q14) | **Controls or mediates access to another object.** For example, load an expensive object on first use or check access permissions. It need not use JavaScript’s `Proxy` API. |
@@ -66,7 +66,7 @@ This is a **simple factory**: it creates a component and wires its dependency. A
 - Facade: “I hide coordination between several components.”
 - Proxy: “You access the object through me.”
 
-### Behavioral — how do we organize behavior and communication?
+### Behavioral patterns {#behavioral-—-how-do-we-organize-behavior-and-communication}
 
 <div class="notes-table-scroll notes-pattern-table" tabindex="0" role="region" aria-label="Pattern summary; scroll horizontally on narrow screens">
 
@@ -78,7 +78,7 @@ This is a **simple factory**: it creates a component and wires its dependency. A
 | [Iterator](./patterns/behavioral-data.md#t18-q18) | Traverses a collection without exposing its storage. JavaScript iterators and `for...of` relate to this pattern. |
 | [Mediator](./patterns/behavioral-workflows.md#t18-q19) | Coordinates components so they do not all control each other directly. For example, a form coordinator manages fields and buttons. |
 | [Memento](./patterns/behavioral-data.md#t18-q20) | Saves a state snapshot for later restoration, such as editor undo. It does not reverse external effects like a sent email. |
-| [Observer](./18-patterns.md#t18-q04) | Notifies subscribers about a change. EventEmitter is a related example you have already seen. Subscription cleanup and error handling still need an owner. |
+| [Observer](./18-patterns.md#observer) | Notifies subscribers about a change. EventEmitter is a related example you have already seen. Subscription cleanup and error handling still need an owner. |
 | [State](./patterns/behavioral-workflows.md#t18-q21) | Changes behavior according to current state. For example, an order allows different actions in its `draft`, `paid` and `shipped` states. |
 | [Strategy](./18-patterns.md#t18-q04) | Selects among algorithms for the same task, such as standard, express or pickup shipping-cost calculations. |
 | [Template Method](./patterns/behavioral-workflows.md#t18-q22) | A base class defines workflow steps; subclasses implement or override selected steps. For example, load → process → export, with different export behavior. |
@@ -86,13 +86,13 @@ This is a **simple factory**: it creates a component and wires its dependency. A
 
 </div>
 
-Next, use the four questions to decide whether a pattern helps and what behavior its implementation must preserve.
+The lessons below introduce the main ideas. Use the catalogue links to read the other patterns.
 
 ---
 
 <!-- tech-check: t18-q01; level: 2 -->
 
-## How do you choose a design pattern, and what do the three families mean?
+## Design patterns
 
 *Study depth: Intermediate*
 
@@ -185,7 +185,7 @@ For Express, factories connect collaborators explicitly. Nest's provider contain
 - Extracting similar-looking code that represents independently changing business rules.
 - Measuring quality by the number of abstractions instead of explainability and preserved behavior.
 
-<span class="notes-section-label">**Examiner follow-ups**</span>
+<span class="notes-section-label">**Further comparisons**</span>
 
 1. <span class="notes-section-label">**Where does the selection switch go after introducing Strategy?**</span> Usually at a request/application composition boundary. The algorithm's consumer need not contain that selection.
 2. <span class="notes-section-label">**Can a plain function implement a GoF idea?**</span> Yes, when it expresses the relevant roles and contract. Do not rename every callback Strategy without explaining the family of algorithms.
@@ -208,7 +208,7 @@ Choose one real catalog change. Write a short decision comparing a direct soluti
 
 <!-- tech-check: t18-q02; level: 2 -->
 
-## When should you use a factory, builder or singleton, and who owns the created state?
+## Factory
 
 *Study depth: Intermediate*
 
@@ -222,11 +222,32 @@ Source mapping: [R063](./requirements.md#r063), [R162](./requirements.md#r162).
 
 <p class="notes-core-answer__title">Core answer</p>
 
-A factory creates an object or component and connects the dependencies it needs. A builder assembles something complex through meaningful steps. A singleton provides one shared instance within a defined scope, such as one application instance.
-
-**Creating an object does not automatically make it responsible for every resource it receives.** Decide who owns shared data and who closes connections. **A singleton is not shared across separate processes.** Module caching also does not create one shared instance across server replicas. Choose the intended lifetime and sharing rules explicitly.
+A factory is a function or object that creates other objects. **It keeps creation details in one place.** For example, an online shop can create the right notification sender without making checkout know how each sender works.
 
 </div>
+
+<span class="notes-section-label">**Everyday example**</span>
+
+```js
+function createNotifier(channel) {
+  if (channel === 'email') {
+    return { send: text => `Email: ${text}` };
+  }
+  if (channel === 'sms') {
+    return { send: text => `SMS: ${text}` };
+  }
+  throw new Error('Unknown notification channel');
+}
+const notifier = createNotifier('email');
+console.log(notifier.send('Your order is ready'));
+// Email: Your order is ready
+```
+
+`createNotifier()` chooses which object to create. Checkout can call `send()` on either result. These senders only return text; real senders would contact a provider. This is a simple factory, not the exact GoF Factory Method pattern. See [Factory Method](./patterns/creational.md#t18-q05) for the subclass-based version. [Builder](./patterns/creational.md#t18-q07) creates a result in steps; [Singleton](./patterns/creational.md#t18-q09) controls sharing.
+
+
+
+::::: details Further reading and practice
 
 <span class="notes-section-label">**See the scope of shared instances**</span>
 
@@ -299,7 +320,7 @@ A module-exported object may be shared by consumers of the same loaded module in
 
 A builder returning its mutable internal object lets later setter calls modify an earlier result. Return a validated independent result or document one-shot transfer. A factory that silently defaults an unknown privileged mode can create the wrong capability; validate selection explicitly. Prefer a validated options object for a short stable configuration and a directly injected dependency when construction is already simple.
 
-<span class="notes-section-label">**Examiner follow-ups**</span>
+<span class="notes-section-label">**Further comparisons**</span>
 
 1. <span class="notes-section-label">**Why is this not classic Factory Method?**</span> There is no creator superclass workflow with a subclass-overridden creation hook. It is a closure-based simple factory.
 2. <span class="notes-section-label">**Does freezing the returned object prevent all changes?**</span> No. Its methods can still modify closed-over state; nested objects also need their own ownership policy.
@@ -317,11 +338,14 @@ Run two readers from the same input. Mutate the input and a returned DTO, close 
 
 [ECMAScript Object.create](https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.create), [Object.freeze](https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.freeze), [Node 24 structuredClone](https://nodejs.org/download/release/v24.18.0/docs/api/globals.html#structuredclonevalue-options), [Nest provider scopes](https://docs.nestjs.com/fundamentals/injection-scopes). These document implementation mechanics; pattern names describe the design intent above.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q03; level: 2 -->
 
-## How do Adapter and Decorator differ, and what must a wrapper preserve?
+## Adapter
 
 *Study depth: Intermediate*
 
@@ -335,11 +359,61 @@ Source mapping: [R063](./requirements.md#r063), [R163](./requirements.md#r163).
 
 <p class="notes-core-answer__title">Core answer</p>
 
-**An Adapter makes an incompatible interface fit what the caller expects.** For example, it can translate a legacy product's field names into the application's product format. **A Decorator adds behavior around an existing component while preserving its promised behavior**, such as recording read metrics without changing read results.
-
-Matching method names is not enough. Preserve the expected results, missing-value behavior, errors, effects and resource cleanup rules. A wrapper does not automatically forward every method or preserve the original object's identity; promise only what it actually supports.
+A travel adapter lets one plug fit another socket. A software adapter does a similar job. **Adapter translates an existing interface into the interface your code expects.** An interface here means the methods and data shapes used to communicate.
 
 </div>
+
+<span class="notes-section-label">**Everyday example**</span>
+
+```js
+const supplier = {
+  findProduct(sku) {
+    return { sku, title: 'Notebook' };
+  }
+};
+const productReader = {
+  get(id) {
+    const product = supplier.findProduct(id);
+    return { id: product.sku, name: product.title };
+  }
+};
+console.log(productReader.get('book-1'));
+// { id: 'book-1', name: 'Notebook' }
+```
+
+`productReader` translates both the method (`get` to `findProduct`) and the field names (`id/name` to `sku/title`). The supplier stays unchanged. Use this when integrating an external API or older code. A real adapter also needs to handle missing products and provider errors.
+
+## Decorator {#decorator}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**Decorator adds behavior around an object while keeping its existing interface.** Imagine adding gift wrapping around a product: the product is still there, with an extra layer. In code, a wrapper can add logging before calling the original component.
+
+</div>
+
+```js
+const reader = { get: id => ({ id, name: 'Notebook' }) };
+function withLogging(original) {
+  return {
+    get(id) {
+      console.log(`Reading ${id}`);
+      return original.get(id);
+    }
+  };
+}
+const loggedReader = withLogging(reader);
+console.log(loggedReader.get('book-1'));
+// Reading book-1
+// { id: 'book-1', name: 'Notebook' }
+```
+
+Both readers have `get(id)`. The wrapper logs the call and returns the original result. **Adapter changes how an interface fits; Decorator adds behavior around it.** This object pattern is separate from TypeScript's `@` decorator syntax. When wrapping asynchronous methods, preserve their results and errors too.
+
+
+
+::::: details Further reading and practice
 
 <span class="notes-section-label">**Compare adapting with decorating**</span>
 
@@ -427,7 +501,7 @@ This is ordinary object/function composition. The [NestJS interceptor](./16-fram
 
 Converting every dependency failure to null hides outages. Spreading a class instance into a wrapper can lose prototype methods, private state and receiver binding. Broadly catching errors can replace their identity/cause. A read cache shared across users can expose data even though it has the correct method name. A wrapper that starts unreturned async work can report completion too soon.
 
-<span class="notes-section-label">**Examiner follow-ups**</span>
+<span class="notes-section-label">**Further comparisons**</span>
 
 1. <span class="notes-section-label">**Why is mapping `{ sku, title }` an Adapter?**</span> Its purpose is compatibility with the application's different interface/representation.
 2. <span class="notes-section-label">**Is adding `metrics()` incompatible with decoration?**</span> Extra capabilities are possible, but consumers relying on `get` must retain that contract. Do not promise full object transparency.
@@ -445,11 +519,14 @@ Wrap the factory reader and the legacy adapter with the same metrics decorator. 
 
 [Node assertions for contract checks](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html), [promise completion mechanics](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), [ECMAScript function calls and receiver semantics](https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#sec-function-calls). The [existing Decorator lesson](../../senior_growth/Coding_principles_patterns_conventions/What_do_you_know_about_Decorator_design_pattern_Where_in_React.js_it%27s_used.md) supplies a frontend comparison.
 
+:::::
+
 ---
+
 
 <!-- tech-check: t18-q04; level: 2 -->
 
-## How do Strategy, Observer and Command organize behavior without hiding failures?
+## Strategy
 
 *Study depth: Intermediate*
 
@@ -464,11 +541,53 @@ Source mapping: [R063](./requirements.md#r063), [R164](./requirements.md#r164).
 
 <p class="notes-core-answer__title">Core answer</p>
 
-**Strategy lets a caller choose between algorithms for the same job**, such as shipping-price rules. They must accept compatible inputs and return results with the same meaning. **Observer notifies registered listeners when something happens.** Manage each subscription and handle listener failures; a local notification is not automatically saved for reliable later delivery.
-
-**Command represents an operation separately from the code that triggers it.** The operation still needs input checks, permission checks and a clear result or failure. Representing a write as a command does not automatically make it safe to retry or possible to undo.
+A shop can calculate delivery prices in several ways. **Strategy lets you swap the rule used for the same task.** In JavaScript, the strategy can be a function passed to another function.
 
 </div>
+
+<span class="notes-section-label">**Everyday example**</span>
+
+```js
+const standardDelivery = subtotal => subtotal >= 10000 ? 0 : 500;
+const expressDelivery = _subtotal => 1200;
+function deliveryPrice(subtotal, pricingRule) {
+  return pricingRule(subtotal);
+}
+console.log(deliveryPrice(4000, standardDelivery)); // 500
+console.log(deliveryPrice(4000, expressDelivery)); // 1200
+```
+
+All amounts are integer cents. `deliveryPrice()` does not choose the rule: its caller supplies one. Both strategies accept the same input and return a delivery price. Use this when rules need to change independently. For two tiny fixed cases, an `if` may be enough.
+
+## Observer {#observer}
+
+<div class="notes-core-answer">
+
+<p class="notes-core-answer__title">Core answer</p>
+
+**Observer notifies interested listeners when something happens.** Think of subscribing to a shop's order updates. The shop announces a change; registered listeners react. The shop does not need to name each listener in its order logic.
+
+</div>
+
+```js
+import { EventEmitter } from 'node:events';
+const orders = new EventEmitter();
+function showConfirmation(orderId) {
+  console.log(`Order ${orderId} confirmed`);
+}
+orders.on('paid', showConfirmation);
+orders.emit('paid', 42); // Order 42 confirmed
+orders.off('paid', showConfirmation);
+orders.emit('paid', 43); // No output: the listener was removed
+```
+
+`on()` subscribes, `emit()` announces an event, and `off()` removes the subscription. Node.js calls these listeners synchronously. Removing listeners when they are no longer needed avoids unwanted calls and retained memory. This example does not save events for later delivery; listener failures need explicit handling.
+
+[Command](./patterns/behavioral-workflows.md#t18-q16) is a different idea: it represents an action that can be triggered later. Strategy chooses a rule; Observer announces an event; Command represents an operation.
+
+
+
+::::: details Further reading and practice
 
 <span class="notes-section-label">**Picture Strategy**</span>
 
@@ -596,7 +715,7 @@ For State, imagine `Draft` allows rename/publish while `Published` requires a di
 
 If two strategies disagree on cents versus units, the interface is broken despite both returning numbers. If work finishes after its caller has returned, inspect missing returned/awaited promises. If memory grows, inspect listener ownership and retained command/history data before increasing limits. If a repeated command duplicates an effect, inspect its durable operation contract rather than add an in-memory singleton flag.
 
-<span class="notes-section-label">**Examiner follow-ups**</span>
+<span class="notes-section-label">**Further comparisons**</span>
 
 1. <span class="notes-section-label">**Are Observer and broker pub/sub equivalent?**</span> They share notification ideas; topology, durability, acknowledgment and failure semantics differ. State the actual implementation's guarantees.
 2. <span class="notes-section-label">**Can one request use several patterns?**</span> Yes: a controller invokes a command handler that uses an injected strategy and an adapted reader. Keep each boundary justified; avoid abstractions with no actual variation.
@@ -614,9 +733,12 @@ Add pickup shipping and test threshold, negative, oversized, throwing and invali
 
 [Node 24 event delivery and listener lifetime](https://nodejs.org/download/release/v24.18.0/docs/api/events.html), [promise return/settlement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), [Node 24 assertions](https://nodejs.org/download/release/v24.18.0/docs/api/assert.html). See also the existing [async-iteration explanation](./05-asynchronous-programming.md) and [framework lifecycle](./16-framework-applications.md#t16-q08).
 
+:::::
+
+
 ## Revision and practice evidence
 
-Try each question without opening its answer. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
+Use these optional recall exercises after reading the lessons. Explain the reason, not just the term; then expand **Show answer** to check. Diagram questions link back to the visual so you can trace its parts and arrows.
 
 <!-- revision-covers: t18-q01 -->
 

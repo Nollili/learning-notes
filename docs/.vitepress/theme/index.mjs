@@ -1,4 +1,4 @@
-import { h } from 'vue'
+import { defineAsyncComponent, h } from 'vue'
 import LearningHub from '../components/LearningHub.vue'
 import PageCompletion from '../components/PageCompletion.vue'
 import DefaultTheme from 'vitepress/theme'
@@ -19,5 +19,6 @@ export default {
     app.component('LearningPath', LearningPath)
     app.component('LearningHub', LearningHub)
     app.component('SortableTable', SortableTable)
+    app.component('TechCheckQuiz', defineAsyncComponent(() => import('../components/TechCheckQuiz.vue')))
   }
 }

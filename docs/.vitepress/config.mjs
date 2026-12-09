@@ -266,6 +266,7 @@ export default defineConfig(withLearningPaths(applyPublicationPolicy(applyConten
         { text: 'Node.js tech-check', collapsed: true, items: [{ text: 'Whats on this page?', link: '/node-js/tech-check/' }] },
         { text: 'Check yourself', collapsed: true, items: [
           { text: 'Start an assessment', link: '/node-js/tech-check/check-yourself' },
+          { text: 'Interactive quiz', link: '/node-js/tech-check/quiz' },
           { text: 'Repository prompt', link: '/node-js/tech-check/assessment-repository' },
           { text: 'Portable prompt', link: '/node-js/tech-check/assessment-portable' }
         ] },
@@ -276,10 +277,6 @@ export default defineConfig(withLearningPaths(applyPublicationPolicy(applyConten
         })),
         { text: 'More explanations and practice', collapsed: true, items: [
           { text: 'Summary: At a glance', link: '/node-js/tech-check/more-explanations-at-a-glance' },
-          { text: 'Creational patterns', link: '/node-js/tech-check/patterns/creational' },
-          { text: 'Structural patterns', link: '/node-js/tech-check/patterns/structural' },
-          { text: 'Behavioral workflows', link: '/node-js/tech-check/patterns/behavioral-workflows' },
-          { text: 'Behavioral data and traversal', link: '/node-js/tech-check/patterns/behavioral-data' },
           { text: 'Five progressive projects', link: '/node-js/tech-check/progressive-projects' },
           { text: 'JavaScript questions', link: '/node-js/tech-check/js-tech-check' },
           { text: 'React questions', link: '/node-js/tech-check/react-tech-check' },
