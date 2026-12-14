@@ -45,7 +45,7 @@ second.settings.mode = 'exam';
 console.log(first === second, first.settings.mode);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: false exam. Both settings properties reach the same object.
 
@@ -65,17 +65,25 @@ The const declaration prevents reassignment of a variable; it does not make the 
 
 <span class="notes-section-label">**What does Object.freeze protect?**</span>
 
+::: details Show follow-up answer
+
 It prevents extensions and makes own data properties nonwritable and nonconfigurable. It does not recursively freeze nested objects.
+
+:::
 
 <span class="notes-section-label">**When could structuredClone be suitable?**</span>
 
+::: details Show follow-up answer
+
 For supported structured data, including cycles. Functions are unsupported, and custom prototypes and property descriptors are not generally preserved.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling spread a deep copy.
 
-:::
+::::
 
 ---
 
@@ -96,7 +104,7 @@ catch (err) { console.log(err.name); }
 console.log(item.score);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: score, TypeError, 7 on separate lines. The assignment does not change the stored value.
 
@@ -116,17 +124,25 @@ This differs from a property created through a normal object literal, where the 
 
 <span class="notes-section-label">**What does configurable control?**</span>
 
+::: details Show follow-up answer
+
 Whether the property can be deleted or reconfigured, subject to the descriptor rules. A nonconfigurable data property can still change if writable remains true.
+
+:::
 
 <span class="notes-section-label">**Does enumerable control direct access?**</span>
 
+::: details Show follow-up answer
+
 No. It controls participation in operations such as Object.keys. A nonenumerable property can still be read directly.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming omitted descriptor flags default to true.
 
-:::
+::::
 
 ---
 
@@ -146,7 +162,7 @@ catch (err) { console.log(err.name); }
 console.log(settings.options.retries, settings.label);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: TypeError, then 2 study.
 
@@ -166,17 +182,25 @@ These tools operate at different restriction levels, so I would choose one based
 
 <span class="notes-section-label">**How does seal differ?**</span>
 
+::: details Show follow-up answer
+
 It makes own properties nonconfigurable and prevents additions. Existing writable data property values can still change.
+
+:::
 
 <span class="notes-section-label">**How would you update retries without mutating it?**</span>
 
+::: details Show follow-up answer
+
 Create a new outer object and a new options object, copying the unchanged fields and replacing retries.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling freeze recursive without an explicit recursive implementation.
 
-:::
+::::
 
 ---
 
@@ -194,7 +218,7 @@ console.log(typeof a.when, Object.hasOwn(a, 'optional'));
 console.log(b.when instanceof Date, Object.hasOwn(b, 'optional'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: string false, then true true.
 
@@ -214,17 +238,25 @@ Neither approach is a universal clone of arbitrary application objects. Function
 
 <span class="notes-section-label">**Can JSON serialize a cycle?**</span>
 
+::: details Show follow-up answer
+
 Not with ordinary JSON.stringify; it throws. Use a defined cycle handling representation or a suitable structured cloning mechanism.
+
+:::
 
 <span class="notes-section-label">**Can structuredClone copy a function?**</span>
 
+::: details Show follow-up answer
+
 No. A function value is not a supported structured clone value and causes a DataCloneError.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating JSON copying as equivalent to preserving the original object model.
 
-:::
+::::
 
 ---
 
@@ -242,7 +274,7 @@ console.log(calls, copy.score);
 console.log(Boolean(Object.getOwnPropertyDescriptor(copy, 'score').get));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 1 4, then false.
 
@@ -262,17 +294,25 @@ It is also a shallow copy, so a getter returning an object would supply a shared
 
 <span class="notes-section-label">**Does destructuring also read a getter?**</span>
 
+::: details Show follow-up answer
+
 Yes. Obtaining the destructured property value performs a property read and invokes an accessible getter.
+
+:::
 
 <span class="notes-section-label">**How can descriptors be preserved?**</span>
 
+::: details Show follow-up answer
+
 Use descriptor APIs such as Object.getOwnPropertyDescriptors and Object.defineProperties, with an explicit prototype and copying policy.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming spread transfers a getter function as an accessor.
 
-:::
+::::
 
 ---
 
@@ -292,7 +332,7 @@ for (const key in item) console.log(key);
 console.log(Reflect.ownKeys(item).length);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: own, own, inherited, 2 on separate lines.
 
@@ -312,17 +352,25 @@ Object.entries can provide an iterable array of own enumerable string key value 
 
 <span class="notes-section-label">**Can an ordinary object use for of directly?**</span>
 
+::: details Show follow-up answer
+
 Only if it implements Symbol.iterator. Otherwise iterate an appropriate representation such as Object.entries(item).
+
+:::
 
 <span class="notes-section-label">**Does the in operator check only own properties?**</span>
 
+::: details Show follow-up answer
+
 No. It checks the property chain. Use Object.hasOwn for an ownership check.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Equating for in with iteration over own properties only.
 
-:::
+::::
 
 ---
 
@@ -342,7 +390,7 @@ delete item.rate;
 console.log(item.rate, Object.hasOwn(item, 'rate'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 2, then 2 5, then 2 false.
 
@@ -362,17 +410,25 @@ I would distinguish this normal data property case from inherited accessors, whe
 
 <span class="notes-section-label">**Does spread copy inherited properties?**</span>
 
+::: details Show follow-up answer
+
 No. It copies own enumerable property values, not the inherited property chain.
+
+:::
 
 <span class="notes-section-label">**What happens if the prototype has a setter?**</span>
 
+::: details Show follow-up answer
+
 An assignment can invoke that setter instead of creating an own data property. Check the actual descriptor.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming deleting a shadowed property removes the inherited property too.
 
-:::
+::::
 
 ---
 
@@ -389,7 +445,7 @@ console.log(label, limit);
 console.log(rest.enabled, Object.hasOwn(rest, 'label'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: study null, then true false.
 
@@ -409,17 +465,25 @@ An extracted nested object remains the same referenced object, and an object res
 
 <span class="notes-section-label">**When does a destructuring default run?**</span>
 
+::: details Show follow-up answer
+
 When the extracted value is undefined. The default expression is evaluated only when needed.
+
+:::
 
 <span class="notes-section-label">**Is a nested extracted object copied?**</span>
 
+::: details Show follow-up answer
+
 No. The local binding receives its reference. Mutating that object can affect other references to it.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating a default as a replacement for every falsy value.
 
-:::
+::::
 
 ---
 
@@ -439,7 +503,7 @@ change(original);
 console.log(original.score);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 2.
 
@@ -459,17 +523,25 @@ I would say the reference value is passed by value, then demonstrate mutation ve
 
 <span class="notes-section-label">**Would reassigning a primitive parameter affect its caller?**</span>
 
+::: details Show follow-up answer
+
 No. It changes the parameter binding, not the caller’s binding. Primitive values themselves are immutable.
+
+:::
 
 <span class="notes-section-label">**How would change supply a replacement?**</span>
 
+::: details Show follow-up answer
+
 Return the new object, then let the caller assign the returned value if that is the intended contract.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying a callee can replace the caller’s variable merely by reassigning its parameter.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -491,7 +563,7 @@ const b = makeCounter();
 console.log(a(), a(), b());
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: 1 2 1. Calling the factory again creates separate state.
 
@@ -511,11 +583,19 @@ They also affect memory lifetime: a registered callback can keep captured data r
 
 <span class="notes-section-label">**What if two returned functions use the same count?**</span>
 
+::: details Show follow-up answer
+
 They access the same binding from that factory call, so an update through one is visible to the other.
+
+:::
 
 <span class="notes-section-label">**Can a closure contribute to a memory leak?**</span>
 
+::: details Show follow-up answer
+
 Yes. A long lived callback can retain captured objects. Remove unnecessary subscriptions and references when their owner finishes.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -523,7 +603,7 @@ Describing closures as copies of the initial values.
 
 [Practise the mock follow-up](#question-88).
 
-:::
+::::
 
 ---
 
@@ -545,7 +625,7 @@ a.set(8);
 console.log(read(), b.read());
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 8 0.
 
@@ -565,17 +645,25 @@ This provides a useful private state mechanism without placing the variable on a
 
 <span class="notes-section-label">**Do read and set copy count separately?**</span>
 
+::: details Show follow-up answer
+
 No. Both functions from the same call access the same lexical binding.
+
+:::
 
 <span class="notes-section-label">**What keeps the state alive?**</span>
 
+::: details Show follow-up answer
+
 Reachable functions retain access to their lexical environment. Release unnecessary functions or subscriptions when that state should no longer live.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming each returned function receives an independent copy of the variable.
 
-:::
+::::
 
 ---
 
@@ -594,7 +682,7 @@ console.log(first.map(fn => fn()).join(','));
 console.log(second.map(fn => fn()).join(','));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 3,3,3 then 0,1,2.
 
@@ -614,17 +702,25 @@ The difference comes from binding lifetime and scope rather than asynchronous ex
 
 <span class="notes-section-label">**Would adding timers create separate var bindings?**</span>
 
+::: details Show follow-up answer
+
 No. Delaying invocation changes timing, not the shared binding. All callbacks still reach the same var.
+
+:::
 
 <span class="notes-section-label">**How can an IIFE help?**</span>
 
+::: details Show follow-up answer
+
 Invoke it with the current value and capture its separate parameter binding in the returned callback.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Explaining this solely as a timer ordering issue.
 
-:::
+::::
 
 ---
 
@@ -641,7 +737,7 @@ Promise.resolve().then(() => console.log(read()));
 label = 'exam';
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: exam.
 
@@ -661,17 +757,25 @@ This distinction also helps when discussing callback state in UI code, but each 
 
 <span class="notes-section-label">**How would you capture the current value?**</span>
 
+::: details Show follow-up answer
+
 Call a factory with the current primitive value, or create a separate binding that will not be reassigned.
+
+:::
 
 <span class="notes-section-label">**Is the promise responsible for the closure?**</span>
 
+::: details Show follow-up answer
+
 No. The function closes over its lexical environment independently of how or when another API invokes it.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating function creation as automatic value snapshotting.
 
-:::
+::::
 
 ---
 
@@ -690,7 +794,7 @@ const second = configure('job');
 console.log(first('item'), second('item'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: api:item job:item.
 
@@ -710,17 +814,25 @@ A higher order function is not automatically a memoizer or a singleton; those be
 
 <span class="notes-section-label">**What makes a function higher order?**</span>
 
+::: details Show follow-up answer
+
 It accepts functions as arguments or returns a function. Both are ordinary JavaScript values.
+
+:::
 
 <span class="notes-section-label">**What if prefix were a mutable object?**</span>
 
+::: details Show follow-up answer
+
 The closure would retain its reference. Mutating that object could change later results unless the factory copies or restricts it.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming a configured callback must use global variables.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -741,7 +853,7 @@ const read = user.read;
 console.log(read());
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 No name is printed: evaluating read() throws. Repair: const read = user.read.bind(user).
 
@@ -761,17 +873,25 @@ An arrow function works differently: it takes this from its surrounding lexical 
 
 <span class="notes-section-label">**Can call or apply select a receiver?**</span>
 
+::: details Show follow-up answer
+
 Yes. call invokes with individual arguments; apply invokes with an argument list. Both can select this for an ordinary unbound function.
+
+:::
 
 <span class="notes-section-label">**Does bind change an arrow function’s lexical this?**</span>
 
+::: details Show follow-up answer
+
 No. An arrow takes this from its surrounding scope; bind can still preset arguments.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying this always refers to the object where a function was written.
 
-:::
+::::
 
 ---
 
@@ -791,7 +911,7 @@ console.log(total.apply(b, [3]));
 console.log(fixed.call(b, 3));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 5, 7, 5.
 
@@ -811,17 +931,25 @@ Bind can also preset leading arguments. I would distinguish choosing a receiver 
 
 <span class="notes-section-label">**Does bind call the original function immediately?**</span>
 
+::: details Show follow-up answer
+
 No. It returns a new bound function for later invocation.
+
+:::
 
 <span class="notes-section-label">**Can a second bind replace a bound receiver?**</span>
 
+::: details Show follow-up answer
+
 No. An already bound receiver remains fixed for ordinary invocation, though further arguments can be preset.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating call, apply and bind as three names for the same operation.
 
-:::
+::::
 
 ---
 
@@ -840,7 +968,7 @@ const fn = owner.make();
 console.log(fn.call({ value: 20 }));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 6.
 
@@ -860,17 +988,25 @@ An arrow written directly as a property in a top level object literal does not c
 
 <span class="notes-section-label">**Would an arrow directly in owner capture owner?**</span>
 
+::: details Show follow-up answer
+
 No. An object literal does not create its own this binding; that arrow would use its surrounding scope.
+
+:::
 
 <span class="notes-section-label">**When is this arrow pattern useful?**</span>
 
+::: details Show follow-up answer
+
 When a callback should keep the receiver of the enclosing method invocation without a separate bind.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming every function stored on an object receives that object as this.
 
-:::
+::::
 
 ---
 
@@ -888,7 +1024,7 @@ catch (err) { console.log(err.name); }
 console.log(run(item.read.bind(item)));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: TypeError, then 5.
 
@@ -908,17 +1044,25 @@ I would choose based on the intended contract. Callback APIs can also explicitly
 
 <span class="notes-section-label">**How would a wrapper look?**</span>
 
+::: details Show follow-up answer
+
 Pass () => item.read(). That wrapper performs the method call when it runs.
+
+:::
 
 <span class="notes-section-label">**Are a bound function and wrapper identical?**</span>
 
+::: details Show follow-up answer
+
 Not always. A wrapper may read a later replacement method or receiver binding, while bind preserves the original function and receiver.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming a method retains its receiver when passed as a callback.
 
-:::
+::::
 
 ---
 
@@ -936,7 +1080,7 @@ const [a, b] = factory(7);
 console.log(a(9), b(9));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 7 9.
 
@@ -956,17 +1100,25 @@ Rest parameters are often clearer than relying on arguments because they explici
 
 <span class="notes-section-label">**What do rest parameters provide?**</span>
 
+::: details Show follow-up answer
+
 They collect remaining supplied arguments into a real array associated with that function invocation.
+
+:::
 
 <span class="notes-section-label">**Can an arrow be used with new?**</span>
 
+::: details Show follow-up answer
+
 No. Arrow functions lack constructor behavior and their own prototype property for constructor instances.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming arrows create their own arguments and receiver bindings.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -984,7 +1136,7 @@ console.log(0 || 10, 0 ?? 10);
 console.log({ value: 1 } === { value: 1 });
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: object false, then 10 0, then false.
 
@@ -1004,17 +1156,25 @@ The final comparison is false because separate object literals have different id
 
 <span class="notes-section-label">**Which primitive types exist?**</span>
 
+::: details Show follow-up answer
+
 Undefined, null, boolean, number, bigint, string and symbol. Functions are callable objects.
+
+:::
 
 <span class="notes-section-label">**Does typeof distinguish arrays?**</span>
 
+::: details Show follow-up answer
+
 No. Arrays normally report object. Use Array.isArray for an array check.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Using truthiness when zero or an empty string is a valid supplied value.
 
-:::
+::::
 
 ---
 
@@ -1032,7 +1192,7 @@ catch (err) { console.log(err.name); }
 let b = 2;
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: undefined, then ReferenceError.
 
@@ -1052,17 +1212,25 @@ After initialization, let permits reassignment and const does not, although a co
 
 <span class="notes-section-label">**Does typeof b avoid the error here?**</span>
 
+::: details Show follow-up answer
+
 No. typeof also throws for a lexical binding in its temporal dead zone; it is safe for a genuinely undeclared name.
+
+:::
 
 <span class="notes-section-label">**What scope does var use?**</span>
 
+::: details Show follow-up answer
+
 A function scope, or the relevant top level environment. It does not create a new binding for an ordinary block.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying let and const do not participate in declaration processing before execution.
 
-:::
+::::
 
 ---
 
@@ -1080,7 +1248,7 @@ const copy = values.slice(0, 2);
 console.log(values.join(','), length, removed.join(','), copy.join(','));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 1,9,3 3 2 1,9.
 
@@ -1100,17 +1268,25 @@ The log therefore prints one comma nine comma three, then three, two and one com
 
 <span class="notes-section-label">**Which other common methods mutate arrays?**</span>
 
+::: details Show follow-up answer
+
 sort, reverse, pop, shift, unshift, fill and copyWithin mutate the receiver. Check each method’s return contract too.
+
+:::
 
 <span class="notes-section-label">**Are map results deeply copied?**</span>
 
+::: details Show follow-up answer
+
 No. map creates a new array, but object elements can still be shared depending on what the callback returns.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Confusing a method’s return value with the receiver after mutation.
 
-:::
+::::
 
 ---
 
@@ -1129,7 +1305,7 @@ console.log(second.join(','));
 console.log(first === same);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 100,20,3 then 3,20,100 then true.
 
@@ -1149,17 +1325,25 @@ The output shows those two sequences and then true. For a nonmutating numeric so
 
 <span class="notes-section-label">**How can sorting avoid mutating the input?**</span>
 
+::: details Show follow-up answer
+
 Use toSorted with the comparator, or make a shallow array copy and sort that copy.
+
+:::
 
 <span class="notes-section-label">**What does a comparator return?**</span>
 
+::: details Show follow-up answer
+
 A negative number for a before b, zero for equal ordering, and a positive number for a after b.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming default sort compares numbers numerically.
 
-:::
+::::
 
 ---
 
@@ -1178,7 +1362,7 @@ values.length = 1;
 console.log(values.length, 3 in values);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 4 false, then 0,0,0,7, then 1 false.
 
@@ -1198,17 +1382,25 @@ Reducing the original array’s length to one deletes its configurable higher in
 
 <span class="notes-section-label">**Does map visit every hole?**</span>
 
+::: details Show follow-up answer
+
 No. map skips absent indexes and preserves corresponding holes in its result.
+
+:::
 
 <span class="notes-section-label">**Can Array.from create a sequence from a length?**</span>
 
+::: details Show follow-up answer
+
 Yes. Array.from({ length: 3 }, (_, i) => i) produces the dense array [0, 1, 2].
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating array length as the number of present indexed properties.
 
-:::
+::::
 
 ---
 
@@ -1225,7 +1417,7 @@ const values = new Map([[a, 'first'], [b, 'second']]);
 console.log(values.size, values.get(a), values.get({}));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 2 first undefined.
 
@@ -1245,17 +1437,25 @@ WeakMap allows eligible weak keys without keeping them alive solely because of t
 
 <span class="notes-section-label">**Can WeakMap keys be listed?**</span>
 
+::: details Show follow-up answer
+
 No. WeakMap exposes no enumeration or size API. Its weak key lifetime must not become an observable collection listing.
+
+:::
 
 <span class="notes-section-label">**How do you count an object’s own enumerable string keys?**</span>
 
+::: details Show follow-up answer
+
 Object.keys(item).length. That excludes symbol and nonenumerable properties, so confirm which count is required.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming objects with equal visible contents are equal Map keys.
 
-:::
+::::
 
 ---
 
@@ -1273,7 +1473,7 @@ console.log(a === b, Symbol.for('id') === Symbol.for('id'));
 console.log(Object.keys(record).length, Reflect.ownKeys(record).length);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: false true, then 0 1.
 
@@ -1293,17 +1493,25 @@ A description is a debugging label, not a uniqueness key. Symbol.keyFor retrieve
 
 <span class="notes-section-label">**Are symbol properties completely hidden?**</span>
 
+::: details Show follow-up answer
+
 No. Reflection APIs such as Reflect.ownKeys and Object.getOwnPropertySymbols can expose them. They are not a security boundary.
+
+:::
 
 <span class="notes-section-label">**How do description and registry key differ?**</span>
 
+::: details Show follow-up answer
+
 description is a label on any symbol. Symbol.keyFor returns a registry key only for symbols created through Symbol.for.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming equal descriptions make two newly created symbols equal.
 
-:::
+::::
 
 ---
 
@@ -1325,7 +1533,7 @@ function count(nodes) {
 console.log(count(items));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 3. Empty child arrays provide the base case through reduce’s initial zero.
 
@@ -1345,17 +1553,25 @@ I would state the input contract: children is either absent or an array of valid
 
 <span class="notes-section-label">**Why is the input contract important?**</span>
 
+::: details Show follow-up answer
+
 The function assumes valid arrays and an acyclic structure. Invalid shapes or cycles require validation or a different traversal policy.
+
+:::
 
 <span class="notes-section-label">**Would a deeply nested input always be safe?**</span>
 
+::: details Show follow-up answer
+
 No. JavaScript call stacks are finite. Use an explicit stack when input depth can exceed a safe bound.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Writing a recursive step without identifying termination.
 
-:::
+::::
 
 ---
 
@@ -1372,7 +1588,7 @@ console.log(results.map(x => x.status).join(','));
 console.log(await Promise.any(values));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: rejected,fulfilled then ready.
 
@@ -1392,17 +1608,25 @@ They also do not start a function merely because its reference appears in the in
 
 <span class="notes-section-label">**Does race cancel the losing operations?**</span>
 
+::: details Show follow-up answer
+
 No. Use explicit supported cancellation and ownership if unfinished work must stop.
+
+:::
 
 <span class="notes-section-label">**What does Promise.any([]) do?**</span>
 
+::: details Show follow-up answer
+
 It returns a rejected promise with AggregateError because no input can fulfill. Promise.race([]), by contrast, remains pending.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming the first rejection always determines the result of every promise combinator.
 
-:::
+::::
 
 ---
 
@@ -1418,7 +1642,7 @@ Promise.resolve(4)
   .then(value => console.log(value));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 4.
 
@@ -1438,17 +1662,25 @@ I would keep cleanup reliable and avoid hiding the original error with an accide
 
 <span class="notes-section-label">**What if finally throws?**</span>
 
+::: details Show follow-up answer
+
 The promise returned by finally rejects with that thrown error, replacing the earlier fulfillment or rejection.
+
+:::
 
 <span class="notes-section-label">**Can finally await cleanup?**</span>
 
+::: details Show follow-up answer
+
 Yes. Return the cleanup promise, or use an async callback. The chain waits for it, and cleanup rejection changes the outcome.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming a normal finally return value replaces the preceding fulfillment.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -1460,7 +1692,7 @@ What is Node.js and how is it different from JavaScript in a browser?
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { platform } from 'node:os';
@@ -1487,17 +1719,25 @@ That does not make CPU intensive JavaScript automatically parallel or nonblockin
 
 <span class="notes-section-label">**What does V8 do?**</span>
 
+::: details Show follow-up answer
+
 V8 executes JavaScript and manages its JavaScript heap, including garbage collection. Node supplies additional host APIs.
+
+:::
 
 <span class="notes-section-label">**Is Express required to create an HTTP server?**</span>
 
+::: details Show follow-up answer
+
 No. The built in node:http module can create a server; Express adds routing, middleware and convenience APIs.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling Node a language or assuming all browser APIs exist in Node.
 
-:::
+::::
 
 ---
 
@@ -1513,7 +1753,7 @@ console.log(Boolean(process.env.ENABLED));
 console.log(process.argv.slice(2));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: true, then an array containing sample. Explicitly compare the environment value with the allowed strings.
 
@@ -1533,17 +1773,25 @@ I can run a script with node file.mjs, evaluate an expression with node -e, or c
 
 <span class="notes-section-label">**How would you validate PORT?**</span>
 
+::: details Show follow-up answer
+
 Validate the entire string and the permitted integer range before conversion. Distinguish missing input from malformed input.
+
+:::
 
 <span class="notes-section-label">**What does node --env-file=.env do?**</span>
 
+::: details Show follow-up answer
+
 It loads environment variables from the specified file before the program runs. Existing environment values take precedence.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating environment strings as typed booleans or numbers.
 
-:::
+::::
 
 ---
 
@@ -1553,7 +1801,7 @@ How do the REPL, standard streams and process shutdown fit into small Node tools
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 process.stdout.write('result\n');
@@ -1580,17 +1828,25 @@ For a service, a signal handler should stop new work and close owned resources, 
 
 <span class="notes-section-label">**What can keep a process alive?**</span>
 
+::: details Show follow-up answer
+
 Resources such as referenced timers, listening servers and open connections. An ordinary pending promise alone does not necessarily keep Node alive.
+
+:::
 
 <span class="notes-section-label">**Why must a SIGTERM handler close the server?**</span>
 
+::: details Show follow-up answer
+
 The handler replaces normal signal termination. It must stop work and close resources so the process can finish.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming setting exitCode closes sockets or cancels pending operations.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -1602,7 +1858,7 @@ How do CommonJS and ES modules export and import code?
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // math.cjs
@@ -1631,17 +1887,25 @@ Interoperation exists, but it does not mean every ESM module can be synchronousl
 
 <span class="notes-section-label">**What does package.json type control?**</span>
 
+::: details Show follow-up answer
+
 It selects whether package scope .js files use ESM or CommonJS. Explicit .mjs and .cjs extensions select their respective formats.
+
+:::
 
 <span class="notes-section-label">**Why use the node: prefix?**</span>
 
+::: details Show follow-up answer
+
 It clearly identifies a built in module and avoids confusion with a similarly named third party package.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Mixing require and import in a file without checking its module context.
 
-:::
+::::
 
 ---
 
@@ -1659,7 +1923,7 @@ exports = { value: 2 };
 console.log(require('./value.cjs').value);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: 1. Repair the reassignment with module.exports = { value: 2 }.
 
@@ -1679,17 +1943,25 @@ A top level variable does not automatically become a property of globalThis. In 
 
 <span class="notes-section-label">**Is __dirname available automatically in ESM?**</span>
 
+::: details Show follow-up answer
+
 No. Use ESM facilities such as import.meta.dirname, or derive a path from import.meta.url when needed.
+
+:::
 
 <span class="notes-section-label">**Does top level const become global?**</span>
 
+::: details Show follow-up answer
+
 No. A top level const is a module binding, not an automatically created globalThis property.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating exports reassignment as equivalent to module.exports reassignment.
 
-:::
+::::
 
 ---
 
@@ -1709,7 +1981,7 @@ a.count++;
 console.log(b.count);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: 1. ESM alternative for delayed loading: const mod = await import("./feature.mjs").
 
@@ -1729,17 +2001,25 @@ Top level await allows ESM initialization to await work, but importing modules c
 
 <span class="notes-section-label">**How do package main and exports differ?**</span>
 
+::: details Show follow-up answer
+
 main provides a traditional entry point. exports defines public package entry points and can provide conditional mappings; it takes precedence when applicable.
+
+:::
 
 <span class="notes-section-label">**What can create more than one module instance?**</span>
 
+::: details Show follow-up answer
+
 Different resolved identities, multiple installed copies or separate processes can produce separate instances. ESM URL variations can also affect identity.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming module caching shares memory across processes.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -1751,7 +2031,7 @@ What do package.json, package-lock.json and npm ci each do?
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```jsonc
 {
@@ -1780,11 +2060,19 @@ A version range is not the same as a lockfile resolution. For stable releases, a
 
 <span class="notes-section-label">**Why can npm ci fail?**</span>
 
+::: details Show follow-up answer
+
 A missing or inconsistent lockfile, unavailable packages or installation failures can stop it. It does not repair package and lockfile disagreement.
+
+:::
 
 <span class="notes-section-label">**What does ^0.2.3 allow?**</span>
 
+::: details Show follow-up answer
+
 Versions from 0.2.3 up to, but excluding, 0.3.0. Caret ranges below version 1 have narrower compatibility rules.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -1792,7 +2080,7 @@ Saying the lockfile always upgrades dependencies to the newest version.
 
 [Practise the mock follow-up](#question-89).
 
-:::
+::::
 
 ---
 
@@ -1812,7 +2100,7 @@ Level 1 · Code reading
 }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 For this build based project: npm run build, then npm test, then npm start. Plain JavaScript may need no compilation.
 
@@ -1832,17 +2120,25 @@ Script hooks such as prestart can run before start, but the hook must finish and
 
 <span class="notes-section-label">**How does pretest run?**</span>
 
+::: details Show follow-up answer
+
 npm runs pretest before test when the hook exists and scripts are enabled. A failing hook must stop the sequence with failure.
+
+:::
 
 <span class="notes-section-label">**How do local executable packages become available in npm scripts?**</span>
 
+::: details Show follow-up answer
+
 npm adds the project node_modules/.bin directory to the script environment PATH, so locally installed command line tools can be invoked.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Equating package installation, compilation, tests and service readiness.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -1864,7 +2160,7 @@ try {
 } catch { console.log('caught'); }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Assume missing.txt does not exist. The outer catch does not log caught; the callback throws later.
 
@@ -1884,17 +2180,25 @@ Error first callbacks conventionally pass the error as the first argument and th
 
 <span class="notes-section-label">**How would fs/promises change the boundary?**</span>
 
+::: details Show follow-up answer
+
 Awaiting the read inside try catch brings promise rejection to that catch boundary. The caller must still observe the surrounding async function.
+
+:::
 
 <span class="notes-section-label">**Why return after handling err?**</span>
 
+::: details Show follow-up answer
+
 It prevents continuing into the success branch after handling a failure. Calling a callback or logging does not itself return.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Using an outer synchronous catch as a universal asynchronous error handler.
 
-:::
+::::
 
 ---
 
@@ -1914,7 +2218,7 @@ p.then(() => console.log('C'));
 console.log('D');
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: A B D C, one label per line.
 
@@ -1934,17 +2238,25 @@ Creating a promise does not automatically move CPU work to another thread. I wou
 
 <span class="notes-section-label">**What does returning nothing from then do?**</span>
 
+::: details Show follow-up answer
+
 The next promise normally fulfills with undefined. Return the value or promise that the rest of the chain should observe.
+
+:::
 
 <span class="notes-section-label">**Can a promise settle twice?**</span>
 
+::: details Show follow-up answer
+
 No. The first effective settlement wins. Resolving to another promise can leave the outcome pending until that promise settles.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying all code inside a promise runs asynchronously.
 
-:::
+::::
 
 ---
 
@@ -1965,7 +2277,7 @@ const result = work();
 console.log('outside');
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: inside, outside, after. result is a promise, not the number 7.
 
@@ -1985,17 +2297,25 @@ A thrown error inside an async function becomes a rejection of its returned prom
 
 <span class="notes-section-label">**Does await make CPU loops nonblocking?**</span>
 
+::: details Show follow-up answer
+
 No. Synchronous CPU work still blocks its JavaScript thread. await yields only when execution reaches it.
+
+:::
 
 <span class="notes-section-label">**How would you print the resolved return value?**</span>
 
+::: details Show follow-up answer
+
 Use console.log(await work()), or work().then(console.log), with an appropriate rejection handler.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying await stops the event loop.
 
-:::
+::::
 
 ---
 
@@ -2014,7 +2334,7 @@ const save = async n => {
 console.log('done');
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: done, saved 1, saved 2. forEach itself returns undefined.
 
@@ -2034,17 +2354,25 @@ Promise.all rejects when an input rejects, but it does not cancel the remaining 
 
 <span class="notes-section-label">**When would you use allSettled?**</span>
 
+::: details Show follow-up answer
+
 When every input outcome is needed, including failures. It returns fulfillment or rejection records after all inputs settle.
+
+:::
 
 <span class="notes-section-label">**Does Promise.all start the operations itself?**</span>
 
+::: details Show follow-up answer
+
 No. Calling the async functions usually starts their work. Promise.all observes and combines the supplied values or promises.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating forEach as an awaitable asynchronous loop.
 
-:::
+::::
 
 ---
 
@@ -2064,7 +2392,7 @@ console.log(it.next());
 console.log(it.next());
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Values returned: { value: 2, done: false }, then { value: 4, done: true }.
 
@@ -2084,11 +2412,19 @@ Its next method returns a promise, and for await of can consume the values while
 
 <span class="notes-section-label">**What changes with `async function*`?**</span>
 
+::: details Show follow-up answer
+
 Its iterator next calls return promises. for await of awaits yielded results, allowing asynchronous production between values.
+
+:::
 
 <span class="notes-section-label">**What happens when a consumer breaks out of a loop?**</span>
 
+::: details Show follow-up answer
+
 The loop normally calls the iterator return method when present, allowing generator finally cleanup. External resources still need correct ownership.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -2096,7 +2432,7 @@ Assuming calling a generator immediately executes all its statements.
 
 [Practise the mock follow-up](#question-92).
 
-:::
+::::
 
 ---
 
@@ -2112,7 +2448,7 @@ Promise.resolve(3)
   .then(value => console.log(value));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: undefined. Repair the first callback with return value * 2.
 
@@ -2132,17 +2468,25 @@ A catch handler can also convert failure into fulfillment when it returns normal
 
 <span class="notes-section-label">**What does throwing inside then do?**</span>
 
+::: details Show follow-up answer
+
 It rejects the promise returned by that then. A later rejection handler can observe the error.
+
+:::
 
 <span class="notes-section-label">**What happens after a catch returns a fallback?**</span>
 
+::: details Show follow-up answer
+
 The resulting promise fulfills with the fallback, so later fulfillment handlers continue. Rethrow when the failure should remain a rejection.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming a calculation is automatically returned from a braced arrow body.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -2163,7 +2507,7 @@ bus.emit('ready');
 console.log('after');
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: before, listener, after.
 
@@ -2183,17 +2527,25 @@ Subscription cleanup matters because listeners can keep objects reachable. Error
 
 <span class="notes-section-label">**How would you remove this listener?**</span>
 
+::: details Show follow-up answer
+
 Keep a reference to the callback, then call bus.off with the event name and that same function.
+
+:::
 
 <span class="notes-section-label">**What happens if a listener throws?**</span>
 
+::: details Show follow-up answer
+
 A synchronous throw normally escapes emit and interrupts remaining synchronous listener execution unless handled. Promise rejections need separate ownership.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling every event callback asynchronous.
 
-:::
+::::
 
 ---
 
@@ -2211,7 +2563,7 @@ queueMicrotask(() => console.log('micro'));
 console.log('end');
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: start, end, promise, micro, timer. This ordering works for the stated ESM example.
 
@@ -2231,17 +2583,25 @@ I would avoid applying a memorized CommonJS ordering rule to every ESM example. 
 
 <span class="notes-section-label">**How can microtasks starve I/O?**</span>
 
+::: details Show follow-up answer
+
 A continuously refilled microtask queue can prevent the loop from reaching ready I/O callbacks and timers.
+
+:::
 
 <span class="notes-section-label">**Why state the module format before a nextTick trace?**</span>
 
+::: details Show follow-up answer
+
 CommonJS top level execution and ESM evaluation have different scheduling context, which can change nextTick versus promise ordering.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Putting microtasks into an ordinary event loop phase.
 
-:::
+::::
 
 ---
 
@@ -2251,7 +2611,7 @@ What do libuv and the event loop phases do?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { readFile } from 'node:fs';
@@ -2279,11 +2639,19 @@ In modern Node, timers run after poll rather than using the older before and aft
 
 <span class="notes-section-label">**Does every async operation use the thread pool?**</span>
 
+::: details Show follow-up answer
+
 No. Many file system operations use it; network I/O commonly uses operating system readiness facilities.
+
+:::
 
 <span class="notes-section-label">**What is the close callbacks phase for?**</span>
 
+::: details Show follow-up answer
+
 It runs certain resource close callbacks, such as a socket close event, during resource lifecycle completion.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -2291,7 +2659,7 @@ Memorizing timeout before immediate as an unconditional rule.
 
 [Practise the mock follow-up](#question-93).
 
-:::
+::::
 
 ---
 
@@ -2309,7 +2677,7 @@ process.nextTick(() => console.log('tick'));
 console.log('B');
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output in the stated .cjs context: A, B, tick, promise.
 
@@ -2329,17 +2697,25 @@ Scheduling more next ticks recursively can prevent the loop from reaching I/O, s
 
 <span class="notes-section-label">**Would the top level ESM order necessarily match?**</span>
 
+::: details Show follow-up answer
+
 No. At top level in ESM, promise microtasks may run before nextTick because module evaluation already uses asynchronous machinery.
+
+:::
 
 <span class="notes-section-label">**How does setImmediate differ?**</span>
 
+::: details Show follow-up answer
+
 setImmediate schedules a check phase callback. nextTick uses a special queue processed before the loop proceeds in the usual callback context.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Applying the CommonJS nextTick trace unchanged to ESM.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -2351,7 +2727,7 @@ How would you read a file asynchronously and report failure?
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { readFile } from 'node:fs/promises';
@@ -2382,17 +2758,25 @@ However, readFile still loads the whole file into memory. For large files I woul
 
 <span class="notes-section-label">**When would readFileSync be reasonable?**</span>
 
+::: details Show follow-up answer
+
 For small startup tasks or simple one shot tools where blocking is acceptable. Avoid blocking a busy request handling thread.
+
+:::
 
 <span class="notes-section-label">**Why can concurrent writes require coordination?**</span>
 
+::: details Show follow-up answer
+
 Asynchronous completion order is not automatic write ordering. Coordinate writers or use suitable atomic storage operations and explicit ownership.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming asynchronous readFile uses bounded memory regardless of file size.
 
-:::
+::::
 
 ---
 
@@ -2410,7 +2794,7 @@ console.log(path.extname('notes.txt'));
 console.log(os.platform());
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 The first two values are /study/notes.txt and .txt. The final value depends on the operating system.
 
@@ -2430,17 +2814,25 @@ OS information such as platform or availableParallelism can inform decisions, bu
 
 <span class="notes-section-label">**How does resolve differ from join?**</span>
 
+::: details Show follow-up answer
+
 resolve constructs an absolute path, using the current working directory if needed. join combines and normalizes supplied segments.
+
+:::
 
 <span class="notes-section-label">**Why is normalization insufficient for upload security?**</span>
 
+::: details Show follow-up answer
+
 Normalization does not enforce allowed roots, resolve symlinks safely or authorize access. Validate against the actual file access policy.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming path.join checks existence or prevents directory traversal.
 
-:::
+::::
 
 ---
 
@@ -2457,7 +2849,7 @@ view[0] = 67;
 console.log(bytes.toString('utf8'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: CB. The view and original share storage.
 
@@ -2477,17 +2869,25 @@ This matters when splitting text or calculating protocol sizes. I normally use B
 
 <span class="notes-section-label">**How do Buffer.alloc and allocUnsafe differ?**</span>
 
+::: details Show follow-up answer
+
 alloc initializes the bytes. allocUnsafe may expose old memory until every relevant byte is overwritten.
+
+:::
 
 <span class="notes-section-label">**Is Buffer.slice a copying operation?**</span>
 
+::: details Show follow-up answer
+
 For Buffer, slice creates a shared memory view. Use Buffer.from(buffer) when an independent byte copy is intended.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating a Buffer view as an independent copy.
 
-:::
+::::
 
 ---
 
@@ -2505,7 +2905,7 @@ console.log(decoder.write(Buffer.from([0xAC])));
 decoder.end();
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 The first log is "" and the second is the euro sign.
 
@@ -2525,17 +2925,25 @@ The end method flushes any remaining decoder state; truncated final input needs 
 
 <span class="notes-section-label">**Does a decoder identify complete JSON messages?**</span>
 
+::: details Show follow-up answer
+
 No. It handles byte to character decoding. JSON message boundaries require a separate framing or parsing policy.
+
+:::
 
 <span class="notes-section-label">**What if the final bytes are incomplete?**</span>
 
+::: details Show follow-up answer
+
 end flushes remaining state and may produce replacement text. Reject truncated input explicitly when the application requires strict validity.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming chunk boundaries always coincide with character boundaries.
 
-:::
+::::
 
 ---
 
@@ -2554,7 +2962,7 @@ const timer = setInterval(async () => {
 setTimeout(() => clearInterval(timer), 45);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Exact timing and count are not guaranteed. Clearing the interval does not cancel tasks that have already started.
 
@@ -2574,17 +2982,25 @@ Timer delays are minimum scheduling thresholds, so a busy event loop can delay e
 
 <span class="notes-section-label">**How would you prevent overlap?**</span>
 
+::: details Show follow-up answer
+
 Schedule the next timeout after the awaited operation finishes, or use a controlled sequential loop with cancellation.
+
+:::
 
 <span class="notes-section-label">**What does unref change?**</span>
 
+::: details Show follow-up answer
+
 The timer alone no longer keeps the process alive. It remains scheduled and may never run if the process exits first.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming async setInterval callbacks run serially.
 
-:::
+::::
 
 ---
 
@@ -2601,7 +3017,7 @@ url.searchParams.set('tag', 'node & express');
 console.log(url.searchParams.get('tag'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected values: a+b c, then node & express.
 
@@ -2621,17 +3037,25 @@ Double encoding can also change the intended value. Parsing succeeds for many ad
 
 <span class="notes-section-label">**How do encodeURI and encodeURIComponent differ?**</span>
 
+::: details Show follow-up answer
+
 encodeURI preserves URI syntax characters; encodeURIComponent encodes a component value more aggressively. Use URLSearchParams for query values.
+
+:::
 
 <span class="notes-section-label">**Does parsing a URL make fetching it safe?**</span>
 
+::: details Show follow-up answer
+
 No. Apply a separate policy for allowed protocols, hosts and resolved destinations before making an outbound request.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Concatenating unescaped user input into query strings.
 
-:::
+::::
 
 ---
 
@@ -2641,7 +3065,7 @@ What are streams and why does backpressure matter?
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { createReadStream, createWriteStream } from 'node:fs';
@@ -2671,11 +3095,19 @@ It does not mean every application buffer is bounded automatically: object sizes
 
 <span class="notes-section-label">**What does write returning false mean?**</span>
 
+::: details Show follow-up answer
+
 The chunk was accepted into buffering, but the producer should wait for drain before sending more.
+
+:::
 
 <span class="notes-section-label">**How does readFile differ?**</span>
 
+::: details Show follow-up answer
+
 readFile materializes the entire file. A stream can process chunks incrementally and cooperate with a slower consumer.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -2683,7 +3115,7 @@ Claiming streams make all memory use automatically bounded.
 
 [Practise the mock follow-up](#question-94).
 
-:::
+::::
 
 ---
 
@@ -2693,7 +3125,7 @@ How would you process lines or compress a file without reading everything at onc
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { createReadStream, createWriteStream } from 'node:fs';
@@ -2721,17 +3153,25 @@ Decompression also needs special care because a small compressed input can expan
 
 <span class="notes-section-label">**What is a decompression bomb?**</span>
 
+::: details Show follow-up answer
+
 A compressed input that expands to excessive output. Bound decompressed size and resource use, not only archive size.
+
+:::
 
 <span class="notes-section-label">**How do you close a readline prompt?**</span>
 
+::: details Show follow-up answer
+
 Call the interface close method when prompting is done. Also manage the lifetime and errors of any owned input stream.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating gzip as encryption or assuming a small archive implies small output.
 
-:::
+::::
 
 ---
 
@@ -2751,7 +3191,7 @@ console.log(sink.write('abc'));
 sink.end();
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: false. The chunk was accepted into buffering; it should not be resent.
 
@@ -2771,17 +3211,25 @@ For composed stream transformations, I would normally use pipeline to coordinate
 
 <span class="notes-section-label">**What event allows writing to resume?**</span>
 
+::: details Show follow-up answer
+
 drain indicates that buffered data has reduced enough to resume. Also observe error and closure while waiting.
+
+:::
 
 <span class="notes-section-label">**Is highWaterMark an absolute memory cap?**</span>
 
+::: details Show follow-up answer
+
 No. It is a buffering threshold used for flow control, not a universal maximum for all memory use.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating false as a failed write or continuing to produce unlimited chunks.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -2802,7 +3250,7 @@ try {
 }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 The catch does not log caught. Repair: await load() in the try block. Do not execute this unchecked rejection in a shared service.
 
@@ -2822,17 +3270,25 @@ Promise.all also needs an awaited or returned aggregate promise. For callback an
 
 <span class="notes-section-label">**What changes with return load()?**</span>
 
+::: details Show follow-up answer
+
 Returning the promise lets a caller await it, but a synchronous catch around return load() still does not catch its later rejection.
+
+:::
 
 <span class="notes-section-label">**Can finally accidentally override a result?**</span>
 
+::: details Show follow-up answer
+
 Yes. A return or throw in a JavaScript finally block can replace an earlier result or error; cleanup should avoid doing that accidentally.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling an async function without observing the returned promise.
 
-:::
+::::
 
 ---
 
@@ -2842,7 +3298,7 @@ Why create a custom Error class instead of throwing a string?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 class MissingItemError extends Error {
@@ -2874,17 +3330,25 @@ The original cause can help internal diagnosis, but it should not automatically 
 
 <span class="notes-section-label">**What does Error cause preserve?**</span>
 
+::: details Show follow-up answer
+
 The underlying failure, so an outer error can add context without losing the original diagnostic relationship.
+
+:::
 
 <span class="notes-section-label">**Where should a domain error become an HTTP status?**</span>
 
+::: details Show follow-up answer
+
 At the transport boundary, such as a controller or error middleware. Reusable business logic should not need Express response objects.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Matching every failure by its human readable message.
 
-:::
+::::
 
 ---
 
@@ -2894,7 +3358,7 @@ How would you decide whether to recover, retry or stop after an error?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 const policy = {
@@ -2923,17 +3387,25 @@ At a process level, an uncaught exception can leave invariants broken, so simply
 
 <span class="notes-section-label">**Can a timed out payment have succeeded?**</span>
 
+::: details Show follow-up answer
+
 Yes. The operation may have committed before its response was lost. Use an idempotency or reconciliation policy before retrying.
+
+:::
 
 <span class="notes-section-label">**Why bound shutdown time?**</span>
 
+::: details Show follow-up answer
+
 A stuck dependency or connection must not keep shutdown waiting indefinitely. Enforce a deadline and a deliberate fallback.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Retrying every failure or continuing blindly after an uncaught exception.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -2945,7 +3417,7 @@ Describe an HTTP request and response and show a small Node handler.
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { createServer } from 'node:http';
@@ -2977,17 +3449,25 @@ It returns a not found response for other targets. I would also consider body si
 
 <span class="notes-section-label">**Why must a response end?**</span>
 
+::: details Show follow-up answer
+
 An ordinary response needs a completion boundary. Without ending or delegating correctly, the client can keep waiting.
+
+:::
 
 <span class="notes-section-label">**How are headers different from the body?**</span>
 
+::: details Show follow-up answer
+
 Headers carry metadata such as media type; the body carries the representation bytes. They must agree but are separate parts.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying Express is required for HTTP or that JSON is the protocol itself.
 
-:::
+::::
 
 ---
 
@@ -3006,7 +3486,7 @@ console.log(response.ok);
 console.log(await response.json());
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: false, then an object with error missing. A real fetch can fulfill with this status.
 
@@ -3026,17 +3506,25 @@ I would also define a timeout or cancellation policy and avoid assuming every er
 
 <span class="notes-section-label">**What is the difference between 401 and 403?**</span>
 
+::: details Show follow-up answer
+
 401 means authentication is required or invalid; 403 means the request is understood but permission is denied.
+
+:::
 
 <span class="notes-section-label">**Should a 204 response contain JSON?**</span>
 
+::: details Show follow-up answer
+
 No. A 204 response has no content. Do not expect response.json() to parse an empty body successfully.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming fetch rejects for every 4xx or 5xx status.
 
-:::
+::::
 
 ---
 
@@ -3046,7 +3534,7 @@ How do TCP, HTTP, HTTPS and DNS relate?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { lookup, resolve4 } from 'node:dns/promises';
@@ -3075,17 +3563,25 @@ I would keep certificate verification enabled and apply deadlines to clients. TL
 
 <span class="notes-section-label">**Why not disable certificate checks?**</span>
 
+::: details Show follow-up answer
+
 It removes server identity verification and enables interception risks. Fix the trust configuration instead of bypassing verification.
+
+:::
 
 <span class="notes-section-label">**Does TCP preserve JSON record boundaries?**</span>
 
+::: details Show follow-up answer
+
 No. TCP is a byte stream. One data event may contain part of a message or several messages.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating DNS, TLS and application authorization as the same protection.
 
-:::
+::::
 
 ---
 
@@ -3103,7 +3599,7 @@ app.get('/missing', (_req, res) => {
 });
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 GET /missing returns 200 with {"error":"NOT_FOUND"}. Repair with res.status(404).json(...).
 
@@ -3123,17 +3619,25 @@ A central error boundary should consistently map known application errors and hi
 
 <span class="notes-section-label">**What does response.ok check?**</span>
 
+::: details Show follow-up answer
+
 It is true for statuses from 200 through 299. It does not inspect the body for an error property.
+
+:::
 
 <span class="notes-section-label">**Why test Content-Type too?**</span>
 
+::: details Show follow-up answer
+
 Clients need the representation contract as well as the status. A correct status with the wrong media type can still be a defect.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming an error property determines the HTTP status.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3145,7 +3649,7 @@ What does Express add to Node and why separate app creation from listening?
 
 Level 1 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import express from 'express';
@@ -3175,17 +3679,25 @@ A framework can support a JSON API or server rendered pages; MVC describes separ
 
 <span class="notes-section-label">**How does Nest differ in structure?**</span>
 
+::: details Show follow-up answer
+
 Nest supplies modules, controllers, providers and dependency injection conventions. Express exposes a smaller routing and middleware surface.
+
+:::
 
 <span class="notes-section-label">**When should startup print its ready message?**</span>
 
+::: details Show follow-up answer
+
 After the listening callback or event confirms the bind succeeded, and after any required application readiness checks.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Confusing an Express application with its listening HTTP server.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3206,7 +3718,7 @@ app.get('/items/:id', (req, res) => {
 // Request: GET /items/p7?limit=3
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Response: status 200, JSON {"id":"p7","limit":"3"} with the default query parser.
 
@@ -3226,17 +3738,25 @@ I would validate the exact accepted shape and values before calling a service. Q
 
 <span class="notes-section-label">**What if limit is repeated?**</span>
 
+::: details Show follow-up answer
+
 With the default simple parser, repeated keys can produce an array. Validate the accepted query shape before using it.
+
+:::
 
 <span class="notes-section-label">**How do named wildcards differ in Express 5?**</span>
 
+::: details Show follow-up answer
+
 Express 5 wildcards are named, such as /*rest. Use /{*rest} when the wildcard must also match the root path.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming query and path values are already validated numbers.
 
-:::
+::::
 
 ---
 
@@ -3255,7 +3775,7 @@ app.post('/items', (req, res) => {
 app.use(express.json({ limit: '16kb' }));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Move the parser above the route, then validate body shape before reading its fields.
 
@@ -3275,11 +3795,19 @@ Every middleware must either finish the response, delegate with next, or deliber
 
 <span class="notes-section-label">**Does parsing establish trust?**</span>
 
+::: details Show follow-up answer
+
 No. Parsing establishes JSON syntax, not allowed fields, types, ownership or permission. Validate the parsed value separately.
+
+:::
 
 <span class="notes-section-label">**What happens when a middleware neither responds nor calls next?**</span>
 
+::: details Show follow-up answer
+
 The request usually hangs unless the middleware deliberately retains ownership and completes it later through a defined asynchronous path.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -3287,7 +3815,7 @@ Treating middleware order as irrelevant.
 
 [Practise the mock follow-up](#question-95).
 
-:::
+::::
 
 ---
 
@@ -3308,7 +3836,7 @@ app.get('/', (_req, res) => {
 });
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 For GET /, logs are A B C and the body is ok.
 
@@ -3328,17 +3856,25 @@ Similarly, returning after res.send prevents ordinary JavaScript fallthrough wit
 
 <span class="notes-section-label">**What does next(err) do?**</span>
 
+::: details Show follow-up answer
+
 It enters the error handling path and skips ordinary matching middleware, apart from Express special control strings.
+
+:::
 
 <span class="notes-section-label">**Does res.send stop the current function?**</span>
 
+::: details Show follow-up answer
+
 No. JavaScript continues after it unless you return, throw or otherwise end the control path.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Saying next is equivalent to return.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3350,7 +3886,7 @@ What does Express error middleware look like and where does it go?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import express from 'express';
@@ -3380,17 +3916,25 @@ If headers have already been sent, I delegate with next(err) so the remaining er
 
 <span class="notes-section-label">**Where does a JSON 404 handler go?**</span>
 
+::: details Show follow-up answer
+
 After all routes, as terminal ordinary middleware, before the final error middleware. Unmatched routes are not automatically thrown errors.
+
+:::
 
 <span class="notes-section-label">**Should err.stack be sent to a client?**</span>
 
+::: details Show follow-up answer
+
 No. Return stable safe error information; keep stacks and sensitive diagnostic details in controlled internal reporting.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Using only three parameters or registering error middleware before the failing route.
 
-:::
+::::
 
 ---
 
@@ -3409,7 +3953,7 @@ app.get('/task', (_req, res) => {
 });
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 The client can receive ok before an uncaught timer error. Contrast: an async route that awaits a rejecting promise reaches error middleware.
 
@@ -3429,17 +3973,25 @@ For a promise operation, I would return or await it. Work intentionally continui
 
 <span class="notes-section-label">**Would returning a promise chain fix ownership?**</span>
 
+::: details Show follow-up answer
+
 Yes, if the relevant work belongs to the returned chain. It does not capture an unrelated timer callback automatically.
+
+:::
 
 <span class="notes-section-label">**What if the client disconnects while work continues?**</span>
 
+::: details Show follow-up answer
+
 Business work may continue. Wire supported cancellation explicitly and do not assume closing the connection reverses completed effects.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Claiming Express 5 catches every asynchronous error created anywhere in a handler.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3451,7 +4003,7 @@ What belongs in a controller, service and repository?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // Fragment: app and service are supplied during composition.
@@ -3480,17 +4032,25 @@ Configuration and shared dependencies should usually be assembled at startup and
 
 <span class="notes-section-label">**Why inject a repository?**</span>
 
+::: details Show follow-up answer
+
 It makes the required capability explicit and allows tests to supply a contract respecting fake. Real adapter integration still needs checking.
+
+:::
 
 <span class="notes-section-label">**Where should owner checks live?**</span>
 
+::: details Show follow-up answer
+
 The service and persistence contract should enforce the use case access rules using trusted actor context; controllers translate the request.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Putting every rule in routes or storing request state on a shared singleton.
 
-:::
+::::
 
 ---
 
@@ -3508,7 +4068,7 @@ const record = { ...body, id: 'p7' };
 console.log(record.ownerId);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: another-user. A client supplied owner survived the assignment.
 
@@ -3528,17 +4088,25 @@ I would also map known input errors to safe client responses while keeping unexp
 
 <span class="notes-section-label">**Why is changing the merge order insufficient?**</span>
 
+::: details Show follow-up answer
+
 It protects only fields explicitly overwritten. Other unexpected or forbidden fields may still pass through; use an allowlist and validation.
+
+:::
 
 <span class="notes-section-label">**How do validation and authorization differ?**</span>
 
+::: details Show follow-up answer
+
 Validation checks the input contract. Authorization checks whether the trusted actor may perform this operation on the target resource.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Trusting fields simply because JSON parsing or a TypeScript build succeeded.
 
-:::
+::::
 
 ---
 
@@ -3555,7 +4123,7 @@ console.log(port);
 console.log(parseInt('0', 10) || 3000);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Both logs are 3000. Validate full syntax and range instead of using this fallback as validation.
 
@@ -3575,17 +4143,25 @@ Missing values can use documented defaults, but present invalid values should no
 
 <span class="notes-section-label">**Why is port 0 useful in tests?**</span>
 
+::: details Show follow-up answer
+
 The operating system assigns an available ephemeral port, reducing fixed port collisions. Read the actual address after listening.
+
+:::
 
 <span class="notes-section-label">**Should an invalid PORT trigger endless retries?**</span>
 
+::: details Show follow-up answer
+
 No. Configuration errors need correction. Fail clearly before accepting traffic instead of retrying an unchanged invalid value.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating a permissive parser plus fallback as complete validation.
 
-:::
+::::
 
 ---
 
@@ -3595,7 +4171,7 @@ Which HTTP methods and statuses would you use for basic CRUD?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // Fragment: app and service are supplied.
@@ -3624,17 +4200,25 @@ In the example, the route returns a created item and its location. The service m
 
 <span class="notes-section-label">**How do PUT and PATCH differ?**</span>
 
+::: details Show follow-up answer
+
 PUT supplies a replacement representation under the resource contract. PATCH describes a partial modification whose repeatability depends on its operations.
+
+:::
 
 <span class="notes-section-label">**Why must a 204 response have no JSON body?**</span>
 
+::: details Show follow-up answer
+
 The status means no content. Send an empty completed response rather than serializing a JSON value.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Returning 200 for every outcome or sending an error body while leaving a successful status.
 
-:::
+::::
 
 ---
 
@@ -3644,7 +4228,7 @@ How should a small HTTP service start and stop?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // Fragment: app is an Express application.
@@ -3673,17 +4257,25 @@ A production owner would also handle close errors, enforce a deadline and close 
 
 <span class="notes-section-label">**Why avoid immediate process.exit?**</span>
 
+::: details Show follow-up answer
+
 It can interrupt in flight work and buffered output. Stop new work, close resources and let the process finish under a bounded policy.
+
+:::
 
 <span class="notes-section-label">**What if startup fails after opening a database pool?**</span>
 
+::: details Show follow-up answer
+
 Close the acquired pool and any other resources, report startup failure and finish with an unsuccessful exit status.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Declaring readiness before listen succeeds or assuming server.close owns every resource.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3695,7 +4287,7 @@ How does NestJS organize requests compared with Express?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```ts
 // TypeScript fragment for the Nest 11 companion material.
@@ -3725,17 +4317,25 @@ The small example shows route metadata and a controller method, not a complete r
 
 <span class="notes-section-label">**How do guards and middleware differ?**</span>
 
+::: details Show follow-up answer
+
 Middleware handles early request processing. Guards make access decisions with framework execution context before the controller handler.
+
+:::
 
 <span class="notes-section-label">**Why does dependency injection help testing?**</span>
 
+::: details Show follow-up answer
+
 Tests can supply alternative providers with the required contracts without constructing all production infrastructure.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating decorators as runtime input validation or presenting this fragment as a complete app.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3757,7 +4357,7 @@ test('loads a value', () => {
 });
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Repair with return load().then(...), or an async test and await. The corrected test fails because 7 is not 9.
 
@@ -3777,17 +4377,25 @@ It should not simply reproduce the implementation line by line. Fakes can isolat
 
 <span class="notes-section-label">**How do you assert a rejected promise?**</span>
 
+::: details Show follow-up answer
+
 Await expect(operation()).rejects with an appropriate matcher, or return that assertion promise to the test runner.
+
+:::
 
 <span class="notes-section-label">**When is expect.assertions useful?**</span>
 
+::: details Show follow-up answer
+
 It checks that the expected number of assertions actually ran, especially for conditional asynchronous paths. It does not replace awaiting completion.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Forgetting to return or await asynchronous assertions.
 
-:::
+::::
 
 ---
 
@@ -3797,7 +4405,7 @@ How do unit, integration, contract and end to end tests differ?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // Jest fragment: baseUrl is supplied by a test-owned server.
@@ -3825,17 +4433,25 @@ It would be integration coverage when run against a real app stack. A fake datab
 
 <span class="notes-section-label">**What does a fake repository fail to prove?**</span>
 
+::: details Show follow-up answer
+
 It cannot prove real queries, constraints, transactions, connection behavior or compatibility with the actual database implementation.
+
+:::
 
 <span class="notes-section-label">**Why test error responses as part of a contract?**</span>
 
+::: details Show follow-up answer
+
 Consumers depend on failure statuses and shapes too. A successful response test cannot establish the error contract.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling a controller-only mock test full HTTP integration coverage.
 
-:::
+::::
 
 ---
 
@@ -3845,7 +4461,7 @@ How do TDD, BDD and performance testing address different concerns?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // Jest example of a behavior specification.
@@ -3873,17 +4489,25 @@ I would measure throughput, latency distributions, errors and resource use rathe
 
 <span class="notes-section-label">**Why use latency percentiles?**</span>
 
+::: details Show follow-up answer
+
 Averages hide slow requests. Percentiles expose the latency experienced by slower parts of the measured workload.
+
+:::
 
 <span class="notes-section-label">**What does the refactor step protect?**</span>
 
+::: details Show follow-up answer
+
 Existing behavior should remain while implementation structure improves. Passing relevant tests provide feedback during that change.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating code coverage or one fast request as proof of performance.
 
-:::
+::::
 
 ---
 
@@ -3900,7 +4524,7 @@ beforeAll(() => { timer = setInterval(() => {}, 1000); });
 test('adds', () => { expect(1 + 1).toBe(2); });
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 The assertion passes, but the interval remains active. Add afterAll(() => clearInterval(timer)) so the test releases its resource.
 
@@ -3920,17 +4544,25 @@ Open handle diagnostics can help find a leak, but forcing the runner to exit hid
 
 <span class="notes-section-label">**Why await server.close completion?**</span>
 
+::: details Show follow-up answer
+
 Cleanup must complete before the test releases its resources. Otherwise connections can remain active or collide with later tests.
+
+:::
 
 <span class="notes-section-label">**What can Jest open handle detection reveal?**</span>
 
+::: details Show follow-up answer
+
 It can point to resources such as servers and timers that remain active. Repair the owner rather than force the process to exit.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Using forceExit as the normal repair for leaked resources.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -3942,7 +4574,7 @@ How would you debug an async failure or a memory leak?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 // Shell commands, not JavaScript:
@@ -3970,17 +4602,25 @@ A growing heap alone is not proof of a leak until collection and workload are co
 
 <span class="notes-section-label">**Why can a listener retain a large object?**</span>
 
+::: details Show follow-up answer
+
 The registered function remains reachable and its closure may retain the object. Remove the listener and unnecessary references when finished.
+
+:::
 
 <span class="notes-section-label">**Why avoid public inspector binding?**</span>
 
+::: details Show follow-up answer
+
 An inspector can control and inspect the process. Restrict access through a controlled local binding or secure tunnel.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Equating every memory increase with a leak or relying on logs alone.
 
-:::
+::::
 
 ---
 
@@ -3990,7 +4630,7 @@ What do ESLint, a style guide and JSDoc each contribute?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 import { readFile } from 'node:fs/promises';
@@ -4022,17 +4662,25 @@ Documentation generators can turn comments into browsable reference pages, but g
 
 <span class="notes-section-label">**Can lint prove runtime correctness?**</span>
 
+::: details Show follow-up answer
+
 No. Static rules catch selected patterns; behavior, integration and runtime conditions still require appropriate checks.
+
+:::
 
 <span class="notes-section-label">**What does a documentation generator need from comments?**</span>
 
+::: details Show follow-up answer
+
 Accurate comments and supported tags, plus configuration describing which source files and public APIs to include.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Treating JSDoc types as runtime validation.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -4044,7 +4692,7 @@ What are creational patterns and is every factory a Factory Method?
 
 Level 2 · Explain with code
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 function createReader(repository) {
@@ -4072,17 +4720,25 @@ I would choose the simplest construction approach that solves the actual variati
 
 <span class="notes-section-label">**When is Builder useful?**</span>
 
+::: details Show follow-up answer
+
 When creating a complex object through meaningful optional steps improves clarity. A simple options object may be enough for simpler cases.
+
+:::
 
 <span class="notes-section-label">**What scope does a module singleton actually have?**</span>
 
+::: details Show follow-up answer
+
 Usually one cached resolved module instance within one process or loader context. It is not shared memory across service instances.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Labelling every function that creates an object Factory Method.
 
-:::
+::::
 
 ---
 
@@ -4100,7 +4756,7 @@ const traced = { read() { calls++; return adapter.read(); } };
 console.log(traced.read().name, calls);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: Book 1. Shape translation belongs to the adapter; counting is added by the decorator.
 
@@ -4120,17 +4776,25 @@ Bridge separates independently changing dimensions, Composite treats individual 
 
 <span class="notes-section-label">**How does Facade differ from Adapter?**</span>
 
+::: details Show follow-up answer
+
 Facade simplifies coordination behind one entry point; Adapter translates an existing interface into a different expected interface.
+
+:::
 
 <span class="notes-section-label">**Is a JavaScript Proxy required for the Proxy pattern?**</span>
 
+::: details Show follow-up answer
+
 No. The design pattern can use ordinary wrappers. JavaScript Proxy is a language feature that may support some implementations.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Calling all wrappers adapters.
 
-:::
+::::
 
 ---
 
@@ -4147,7 +4811,7 @@ const quote = (weight, strategy) => strategy(weight);
 console.log(quote(5, normal), quote(5, express));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected output: 10 20. Both supplied functions satisfy the same calculation contract.
 
@@ -4167,17 +4831,25 @@ Memento stores a state snapshot, Visitor adds operations over a structure, and I
 
 <span class="notes-section-label">**How can Observer subscriptions leak?**</span>
 
+::: details Show follow-up answer
+
 Registered callbacks can keep subscribers and captured data reachable after their useful lifetime. Unsubscribe when the owner finishes.
+
+:::
 
 <span class="notes-section-label">**When would State be clearer than many conditionals?**</span>
 
+::: details Show follow-up answer
+
 When allowed behavior varies by explicit state and state transitions are clearer than repeated scattered conditionals.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Choosing a pattern name before establishing the problem it solves.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -4189,7 +4861,7 @@ What changes when one application becomes several microservices?
 
 Level 2 · Explain with code · Shared scope
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 const seen = new Set();
@@ -4219,17 +4891,25 @@ During a network partition, a design cannot promise both strong consistency and 
 
 <span class="notes-section-label">**Why use an outbox?**</span>
 
+::: details Show follow-up answer
+
 It records intended publication together with a local database change, reducing the gap between committing state and scheduling its event.
+
+:::
 
 <span class="notes-section-label">**Can a compensating action perfectly undo every effect?**</span>
 
+::: details Show follow-up answer
+
 No. Refunds, emails and external actions may be irreversible or only partially compensatable. Define the actual recovery contract.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Assuming service separation makes local transactions span the whole system.
 
-:::
+::::
 
 ---
 
@@ -4239,7 +4919,7 @@ How do performance, scalability and concurrency differ?
 
 Level 2 · Explain with code · Shared scope
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 async function calculate() {
@@ -4268,17 +4948,25 @@ Streams and bounded concurrency can reduce memory pressure, while adding unlimit
 
 <span class="notes-section-label">**How does fork differ from worker_threads?**</span>
 
+::: details Show follow-up answer
+
 fork starts another process with IPC support. worker_threads creates threads with separate JavaScript isolates and optional shared memory facilities.
+
+:::
 
 <span class="notes-section-label">**Why limit a worker pool?**</span>
 
+::: details Show follow-up answer
+
 CPU, memory and queue capacity are finite. Too many workers can add contention and overload downstream resources.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Equating asynchronous functions with background CPU execution.
 
-:::
+::::
 
 ---
 
@@ -4288,7 +4976,7 @@ What does serverless change about a Node handler?
 
 Level 1 · Explain with code · Shared scope
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 ```js
 function createHandler(write) {
@@ -4319,17 +5007,25 @@ Retries and duplicate events require an idempotency policy backed by appropriate
 
 <span class="notes-section-label">**What happens if write rejects?**</span>
 
+::: details Show follow-up answer
+
 The returned handler promise rejects because the write is awaited. The invocation owner can observe failure.
+
+:::
 
 <span class="notes-section-label">**Why is an in memory Set insufficient for event deduplication?**</span>
 
+::: details Show follow-up answer
+
 It disappears on restart and is not shared between instances. Durable effects need persistent, atomic duplicate protection where required.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
 Starting important unawaited work and returning invocation success immediately.
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -4355,7 +5051,7 @@ attach();
 console.log(bus.listenerCount('tick'));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: 2. The bus still owns both callbacks.
 
@@ -4375,11 +5071,19 @@ To investigate a real service, I would repeat the request, compare listener coun
 
 <span class="notes-section-label">**What should cleanup retain?**</span>
 
+::: details Show follow-up answer
+
 The same function object used in on. A newly created arrow is a different listener and will not remove the original.
+
+:::
 
 <span class="notes-section-label">**Would an unreachable reference cycle necessarily leak?**</span>
 
+::: details Show follow-up answer
+
 No. Garbage collection can reclaim unreachable cycles. The problem here is reachability from the still live bus.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4387,7 +5091,7 @@ Calling every closure a leak, or expecting garbage collection to free a still re
 
 Further reading: [Memory diagnosis](./29-development-tools.md).
 
-:::
+::::
 
 ---
 
@@ -4405,7 +5109,7 @@ export function format(value, { uppercase = false } = {}) {
 }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Release choice: 1.5.0 under the stated backward compatible contract.
 
@@ -4425,11 +5129,19 @@ I would identify the contract, describe the change and run the relevant compatib
 
 <span class="notes-section-label">**What if uppercase became required?**</span>
 
+::: details Show follow-up answer
+
 If existing supported calls stopped working, the public API change would be incompatible and normally require a major release.
+
+:::
 
 <span class="notes-section-label">**Is every new internal optimization a minor change?**</span>
 
+::: details Show follow-up answer
+
 No. Classify its effect on the public API and compatibility, not the amount or novelty of internal code.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4437,7 +5149,7 @@ Classifying a release by implementation size instead of its effect on the public
 
 Further reading: [Semantic Versioning](https://semver.org/).
 
-:::
+::::
 
 ---
 
@@ -4457,7 +5169,7 @@ Mock follow-up · Main answer
 }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Ranges: alpha >=1.4.2 <1.5.0; beta >=1.4.2 <2.0.0; gamma >=0.2.3 <0.3.0.
 
@@ -4477,11 +5189,19 @@ The lockfile records the selected graph. A clean npm ci uses that graph rather t
 
 <span class="notes-section-label">**Does ~1.4.2 accept 1.5.0?**</span>
 
+::: details Show follow-up answer
+
 No. It permits patch releases within the specified 1.4 minor line, starting at 1.4.2.
+
+:::
 
 <span class="notes-section-label">**What does ~1.4 mean?**</span>
 
+::: details Show follow-up answer
+
 For ordinary releases it means >=1.4.0 <1.5.0. Tilde behavior depends on which version components are supplied.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4489,7 +5209,7 @@ Assuming npm ci automatically upgrades packages to the newest version allowed by
 
 Further reading: [npm semver ranges](https://github.com/npm/node-semver#ranges).
 
-:::
+::::
 
 ---
 
@@ -4506,7 +5226,7 @@ application
             -> helper
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Classification: toolkit is direct; parser and helper are transitive dependencies of application.
 
@@ -4526,11 +5246,19 @@ If a transitive package needs an update, I would first examine the direct depend
 
 <span class="notes-section-label">**What does npm explain parser show?**</span>
 
+::: details Show follow-up answer
+
 The dependency paths and reasons that brought parser into the installed tree.
+
+:::
 
 <span class="notes-section-label">**Does a transitive dependency appear in package.json?**</span>
 
+::: details Show follow-up answer
+
 Not necessarily in the application’s dependency declarations. Its resolution is normally represented in the lockfile and installed dependency graph.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4538,7 +5266,7 @@ Treating an indirect package as irrelevant because it is not directly declared b
 
 Further reading: [npm explain](https://docs.npmjs.com/cli/v11/commands/npm-explain).
 
-:::
+::::
 
 ---
 
@@ -4568,7 +5296,7 @@ for await (const row of records()) console.log(row);
 console.log(calls);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: a, b, c, then 2, each on its own line.
 
@@ -4588,11 +5316,19 @@ I would use this pattern for paginated APIs, incremental transformations or stre
 
 <span class="notes-section-label">**Does calling records() fetch the first page immediately?**</span>
 
+::: details Show follow-up answer
+
 No. It creates the async iterator. Its body starts when iteration requests a value.
+
+:::
 
 <span class="notes-section-label">**Can the consumer stop early?**</span>
 
+::: details Show follow-up answer
+
 Yes. Breaking from for await closes the iterator through its return protocol when available; the producer must implement any needed resource cleanup.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4600,7 +5336,7 @@ Assuming async iteration automatically prefetches everything or runs CPU work in
 
 Further reading: [Async iteration](./05-asynchronous-programming.md).
 
-:::
+::::
 
 ---
 
@@ -4617,7 +5353,7 @@ JavaScript -> Node APIs and native bindings
 V8 executes JavaScript and manages its JavaScript heap.
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 This is a responsibility map, not a fixed sequence or an exhaustive list of libuv C APIs.
 
@@ -4637,11 +5373,19 @@ V8 executes JavaScript and manages its JavaScript heap. Promise microtasks and N
 
 <span class="notes-section-label">**Are worker_threads the libuv pool?**</span>
 
+::: details Show follow-up answer
+
 No. Worker threads run JavaScript in additional isolates. The native pool supports particular runtime operations.
+
+:::
 
 <span class="notes-section-label">**Do all DNS calls use the pool?**</span>
 
+::: details Show follow-up answer
+
 No. dns.lookup follows OS resolution and uses the pool; dns.resolve uses a different asynchronous DNS path.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4649,7 +5393,7 @@ Putting V8 execution, promise microtasks or arbitrary JavaScript CPU work inside
 
 Further reading: [libuv design](https://docs.libuv.org/en/v1.x/design.html).
 
-:::
+::::
 
 ---
 
@@ -4673,7 +5417,7 @@ await pipeline(Readable.from(['a', 'b']), sink);
 console.log(output.join(''));
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Output: ab, after successful pipeline completion.
 
@@ -4693,11 +5437,19 @@ Here, the finite readable supplies a and b, the writable collects them and the f
 
 <span class="notes-section-label">**What does a bare pipe call not prove?**</span>
 
+::: details Show follow-up answer
+
 That every connected stream error is handled, all resources are cleaned up and the complete operation has been observed as successful.
+
+:::
 
 <span class="notes-section-label">**Does highWaterMark guarantee a total memory cap?**</span>
 
+::: details Show follow-up answer
+
 No. It is a buffering threshold; chunk sizes, object sizes, custom buffering and concurrency also affect memory use.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4705,7 +5457,7 @@ Saying that only pipeline supports backpressure, or assuming a pipe call establi
 
 Further reading: [Node streams](https://nodejs.org/api/stream.html).
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -4727,7 +5479,7 @@ app.post('/items', validateItem, createItem);
 app.use(errorHandler);
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected flow: bounded parsing, identity, input validation, operation, then error mapping if needed. No server setup is shown.
 
@@ -4747,11 +5499,19 @@ I would test accepted requests, malformed input, denied access and middleware fa
 
 <span class="notes-section-label">**Would you install a package for every concern?**</span>
 
+::: details Show follow-up answer
+
 No. Prefer a suitable built in capability or existing project component when it satisfies the contract.
+
+:::
 
 <span class="notes-section-label">**How would you evaluate an unfamiliar middleware?**</span>
 
+::: details Show follow-up answer
+
 Check its documented behavior, supported framework version, maintenance and dependencies, then verify its normal and failure paths in the actual stack.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4759,7 +5519,7 @@ Choosing middleware from popularity alone, without checking its contract, order,
 
 Further reading: [Express middleware](https://expressjs.com/en/guide/using-middleware.html).
 
-:::
+::::
 
 ---
 
@@ -4779,7 +5539,7 @@ GraphQL request shape:
 query { item(id: "p1") { id name owner { displayName } } }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 These are alternative contract examples. No network request is executed and the GraphQL schema is assumed.
 
@@ -4799,11 +5559,19 @@ For the public CRUD case I would start by evaluating a conventional HTTP API. Fo
 
 <span class="notes-section-label">**What is an N+1 data fetching problem?**</span>
 
+::: details Show follow-up answer
+
 Resolving a list causes an additional lookup for each element. Batching or a better query plan may reduce the repeated work.
+
+:::
 
 <span class="notes-section-label">**Does one GraphQL endpoint mean one authorization check is enough?**</span>
 
+::: details Show follow-up answer
+
 No. Access must be enforced for the actual operations, objects and fields exposed by the schema.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4811,7 +5579,7 @@ Choosing an API style from a universal performance claim instead of client requi
 
 Further reading: [GraphQL concepts](https://graphql.org/learn/).
 
-:::
+::::
 
 ---
 
@@ -4832,7 +5600,7 @@ message ItemRequest { string id = 1; }
 message Item { string id = 1; string name = 2; }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Contract: GetItem accepts ItemRequest and returns Item. This schema is not a running client or server.
 
@@ -4852,11 +5620,19 @@ I would evaluate clients, deployment infrastructure, observability and contract 
 
 <span class="notes-section-label">**Is gRPC the same as GraphQL?**</span>
 
+::: details Show follow-up answer
+
 No. gRPC defines service calls and messages; GraphQL defines a schema through which clients request selected fields.
+
+:::
 
 <span class="notes-section-label">**Why set a deadline?**</span>
 
+::: details Show follow-up answer
+
 A call must not wait indefinitely. The caller needs a bounded result and a policy for unfinished work and possible side effects.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4864,7 +5640,7 @@ Assuming a generated RPC client removes network failures or makes retries safe f
 
 Further reading: [gRPC introduction](https://grpc.io/docs/what-is-grpc/introduction/).
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -4889,7 +5665,7 @@ Mock follow-up · Main answer
 }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 This is an illustrative claims object. Its future expiry does not establish authenticity or authorization.
 
@@ -4909,11 +5685,19 @@ A JWT may fit independently verifiable short lived API credentials. A server sid
 
 <span class="notes-section-label">**Is decoding verification?**</span>
 
+::: details Show follow-up answer
+
 No. Decoding only reads data. Verification must establish the token’s integrity and accepted claims under a trusted policy.
+
+:::
 
 <span class="notes-section-label">**Does a JWT eliminate revocation concerns?**</span>
 
+::: details Show follow-up answer
+
 No. Expiry limits lifetime, but early revocation and changed permissions need a deliberate design.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4921,7 +5705,7 @@ Treating a decoded claims object as verified identity, or assuming an ordinary s
 
 Further reading: [JWT specification](https://www.rfc-editor.org/rfc/rfc7519.html).
 
-:::
+::::
 
 ---
 
@@ -4941,7 +5725,7 @@ async function identify(token) {
 }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 No verification occurs in this fragment by itself; its safety depends on the supplied verifier contract.
 
@@ -4961,11 +5745,19 @@ After authentication, the operation still needs authorization for the actual res
 
 <span class="notes-section-label">**Should every token select any signing algorithm it names?**</span>
 
+::: details Show follow-up answer
+
 No. The verifier applies its configured allowed algorithms and compatible key policy; untrusted headers do not define what is acceptable.
+
+:::
 
 <span class="notes-section-label">**Can the verified actor edit every item?**</span>
 
+::: details Show follow-up answer
+
 No. Authentication establishes identity. The service must still check authorization for that item and operation.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -4973,7 +5765,7 @@ Allowing untrusted token headers to define the verifier’s trust policy.
 
 Further reading: [JWT verification guidance](https://www.rfc-editor.org/rfc/rfc8725.html).
 
-:::
+::::
 
 ---
 
@@ -4993,7 +5785,7 @@ const result = await db.query(
 );
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Fragment assumptions: db is a configured parameter-binding driver; itemId and actor.id are supplied. No database is opened here.
 
@@ -5013,11 +5805,19 @@ I would also protect transport, handle secrets deliberately, return safe errors 
 
 <span class="notes-section-label">**Does CORS authorize an API caller?**</span>
 
+::: details Show follow-up answer
+
 No. CORS controls selected browser access to responses. Server-side authentication and authorization remain necessary.
+
+:::
 
 <span class="notes-section-label">**Does Helmet replace input validation?**</span>
 
+::: details Show follow-up answer
+
 No. Security headers address different concerns. Validation, authorization and safe storage operations still require application logic.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -5025,7 +5825,7 @@ Equating a successful JSON parse or valid credential with permission to perform 
 
 Further reading: [OWASP REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html).
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -5050,7 +5850,7 @@ Document example:
 { id: 10, customerId: 7, items: [{ sku: "book", quantity: 1 }] }
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 These are alternative illustrative data models, not a claim that either design always outperforms the other.
 
@@ -5070,11 +5870,19 @@ I would compare indexing, query requirements, expected scale, consistency needs 
 
 <span class="notes-section-label">**Does NoSQL mean no schema or transactions?**</span>
 
+::: details Show follow-up answer
+
 No. Every application has a data contract, and transaction capabilities depend on the specific database and configuration.
+
+:::
 
 <span class="notes-section-label">**What would you measure first?**</span>
 
+::: details Show follow-up answer
+
 The important reads and writes, their latency and throughput under expected load, query plans or indexes, and behavior during failures.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -5082,7 +5890,7 @@ Assuming every NoSQL database has the same schema, transaction and scaling prope
 
 Further reading: [Database selection](./17-databases.md).
 
-:::
+::::
 
 ---
 
@@ -5103,7 +5911,7 @@ COMMIT;
 -- On failure, the client must follow its rollback policy.
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 Expected outcome: commit both inserts, or roll back the transaction on failure. This SQL is not executed here.
 
@@ -5123,11 +5931,19 @@ The application must use one transaction context and handle rollback when needed
 
 <span class="notes-section-label">**Does consistency mean replicas update instantly?**</span>
 
+::: details Show follow-up answer
+
 No. ACID consistency concerns preserved data invariants. Replica consistency and visibility are separate distributed-system concerns.
+
+:::
 
 <span class="notes-section-label">**Does a transaction make an external HTTP call atomic too?**</span>
 
+::: details Show follow-up answer
+
 No. External effects need separate coordination, such as an outbox or a defined compensation and reconciliation policy.
+
+:::
 
 <span class="notes-section-label">**Common mistake**</span>
 
@@ -5135,7 +5951,7 @@ Assuming every transaction isolation level prevents every race or rolls back ext
 
 Further reading: [PostgreSQL transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html).
 
-:::
+::::
 
 <hr class="notes-topic-divider">
 
@@ -5149,7 +5965,7 @@ Which JavaScript foundations matter most when explaining Node code?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5165,9 +5981,13 @@ I would use one small example and state its module context. A correct prediction
 
 <span class="notes-section-label">**Does const make an object immutable?**</span>
 
+::: details Show follow-up answer
+
 No. It prevents reassignment of the binding. The referenced object can still be mutated unless its relevant properties are restricted.
 
 :::
+
+::::
 
 ---
 
@@ -5177,7 +5997,7 @@ What does npm manage, and what should you inspect before changing dependencies?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5193,9 +6013,13 @@ Before an update, inspect why the package is present, its selected version, comp
 
 <span class="notes-section-label">**What does npm ci contribute?**</span>
 
+::: details Show follow-up answer
+
 A clean lockfile-based installation that fails when package.json and the lockfile disagree, rather than silently repairing that mismatch.
 
 :::
+
+::::
 
 ---
 
@@ -5211,7 +6035,7 @@ node --check example.mjs
 # With NVM installed: nvm use
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5227,9 +6051,13 @@ NVM is a separate version management tool. A project can record its intended run
 
 <span class="notes-section-label">**Does selecting a Node version install project dependencies?**</span>
 
+::: details Show follow-up answer
+
 No. Runtime selection and dependency installation are separate steps. Follow the project’s documented install and build commands.
 
 :::
+
+::::
 
 ---
 
@@ -5243,7 +6071,7 @@ Broader recap · Short answer
 npm pack --dry-run
 ```
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5259,9 +6087,13 @@ Check the packed files, documentation, tests and built artifacts before an autho
 
 <span class="notes-section-label">**How can you inspect publication contents without publishing?**</span>
 
+::: details Show follow-up answer
+
 Use npm pack --dry-run and review the reported file list. Also verify the actual built entry points and package metadata.
 
 :::
+
+::::
 
 ---
 
@@ -5271,7 +6103,7 @@ What is the event loop responsible for?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5287,9 +6119,13 @@ Explain the relevant phases and distinguish promise microtasks and nextTick hand
 
 <span class="notes-section-label">**Does a zero-delay timer run immediately?**</span>
 
+::: details Show follow-up answer
+
 No. It becomes eligible after its threshold and still waits for the runtime to reach an appropriate scheduling opportunity.
 
 :::
+
+::::
 
 ---
 
@@ -5299,7 +6135,7 @@ How do Node events differ from durable messaging?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5315,9 +6151,13 @@ Events can separate producers from interested handlers, but they do not supply p
 
 <span class="notes-section-label">**What is special about an unhandled error event?**</span>
 
+::: details Show follow-up answer
+
 Emitting error without a suitable listener normally throws. It is not simply ignored as an ordinary event with no subscribers would be.
 
 :::
+
+::::
 
 ---
 
@@ -5327,7 +6167,7 @@ How would you compare callbacks, promises and async await?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5343,9 +6183,13 @@ Choose explicit completion ownership: return or await important work, handle fai
 
 <span class="notes-section-label">**Does Promise.all cancel unfinished inputs after rejection?**</span>
 
+::: details Show follow-up answer
+
 No. Cancellation requires explicit support and an owner; rejection of the combined promise does not itself stop the underlying operations.
 
 :::
+
+::::
 
 ---
 
@@ -5355,7 +6199,7 @@ How would you select a Node built in API?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5371,9 +6215,13 @@ Check encoding, memory use, completion, failures and cleanup. An asynchronous AP
 
 <span class="notes-section-label">**When would a stream be preferable to readFile?**</span>
 
+::: details Show follow-up answer
+
 When incremental processing and consumer flow control matter, especially for large input. The surrounding buffers and concurrency still need suitable bounds.
 
 :::
+
+::::
 
 ---
 
@@ -5383,7 +6231,7 @@ How would you structure a small web API?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5399,9 +6247,13 @@ Define methods, statuses, representations, authorization and failure contracts. 
 
 <span class="notes-section-label">**Where should a domain failure become an HTTP response?**</span>
 
+::: details Show follow-up answer
+
 At the transport boundary, usually a controller or error middleware. A reusable service should not need an Express response object.
 
 :::
+
+::::
 
 ---
 
@@ -5411,7 +6263,7 @@ How do DNS, TCP, HTTP and HTTPS fit together?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5427,9 +6279,13 @@ An application still needs appropriate timeouts, response validation and access 
 
 <span class="notes-section-label">**Does TLS prove that the requested operation is authorized?**</span>
 
+::: details Show follow-up answer
+
 No. TLS protects the connection and peer identity under its trust model. Application authorization remains a separate decision.
 
 :::
+
+::::
 
 ---
 
@@ -5439,7 +6295,7 @@ What makes error handling reliable?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5455,9 +6311,13 @@ Classify expected failures, map safe public responses and keep useful internal c
 
 <span class="notes-section-label">**Why retain an Error cause?**</span>
 
+::: details Show follow-up answer
+
 It preserves the underlying failure while an outer error adds context. It should not automatically be exposed to a client.
 
 :::
+
+::::
 
 ---
 
@@ -5467,7 +6327,7 @@ How do you choose a useful test boundary?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5483,9 +6343,13 @@ Cover important failure cases, await asynchronous assertions and close owned res
 
 <span class="notes-section-label">**Does high code coverage prove a correct system?**</span>
 
+::: details Show follow-up answer
+
 No. It reports executed code under the tests, not whether assertions, scenarios, integration boundaries or production assumptions are adequate.
 
 :::
+
+::::
 
 ---
 
@@ -5495,7 +6359,7 @@ How do patterns and principles help application design?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5511,9 +6375,13 @@ A small injected function may be sufficient. Introducing classes or naming a pat
 
 <span class="notes-section-label">**Is every factory function the Factory Method pattern?**</span>
 
+::: details Show follow-up answer
+
 No. A simple factory creates values; the classic Factory Method pattern delegates a construction step through an overridable creator.
 
 :::
+
+::::
 
 ---
 
@@ -5525,7 +6393,7 @@ What would you examine before scaling a high load Node service?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5541,9 +6409,13 @@ Bound admission and concurrency, monitor latency and errors, and define overload
 
 <span class="notes-section-label">**Does another cluster worker share a normal in-memory session Map?**</span>
 
+::: details Show follow-up answer
+
 No. Workers are separate processes. Shared session behavior needs an appropriate shared store or a deliberately constrained routing design.
 
 :::
+
+::::
 
 ---
 
@@ -5553,7 +6425,7 @@ What does serverless change for application code?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5569,9 +6441,13 @@ Instances may be reused, but memory is not durable or shared across every invoca
 
 <span class="notes-section-label">**What should a repeated event preserve?**</span>
 
+::: details Show follow-up answer
+
 The application’s intended effect, using durable idempotency or reconciliation where required. Do not assume one delivery or one process instance.
 
 :::
+
+::::
 
 ---
 
@@ -5583,7 +6459,7 @@ What do V8 and garbage collection do, and what do they not guarantee?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5599,9 +6475,13 @@ Performance depends on the real workload, allocations and execution behavior. Me
 
 <span class="notes-section-label">**Does higher memory use always prove a leak?**</span>
 
+::: details Show follow-up answer
+
 No. Consider workload, collection cycles and retained references. Repeated growth after equivalent completed work needs investigation with suitable memory tools.
 
 :::
+
+::::
 
 <hr class="notes-topic-divider">
 
@@ -5615,7 +6495,7 @@ How would you choose and configure Hapi, Express, Koa, NestJS or Feathers?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5631,9 +6511,13 @@ Check supported runtime versions, integrations and failure behavior. Validate co
 
 <span class="notes-section-label">**Must you master every named framework for one comparison?**</span>
 
+::: details Show follow-up answer
+
 No. Explain your primary framework accurately and compare the purpose and trade-offs of alternatives without claiming untested implementation experience.
 
 :::
+
+::::
 
 ---
 
@@ -5643,7 +6527,7 @@ What determines which route handles a request?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5659,9 +6543,13 @@ Routers group related handlers and middleware, while registration order can affe
 
 <span class="notes-section-label">**Are path parameters automatically numbers?**</span>
 
+::: details Show follow-up answer
+
 No. They normally arrive as text. Validate their accepted format and range before converting them.
 
 :::
+
+::::
 
 ---
 
@@ -5671,7 +6559,7 @@ What contract should ordinary middleware follow?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5687,9 +6575,13 @@ Calling next does not return from the current function. Avoid hanging requests a
 
 <span class="notes-section-label">**Does res.send stop the current JavaScript function?**</span>
 
+::: details Show follow-up answer
+
 No. Use an appropriate return or control-flow boundary when later code must not continue.
 
 :::
+
+::::
 
 ---
 
@@ -5699,7 +6591,7 @@ How does Express 5 centralize request errors?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5715,9 +6607,13 @@ Map known application failures to safe statuses and representations, hide intern
 
 <span class="notes-section-label">**What are the parameter positions?**</span>
 
+::: details Show follow-up answer
+
 Error, request, response and next. Keep all four positions even when a parameter is unused.
 
 :::
+
+::::
 
 ---
 
@@ -5727,7 +6623,7 @@ How would you optimize a framework application?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5743,9 +6639,13 @@ Choose a focused change such as a better query, bounded caching, streaming or re
 
 <span class="notes-section-label">**What should an optimization preserve?**</span>
 
+::: details Show follow-up answer
+
 The required response and failure contracts, authorization and resource limits. A faster response that changes required behavior is not a successful optimization.
 
 :::
+
+::::
 
 <hr class="notes-topic-divider">
 
@@ -5759,7 +6659,7 @@ How do a code style guide, linting, formatting and type checking differ?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5775,9 +6675,13 @@ Tests verify observed behavior under their fixtures. Keep the checks reproducibl
 
 <span class="notes-section-label">**Does a TypeScript type validate incoming JSON at runtime?**</span>
 
+::: details Show follow-up answer
+
 No. Untrusted runtime input still requires a validation boundary; a compile-time annotation does not check the received value.
 
 :::
+
+::::
 
 ---
 
@@ -5787,7 +6691,7 @@ How do JSDoc, OpenAPI and Swagger support documentation?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5803,9 +6707,13 @@ Generated pages are useful only when their source stays accurate. Include failur
 
 <span class="notes-section-label">**Does generating Swagger UI prove the API follows its schema?**</span>
 
+::: details Show follow-up answer
+
 No. Rendering documentation and validating actual responses are separate activities; contract checks can test the agreement.
 
 :::
+
+::::
 
 ---
 
@@ -5817,7 +6725,7 @@ How do Docker, Kubernetes, clustering, deployment and IaaS differ?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5833,9 +6741,13 @@ Node cluster starts application processes; it is not a Kubernetes cluster. Deplo
 
 <span class="notes-section-label">**Does adding replicas automatically share in-memory state?**</span>
 
+::: details Show follow-up answer
+
 No. Process and machine boundaries require an explicit shared-state, routing and persistence design.
 
 :::
+
+::::
 
 ---
 
@@ -5847,7 +6759,7 @@ How do debugging, profiling and monitoring help diagnose a service?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5863,9 +6775,13 @@ For memory growth, inspect retained references, listener and timer lifetimes and
 
 <span class="notes-section-label">**Which tool would help find CPU-heavy code?**</span>
 
+::: details Show follow-up answer
+
 A CPU profile collected under a representative workload, interpreted alongside event-loop delay and request behavior. Do not infer the hottest code from its source length.
 
 :::
+
+::::
 
 <hr class="notes-topic-divider">
 
@@ -5881,7 +6797,7 @@ How do authentication and authorization differ?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5897,9 +6813,13 @@ Pass trusted actor context to reusable application operations and test denied ac
 
 <span class="notes-section-label">**Can an authenticated user read any record whose ID they know?**</span>
 
+::: details Show follow-up answer
+
 No. Knowledge of an identifier is not permission. Check the applicable ownership, role or policy at the operation boundary.
 
 :::
+
+::::
 
 ---
 
@@ -5911,7 +6831,7 @@ How do npm audit, npm outdated, npm-check and third-party security services diff
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5927,11 +6847,15 @@ Security services may add source analysis, dependency analysis or runtime scanni
 
 <span class="notes-section-label">**Should every finding trigger npm audit fix --force?**</span>
 
+::: details Show follow-up answer
+
 No. Understand the dependency path and compatibility impact, choose a focused repair and run relevant checks. Forced upgrades can introduce breaking changes.
+
+:::
 
 Further reading: [npm-check project](https://github.com/dylang/npm-check).
 
-:::
+::::
 
 ---
 
@@ -5943,7 +6867,7 @@ How would you explain OWASP and common attack classes in a Node interview?
 
 Broader recap · Short answer
 
-::: details Show the answer and follow ups
+:::: details Show the answer and follow ups
 
 <div class="notes-core-answer">
 
@@ -5959,11 +6883,15 @@ Use the relevant controls: parameter binding, resource authorization, contextual
 
 <span class="notes-section-label">**Does one validation library prevent every attack?**</span>
 
+::: details Show follow-up answer
+
 No. Syntax and shape validation cannot replace authorization, safe query construction, output encoding or transport and credential policies.
+
+:::
 
 Further reading: [OWASP Node.js guidance](https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html).
 
-:::
+::::
 
 ---
 <span class="notes-section-label">**Sources**</span>
