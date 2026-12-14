@@ -4,6 +4,7 @@ import { conceptExamples } from './concept-examples.mjs'
 import { traceFamilies } from './traces.mjs'
 import { traceWalkthroughs } from './trace-walkthroughs.mjs'
 import { conceptTasks } from './concept-tasks.mjs'
+import { scenarioCases, scenarioReplacements } from './scenario-cases.mjs'
 import results from './trace-results.json' with { type: 'json' }
 
 const conceptQuestions = concepts.flatMap(concept => {
@@ -16,15 +17,31 @@ const conceptQuestions = concepts.flatMap(concept => {
     [yes[0], ...no], [yes[1], ...no], [yes[2], ...no],
     [yes[0], yes[1], no[0], no[1], no[2]],
     [yes[0], yes[1], yes[2], no[1], no[2]]
-  ].map((options, i) => ({
-    id: `concept-${concept.id}-${i + 1}`, family: concept.id, level: concept.level,
-    topic: concept.topic, requirements: concept.requirements, lesson: concept.lesson,
-    kind: i < 3 ? 'single' : 'multiple', category: 'Reasoning',
-    context: example?.context || concept.context,
-    ...(example ? { code: example.code, runtime: example.runtime, language: example.language } : {}),
-    prompt: `${task} ${i < 3 ? 'Select the one correct statement.' : 'Select all correct statements.'}`,
-    options
-  }))
+  ].map((options, i) => {
+    const legacy = {
+      id: `concept-${concept.id}-${i + 1}`, family: concept.id, level: concept.level,
+      topic: concept.topic, requirements: concept.requirements, lesson: concept.lesson,
+      kind: i < 3 ? 'single' : 'multiple', category: 'Reasoning',
+      context: example?.context || concept.context,
+      ...(example ? { code: example.code, runtime: example.runtime, language: example.language } : {}),
+      prompt: `${task} ${i < 3 ? 'Select the one correct statement.' : 'Select all correct statements.'}`,
+      options
+    }
+    const authored = scenarioCases[concept.id]?.[i]
+    if (!authored) return legacy
+    const replacementReason = scenarioReplacements[`${concept.id}-${i + 1}`]
+    const question = {
+      id: legacy.id, family: concept.id, level: concept.level,
+      topic: concept.topic, requirements: concept.requirements, lesson: concept.lesson,
+      category: 'Reasoning', ...authored, contentRevision: 2,
+      prompt: `${authored.prompt} ${authored.kind === 'single' ? 'Select the one correct statement.' : 'Select all correct statements.'}`,
+      ...(replacementReason ? { id: `${legacy.id}-v2`, replaces: legacy.id, replacementReason } : {})
+    }
+    // Pre-snapshot progress can recover the old situation as well as its choices.
+    // New snapshots and exports do not include this migration-only metadata.
+    Object.defineProperty(question, 'legacyQuestion', { value: legacy })
+    return question
+  })
 })
 
 const traceQuestions = traceFamilies.flatMap(family => family.cases.map((code, index) => {

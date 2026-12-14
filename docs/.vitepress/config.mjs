@@ -266,6 +266,7 @@ export default defineConfig(withLearningPaths(applyPublicationPolicy(applyConten
         { text: 'Node.js tech-check', collapsed: true, items: [{ text: 'Whats on this page?', link: '/node-js/tech-check/' }] },
         { text: 'Check yourself', collapsed: true, items: [
           { text: 'Start an assessment', link: '/node-js/tech-check/check-yourself' },
+          { text: 'Practice Level 1 and 2', link: '/node-js/tech-check/oral-practice' },
           { text: 'Interactive quiz', link: '/node-js/tech-check/quiz' },
           { text: 'Repository prompt', link: '/node-js/tech-check/assessment-repository' },
           { text: 'Portable prompt', link: '/node-js/tech-check/assessment-portable' }

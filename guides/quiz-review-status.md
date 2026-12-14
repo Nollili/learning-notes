@@ -1,73 +1,85 @@
 # Interactive quiz review status
 
-This change completes the session archive implementation but does not complete the requested individual quality audit of the 1,000-question bank. Executing a snippet or checking a generated field is not an individual editorial review.
+The session archive implementation is complete. The individual question-quality audit is complete for the prioritized ★ and ★★ levels, but **405 higher-level questions remain unreviewed**. Running a snippet or checking a generated field is not counted as individual editorial review.
 
-## Individually examined content
+## Priority levels
 
-All five generated question forms, including the scenario, snippet, task, selected option set and feedback, were examined for each family below. Options and explanations were rewritten in the first ten families. The existing callback and debugging corrections were checked and preserved.
+| Level | Individually examined | Remaining | Content reviewed |
+| --- | ---: | ---: | --- |
+| ★ | 265 / 265 | 0 | 105 reasoning questions and 160 output programs |
+| ★★ | 225 / 225 | 0 | 95 reasoning questions and 130 output programs |
+| ★★★ | 105 / 200 | 95 | 100 independent reasoning scenarios and five previously examined SQL forms |
+| ★★★★ | 0 / 165 | 165 | Not yet individually reviewed |
+| ★★★★★ | 0 / 145 | 145 | Not yet individually reviewed |
 
-| Concept family | IDs examined | Correction or check |
-| --- | --- | --- |
-| environment | concept-environment-1 through -5 | PORT parsing and actual string values replace sibling-process and logging questions. |
-| commonjs-exports | concept-commonjs-exports-1 through -5 | Explain the actual add export and counterfactual changes to the same assignment. |
-| module-cache | concept-module-cache-1 through -5 | Explain one module evaluation, the printed count and the shared exported identity. |
-| closures | concept-closures-1 through -5 | Explain the editor and moderator bindings and the actual boolean results. |
-| this-binding | concept-this-binding-1 through -5 | Explain the member receiver, detached strict call, caught TypeError and a bound-call repair. |
-| object-spread | concept-object-spread-1 through -5 | Explain retries = 4, separate outer objects and shared nested identity. |
-| promise-aggregation | concept-promise-aggregation-1 through -5 | Explain synchronous starts, queued finishes, B’s rejection and C’s continuing work. |
-| event-emission | concept-event-emission-1 through -5 | Explain both actual emissions, registration order and once removal. |
-| test-cleanup | concept-test-cleanup-1 through -5 | Keep every option on the separately owned listener and pool and their teardown. |
-| parameterized-sql | concept-parameterized-sql-1 through -5 | Use the actual surname interpolation, quoting failure and value-binding boundary. |
-| callback-errors | concept-callback-errors-1 through -5 | Verify the missing return, failed-read values and helper contracts; no unrelated double-callback hazard. |
-| debugging | concept-debugging-1 through -5 | Verify that inspector access and its security conditions are introduced before the options. |
+Every priority question was examined for its scenario, task, correct set, distractors and causal feedback. All 200 priority reasoning slots now use separately authored cases rather than the bank's statement-rotation fallback. All 290 priority output programs now use individually authored misconceptions rather than generic rearranged-output alternatives. There are still single-answer and exact-set multiple-answer questions, with the original level assignments and 30/60-question session formats.
 
-Every program, its verified output, each distractor and its feedback were individually examined in these trace families (ten cases per family):
+This continuation completed the 255 previously unreviewed priority slots and revisited the 55 previously examined generated forms. It did not enlarge the selectable bank: there are still 1,000 questions. All 490 priority questions now have rewritten content. Distinct cases may revisit one underlying API rule; their authored scenarios do not certify how much variety any particular randomized session will feel to a student.
 
-| Trace family | IDs examined | Correction |
-| --- | --- | --- |
-| object-aliases | trace-object-aliases-1 through -10 | Author value and identity misconceptions for assignment, shallow/nested spread, parameter rebinding and structuredClone. |
-| promise-settlement | trace-promise-settlement-1 through -10 | Distinguish immediate executors and settlement attempts from deferred handlers; explain the actual returned values. |
-| all-settled | trace-all-settled-1 through -10 | Distinguish aggregate fulfillment from input rejection, result ordering, empty inputs and continuing work. |
-| call-stack | trace-call-stack-1 through -10 | Follow nested calls, return expressions, recursion, function references, finally blocks and left-to-right operand evaluation. |
-| lexical-capture | trace-lexical-capture-1 through -10 | Distinguish captured bindings, per-call counters, var/let loops, parameter capture, rebinding and shadowing. |
-| function-receiver | trace-function-receiver-1 through -10 | Distinguish ordinary receivers, optional chaining, call/apply, bound arguments and lexical arrow receivers. |
-| array-operations | trace-array-operations-1 through -10 | Distinguish method return values from mutations, numeric/string sort, holes, truncation and copying. |
-| generator-steps | trace-generator-steps-1 through -10 | Follow creation, suspension, next arguments, completion records, delegation, throw and iterator closing. |
-| promise-chains | trace-promise-chains-1 through -10 | Follow callback returns, missing/non-callable handlers, adopted promises, independent branches and immediate argument evaluation. |
-| await-basics | trace-await-basics-1 through -10 | Separate synchronous prefixes, caller progress, await continuations, async returns and rejection handlers. |
-| microtask-fifo | trace-microtask-fifo-1 through -10 | Follow shared FIFO order, nested jobs, dependent chain reactions and await continuations without callback preemption. |
-| event-basics | trace-event-basics-1 through -10 | Follow synchronous delivery, once removal, emit return values, listener ownership, prepending and duplicate registrations. |
-| buffer-values | trace-buffer-values-1 through -10 | Distinguish raw bytes, string encodings, encoded-text lengths, copying, shared views, concatenation and fill mutations. |
-| nexttick-context | trace-nexttick-context-1 through -10 | State CommonJS nextTick priority precisely and distinguish it from scheduling inside an ongoing microtask drain. |
-| rejection-paths | trace-rejection-paths-1 through -10 | Follow recovery, replacement reasons, rejection propagation, sibling then handlers and independent observers. |
-| finally-outcomes | trace-finally-outcomes-1 through -10 | Distinguish preserved outcomes, ignored normal returns, missing callback arguments and replacement cleanup failures. |
-| async-catch | trace-async-catch-1 through -10 | Contrast return versus return await, synchronous local error handling, finally returns and resumed rethrows. |
-| timer-microtasks | trace-timer-microtasks-1 through -10 | Follow callback registration, microtask checkpoints, cancellation, nested timers/immediates and async timer continuations. |
+### Reasoning coverage
 
-That is 240 question forms examined: 60 concept forms and 180 distinct trace programs. Of those, 230 received new option/feedback content; ten already contained the checked callback/inspector corrections. The continuation added individual review and authored distractors for 150 trace programs; it did not count structural checks as editorial review. IDs remain stable because the learning objectives remain equivalent. New sessions snapshot the revised text and grading. Legacy recovery explicitly warns that original text and keys were not saved, and retains recorded scores. Materially different future objectives should receive new IDs; retired learning records are preserved during restore/export.
+Each family below has five examined cases, including all presented options and their explanations. Cases retain equivalent-objective IDs unless explicitly retired below.
 
-## Remaining content work
+| Level | Families with five authored cases each |
+| --- | --- |
+| ★ | cli-arguments, environment, commonjs-exports, esm-bindings, module-cache, package-lock, npm-scripts, semver, callback-errors, promise-executor, await-control, promise-aggregation, closures, this-binding, object-spread, buffer-bytes, event-emission, timer-delay, filesystem-async, basic-routing, generator-control |
+| ★★ | tick-queues, timer-immediate, http-status, middleware-next, error-boundaries, custom-errors, unit-boundaries, test-cleanup, integration-contract, jsdoc-contract, lint-role, service-boundary, dependency-injection, stream-backpressure, stream-errors, url-parsing, http-body, abort-work, debugging |
+| ★★★ | retry-safety, readiness-liveness, circuit-breaker, ci-pipeline, documentation-api, sql-nosql, microservice-cost, load-balancing, scaling-limits, cloud-model, docker-image, docker-network, configuration-secrets, ssh-operations, event-contract, transaction-transfer, graceful-shutdown, serverless-reuse, serverless-retry, cache-aside |
 
-The other 760 question forms have not received a completed individual editorial review in this change. In particular:
+The priority review distinguishes raw arguments from validated options, environment presence from conversion, live imports from writable imports, package ranges from locked resolutions, settlement from handlers, lexical bindings from shared objects, and shallow copying from nested-reference replacement. Operational cases state their input, helper and response ownership contracts before asking about errors or cleanup. HTTP and callback fallthrough, mock-versus-integration evidence, asynchronous cleanup, split UTF-8/JSON chunks, backpressure and cooperative cancellation receive scenario-specific feedback.
 
-- The bank still generates five concept forms by rotating supported statements; these are not five independently authored scenarios.
-- The other 220 trace questions still use the generic output-alternative fallback. Its divergence feedback does not meet the requested standard for an individually explained misconception.
-- Scenario-specificity, plausible distractors and one clear objective still need to be checked individually in the remaining 108 concept families.
+The earlier parameterized-sql family was also examined in all five generated forms, including the actual surname interpolation, quoting failure and value-binding boundary. Those five remain a known variety rewrite rather than five independent scenarios.
 
-Reviewed trace cases use two or three wrong options. A case is not padded with an implausible third misconception, such as a future call changing a log that already completed. All original programs, verified correct outputs, learning objectives and question IDs remain unchanged. The call-stack concatenation walkthrough was corrected to describe operand evaluation rather than separate function arguments.
+### Output coverage
 
-New three-choice snapshots remain independent of old four-choice snapshots. Pre-snapshot sessions with a four-option order can recover their former generic option identities and recorded selections; the existing migration notice still warns that original text and keys were not saved. This compatibility metadata is excluded from new snapshots and exports.
+Ten programs, their correct walkthroughs, every distractor and every distractor explanation were examined in each listed family:
 
-The structural bank tests and runtime checks do not certify the remaining editorial properties.
+| Level | Reviewed trace families |
+| --- | --- |
+| ★ | call-stack, lexical-capture, function-receiver, object-aliases, array-operations, generator-steps, promise-settlement, promise-chains, await-basics, microtask-fifo, event-basics, buffer-values, commonjs-values, object-descriptors, coercion-control, collection-identity |
+| ★★ | all-settled, nexttick-context, rejection-paths, finally-outcomes, async-catch, timer-microtasks, event-mutations, race-any, iteration-control, array-async, adapter-flow, error-values, stream-consumption |
 
-## Archive and verification
+The newest 110 trace revisions replace generic shuffled logs with specific explanations of export aliasing, descriptor flags, coercion, collection identity, listener mutation, race/any outcomes, loop suspension, async array predicates, callback return boundaries, Error values and stream consumption. Original programs, outputs, levels and IDs remain intact. Reviewed cases use two or three wrong options rather than padding a question with an implausible misconception.
 
-Completed and early-ended sessions are stored as detached question/option snapshots, including the original display order and submitted selections. A separate review selection leaves an unfinished session intact. Unanswered questions remain visible and unscored. Standard and targeted session metadata, topic breakdowns and review filters are retained.
+## Identity and saved-progress compatibility
 
-Browser storage remains local, without account synchronization. Export/import includes the archive. Failed reads protect the old stored record; failed writes keep in-memory progress available for backup and retry. A stale tab refuses to overwrite a different saved record. Legacy migration can recover the single saved session, not older sessions never recorded by the old format.
+There are 300 independent reasoning scenarios across 60 families. Twenty-one materially different objectives use new `-v2` IDs; 279 equivalent-objective cases retain their IDs. The new priority replacements are:
 
-Automated checks cover early endings, completion, original order, immutable snapshots after bank changes/deletion, resume, legacy migration, retired attempts, export/import, malformed imports, quota failure and conflicting writes. Fourteen controlled counterfactuals execute changed versions of selected examples to verify that distractors correspond to real API/control-flow misconceptions (for example map versus forEach, reverse versus toReversed, yield versus yield*, return versus return await, and immediate calls versus callback wrappers). Regression checks also restore old four-option sessions after a three-choice revision and verify that existing snapshots retain their original options. All 400 maintained output programs were executed on Node 24.18.0. Standalone concept fixtures and illustrative syntax checks also pass.
+| Retired slot | New objective |
+| --- | --- |
+| concept-closures-4 | Observe a captured binding changed through a setter. |
+| concept-closures-5 | Distinguish separate captured parameter bindings from one shared mutable policy object. |
+| concept-object-spread-4 | Follow source nested-reference replacement after a shallow copy. |
+| concept-object-spread-5 | Copy a second level explicitly while a deeper object remains shared. |
 
-Browser checks observed archive metadata, reopening, filters, unanswered explanations, preservation of a paused choice, submission, early ending, persistence after reload and JSON export. Browser file import could not be completed because the file-chooser tool timed out; automated JSON round-trip tests pass. No responsive device or Safari matrix was performed.
+The earlier 17 replacement slots remain retry-safety-4/5, readiness-liveness-5, circuit-breaker-4/5, cloud-model-4/5, docker-image-4, docker-network-4, configuration-secrets-4, ssh-operations-4, event-contract-4, serverless-reuse-4, serverless-retry-4/5, cache-aside-4 and graceful-shutdown-5. The replacement manifest records each reason.
 
-Required repository commands are `node --test scripts/*.test.mjs` and `npm run docs:build -- --outDir /tmp/learning-notes-quiz-build`. The root package has no Autocode build/test/coverage scripts. Existing changes and generated dist files were preserved, and nothing was pushed.
+Archived snapshots retain their original scenario, snippet, choices, shuffled order, selections and grade. Full predecessor questions remain available only for legacy recovery. Same-ID pre-snapshot sessions can recover the former generated situation; a matching ID does not substitute the new scenario into an old session. New objective IDs do not inherit retired attempts. Migration-only content is excluded from new snapshots and exports.
+
+Trace cases with two wrong options also preserve the previous four-option identity set for older pre-snapshot sessions. Existing snapshots keep their own original options. Recovery still warns when the original format never saved exact historical text or answer keys; it cannot invent earlier sessions.
+
+## Verification
+
+The priority pass adds 144 reasoning presentations: 140 JavaScript snippets and four JSON examples. All are syntax-checked or parsed. The ten multi-file CommonJS/ES-module cases are verified as separate files, including the intentionally failing imported-binding assignment. Twenty-three selected single-file demonstrations execute with separately maintained result assertions, and two controlled repairs verify callback/middleware fallthrough. Those expected results are not stored in question payloads.
+
+The rest of the priority presentations include illustrative adapter code and uninvoked function definitions. They are syntax evidence, not proof of a real Express, database, filesystem deployment, payment provider or long-running lifecycle integration. The deliberate uncaught-timer example is not executed, and the proposed unbounded nextTick loop is not invoked. No exact timing claim is inferred from a busy-loop benchmark.
+
+The previous higher-level batch has 31 presentations: 15 runnable in-memory CommonJS demonstrations, 11 illustrative JavaScript adapter snippets, four JSON examples and one illustrative Dockerfile. Three controlled repairs exercise stable deduplication keys, invocation-local user data and cache invalidation. An adapter-model regression demonstrates a failed transfer's partial commit versus rollback and error propagation. No Docker build, live Compose network, SSH connection or real database integration was executed.
+
+All 400 maintained output programs are verified on Node 24.18.0, including the 110 newly reviewed traces. Runtime checks are separate from the editorial ledger. Regression tests also protect exact-set grading, literal level selection, session format, archived snapshots, answered/unanswered review, early endings, resumption, legacy recovery, retired attempts, export/import, quota failures and stale writes. New priority regressions prevent a fallback to generic output distractors or generated reasoning forms at either level.
+
+Technical source checks used primary documentation for [npm ci](https://docs.npmjs.com/cli/commands/npm-ci/), [npm scripts](https://docs.npmjs.com/using-npm/scripts.html/), [npm semver rules](https://github.com/npm/node-semver), [Node event-loop contexts](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick), and [Node 24 EventEmitter behavior](https://nodejs.org/download/release/v24.16.0/docs/api/events.html). Earlier operational checks used Docker documentation for [layers](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/), [build secrets](https://docs.docker.com/build/building/secrets/), [base images](https://docs.docker.com/build/building/best-practices/), [networking](https://docs.docker.com/compose/how-tos/networking/) and [startup readiness](https://docs.docker.com/compose/how-tos/startup-order/), plus [OpenSSH host verification](https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS).
+
+Validation for this priority pass: all 64 repository tests passed, all 400 maintained output programs matched Node 24.18.0, and the temporary-output documentation build passed. VitePress retained its existing large-chunk warning.
+
+Required checks are `node --test scripts/*.test.mjs`, `node scripts/verify-quiz-traces.mjs` and `npm run docs:build -- --outDir /tmp/learning-notes-quiz-build`. The root package has no Autocode build/test/coverage scripts. Existing generated dist files are preserved. Nothing is pushed.
+
+## Archive and remaining limitations
+
+Completed and early-ended sessions are stored as detached question/option snapshots. Metadata includes time, levels, session type, planned/answered counts and score. Reopening an archive leaves unfinished work and per-question attempts intact. Unanswered questions remain visible and unscored; existing filters and topic breakdowns remain available.
+
+Browser storage is local, with no account synchronization. Export/import includes the archive. Failed reads protect the previous record; failed writes keep in-memory progress available for backup and retry. A stale tab refuses to overwrite a different stored record.
+
+Earlier browser checks observed archive metadata, reopening, filters, unanswered explanations, preservation of a paused choice, submission, early ending, reload persistence and JSON export. Browser file import remained unverified because the file-chooser tool timed out; automated JSON round trips pass. This content pass does not claim a new Safari/device/responsive verification matrix.
+
+The overall editorial count is **595 / 1,000 examined**: 300 independent reasoning scenarios, five previously examined SQL forms and 290 output programs. The other 405 comprise 295 generated reasoning forms across 59 unreviewed families and 110 output programs using generic distractors. Sixty concept families still use generated forms, including the examined SQL family. The remaining higher-level audit and those variety rewrites are not certified by structural or runtime checks.

@@ -365,6 +365,16 @@
   border: 0;
   border-top: 1px solid var(--vp-c-divider);
 }
+/* A double rule distinguishes topic changes from individual questions. */
+.vp-doc hr.notes-topic-divider {
+  margin-block: 4.5rem 1.75rem;
+  border-top: 4px double var(--vp-c-brand-1);
+}
+.vp-doc hr.notes-topic-divider + h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .vp-doc hr + h3 { margin-top: 0; }
 /* Tech-check questions already have an explicit divider before the heading. */
 .vp-doc[class*='_node-js_tech-check_'] hr + h2 {

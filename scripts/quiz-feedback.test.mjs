@@ -3,6 +3,7 @@ import test from 'node:test'
 import { questions } from '../docs/.vitepress/data/quiz/bank.mjs'
 import { concepts } from '../docs/.vitepress/data/quiz/concepts.mjs'
 import { conceptTasks } from '../docs/.vitepress/data/quiz/concept-tasks.mjs'
+import { scenarioCases } from '../docs/.vitepress/data/quiz/scenario-cases.mjs'
 import { traceFamilies } from '../docs/.vitepress/data/quiz/traces.mjs'
 import { traceWalkthroughs } from '../docs/.vitepress/data/quiz/trace-walkthroughs.mjs'
 
@@ -23,7 +24,9 @@ test('each trace has its own causal walkthrough and every concept has an explici
     })
   }
   for (const question of questions.filter(q => q.category === 'Reasoning')) {
-    assert(question.prompt.startsWith(conceptTasks[question.family]))
+    const cases = scenarioCases[question.family]
+    const authored = cases?.find(item => item.objective === question.objective)
+    assert(question.prompt.startsWith(authored ? authored.prompt : conceptTasks[question.family]))
     assert(!question.prompt.includes('Which conclusion'))
     assert(question.prompt.endsWith(question.kind === 'single' ? 'Select the one correct statement.' : 'Select all correct statements.'))
   }
@@ -47,7 +50,8 @@ test('the allSettled regression explains settlement, scheduling and the actual r
 })
 
 test('debugging introduces the inspector before asking about its use and access', () => {
-  for (const question of questions.filter(q => q.family === 'debugging')) {
+  for (const current of questions.filter(q => q.family === 'debugging')) {
+    const question = current.legacyQuestion || current
     assert.match(question.context, /attach a Node inspector/)
     assert.match(question.context, /public internet/)
     assert.match(question.prompt, /inspector/)
@@ -60,7 +64,8 @@ test('debugging introduces the inspector before asking about its use and access'
 })
 
 test('callback error questions test the shown fallthrough rather than unrelated callback hazards', () => {
-  for (const question of questions.filter(q => q.family === 'callback-errors')) {
+  for (const current of questions.filter(q => q.family === 'callback-errors')) {
+    const question = current.legacyQuestion || current
     assert.match(question.code, /reportError\(err\);/)
     assert.match(question.code, /useSettings\(value\);/)
     assert.match(question.context, /Error and undefined/)
@@ -73,7 +78,7 @@ test('callback error questions test the shown fallthrough rather than unrelated 
 
 test('authored trace distractors model specific value and control-flow misconceptions', async () => {
   const { traceChoices } = await import('../docs/.vitepress/data/quiz/trace-choices.mjs')
-  const reviewedFamilies = ['object-aliases', 'promise-settlement', 'all-settled', 'call-stack', 'lexical-capture', 'function-receiver', 'array-operations', 'generator-steps', 'promise-chains', 'await-basics', 'microtask-fifo', 'event-basics', 'buffer-values', 'nexttick-context', 'rejection-paths', 'finally-outcomes', 'async-catch', 'timer-microtasks']
+  const reviewedFamilies = ['object-aliases', 'promise-settlement', 'all-settled', 'call-stack', 'lexical-capture', 'function-receiver', 'array-operations', 'generator-steps', 'promise-chains', 'await-basics', 'microtask-fifo', 'event-basics', 'buffer-values', 'nexttick-context', 'rejection-paths', 'finally-outcomes', 'async-catch', 'timer-microtasks', 'commonjs-values', 'object-descriptors', 'coercion-control', 'collection-identity', 'event-mutations', 'race-any', 'iteration-control', 'array-async', 'adapter-flow', 'error-values', 'stream-consumption']
   assert.deepEqual(Object.keys(traceChoices).sort(), reviewedFamilies.flatMap(family => Array.from({ length: 10 }, (_, index) => `${family}-${index + 1}`)).sort())
   for (const [id, alternatives] of Object.entries(traceChoices)) {
     const question = questions.find(question => question.id === `trace-${id}`)
@@ -106,15 +111,18 @@ test('revised scenarios keep all options on the demonstrated mechanism', () => {
     'parameterized-sql': /surname|query|validation|apostrophe|placeholder/
   }
   for (const [family, pattern] of Object.entries(expected)) {
-    for (const question of questions.filter(question => question.family === family)) {
+    for (const current of questions.filter(question => question.family === family)) {
+      const question = current.legacyQuestion || current
       for (const option of question.options) assert.match(option.text, pattern, `${question.id}: ${option.text}`)
     }
   }
-  const detached = questions.find(question => question.id === 'concept-this-binding-2')
+  const detachedCurrent = questions.find(question => question.id === 'concept-this-binding-2')
+  const detached = detachedCurrent.legacyQuestion || detachedCurrent
   assert(detached.options.some(option => option.correct && /TypeError/.test(option.text)))
   assert(detached.options.every(option => /this|receiver|call/.test(option.explanation)))
   const interpolation = questions.find(question => question.id === 'concept-parameterized-sql-3')
   assert(!interpolation.options.some(option => /sort-direction|ORM/.test(option.text)))
-  const environment = questions.find(question => question.id === 'concept-environment-1')
+  const environmentCurrent = questions.find(question => question.id === 'concept-environment-1')
+  const environment = environmentCurrent.legacyQuestion || environmentCurrent
   assert(environment.options.some(option => /process.env.PORT \|\| 8080/.test(option.text)))
 })

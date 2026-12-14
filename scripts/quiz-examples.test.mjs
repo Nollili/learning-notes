@@ -6,12 +6,13 @@ import { mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { concepts } from '../docs/.vitepress/data/quiz/concepts.mjs'
+import { scenarioCases } from '../docs/.vitepress/data/quiz/scenario-cases.mjs'
 import { conceptExamples, proseOnlyFamilies } from '../docs/.vitepress/data/quiz/concept-examples.mjs'
 import { questions } from '../docs/.vitepress/data/quiz/bank.mjs'
 
 const run = promisify(execFile)
 
-test('all concept families have an explicit presentation review; code context reaches every answer-set variant', () => {
+test('legacy presentation sources cover every concept family and remain recoverable', () => {
   const reviewed = [...Object.keys(conceptExamples), ...proseOnlyFamilies]
   assert.equal(new Set(reviewed).size, reviewed.length)
   assert.deepEqual([...reviewed].sort(), concepts.map(concept => concept.id).sort())
@@ -20,9 +21,10 @@ test('all concept families have an explicit presentation review; code context re
     assert.equal(variants.length, 5)
     assert(example.code.trim() && example.runtime && example.context)
     for (const question of variants) {
-      assert.equal(question.code, example.code)
-      assert.equal(question.context, example.context)
-      assert.equal(question.runtime, example.runtime)
+      const source = question.legacyQuestion || question
+      assert.equal(source.code, example.code)
+      assert.equal(source.context, example.context)
+      assert.equal(source.runtime, example.runtime)
       assert.equal(question.category, 'Reasoning')
       assert(!('output' in question), 'Verification outputs must not be part of the question payload')
       assert(!('files' in question), 'Execution fixtures must not be part of the question payload')
@@ -32,11 +34,13 @@ test('all concept families have an explicit presentation review; code context re
   assert.equal(questions.filter(question => question.category === 'Code output').length, 400)
 })
 
-test('existing choices, grading and identities are preserved when adding code context', () => {
+test('legacy concept forms retain authored choices, while revised scenarios retain their recovery source', () => {
   for (const concept of concepts) {
     const variants = questions.filter(question => question.family === concept.id && question.category === 'Reasoning')
     for (const question of variants) {
-      for (const option of question.options) {
+      const sourceQuestion = scenarioCases[concept.id] ? question.legacyQuestion : question
+      assert(sourceQuestion, question.id)
+      for (const option of sourceQuestion.options) {
         const source = option.id.startsWith('t') ? concept.yes : concept.no
         const original = source[Number(option.id.slice(1))]
         assert.equal(option.text, original.text)

@@ -6,6 +6,10 @@ outline: [2, 3]
 
 Practise with an English-speaking technical interviewer using either Tech Check stars or Level Up career groupings. **Answer one question at a time**, work through hints, then agree when to continue.
 
+## Oral practice
+
+[Open the oral practice workbook](./oral-practice.md). Work through 130 questions: 87 foundation questions, 15 focused mock-test follow-ups and 28 short broader-topic recaps. Main answers target 60–90 seconds; brief recaps have one short answered follow-up. Topics appear in the right-hand page menu. Code-reading snippets come before expandable answers so you can predict without seeing the explanation.
+
 ## Interactive quiz
 
 [Open the interactive Node.js quiz](./quiz.md). Choose any combination of Tech Check levels, then a short session of 30 questions or a long session of 60. There is no code writing and no timer.

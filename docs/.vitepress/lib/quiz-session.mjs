@@ -196,6 +196,12 @@ export function restoreProgress(raw, bank) {
     throw new Error('Unsupported quiz history')
   }
   const lookup = new Map(bank.map(question => [question.id, question]))
+  // Retired objectives are migration-only; they never enter question selection.
+  for (const question of bank) {
+    if (question.legacyQuestion && !lookup.has(question.legacyQuestion.id)) {
+      lookup.set(question.legacyQuestion.id, question.legacyQuestion)
+    }
+  }
   const history = {}
   for (const [id, record] of Object.entries(data.history)) {
     if (!record || !Number.isInteger(record.attempts) || record.attempts < 1
@@ -214,6 +220,10 @@ export function restoreProgress(raw, bank) {
       if (!item || typeof item.id !== 'string') throw new Error('Invalid saved question')
       if (item.snapshot && !validSnapshot(item.snapshot, item.id)) throw new Error('Invalid question snapshot')
       let question = item.snapshot || lookup.get(item.id)
+      const previousQuestion = question?.legacyQuestion
+      if (!item.snapshot && previousQuestion?.id === item.id && Array.isArray(item.order)
+        && item.order.length === previousQuestion.options.length
+        && item.order.every(id => previousQuestion.options.some(option => option.id === id))) question = previousQuestion
       if (!item.snapshot && question?.legacyOptions && Array.isArray(item.order)
         && item.order.length === question.legacyOptions.length) {
         question = { ...question, options: question.legacyOptions }
