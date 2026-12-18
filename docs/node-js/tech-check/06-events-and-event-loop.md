@@ -77,7 +77,13 @@ The second log means the request was started, not completed. The callback must w
 
 [Watch the event-loop playlist](https://youtube.com/playlist?list=PLC3y8-rFHvwj1_l8acs_lBi3a0HNb3bAN&si=h2iI7gRu7RNXoEkG)
 
+![English Node.js execution map: synchronous code, then the repeating pending, idle/prepare, poll, check, close and timers phases. Next-tick and microtask checkpoints also run after JavaScript callbacks; top-level ESM evaluation has microtasks before nextTick.](/images/node-js/event-loop/node-event-loop-en.png)
+
 ![Original supplied event-loop diagram showing timers, I/O, check, close, next-tick and promise callbacks.](/images/node-js/event-loop/original-event-loop.png)
+
+> In the ESM module system, the order will be the following: `Promises` → `nextTick` → `timers` → `I/O` → `check` → `close`.
+>
+> **This is a simplified reading of the diagram, not a universal execution order.** At ESM module top level, ready promise microtasks run before queued `nextTick` callbacks. After an ordinary Node callback, next ticks run before microtasks instead. Timers and I/O still depend on readiness and scheduling context; modern Node's recurring phase cycle is described below.
 
 <span class="notes-section-label">**Execution order — following the diagram**</span>
 

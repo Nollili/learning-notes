@@ -1,0 +1,40 @@
+<div id="node-loop-hu">
+<style>
+#node-loop-hu{color:var(--foreground);font:14px/1.45 system-ui;max-width:736px;margin:auto}#node-loop-hu *{box-sizing:border-box}#node-loop-hu .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}#node-loop-hu .sync{padding:12px;border-left:3px solid var(--viz-series-1);background:color-mix(in srgb,var(--viz-series-1) 8%,var(--background))}#node-loop-hu .ring{position:relative;display:grid;grid-template-columns:1fr .22fr 1fr;grid-template-rows:repeat(3,minmax(110px,auto));gap:26px 8px;margin:20px 0}#node-loop-hu .phase{position:relative;z-index:1;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--background);min-width:0;overflow-wrap:anywhere}#node-loop-hu .phase strong{display:block;color:var(--viz-series-1);margin-bottom:5px}#node-loop-hu .phase.on{border:2px solid var(--viz-series-1);background:color-mix(in srgb,var(--viz-series-1) 12%,var(--background))}#node-loop-hu .phase.on:before{content:'▶ ';color:var(--viz-series-1)}#node-loop-hu .route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--viz-series-1);pointer-events:none}#node-loop-hu .core{grid-column:2;grid-row:2;align-self:center;text-align:center;color:var(--viz-series-1);font-size:30px}#node-loop-hu .queues{display:grid;grid-template-columns:1fr 1fr;gap:12px}#node-loop-hu .queue{padding:12px;border:1px solid var(--border);border-radius:8px;overflow-wrap:anywhere}#node-loop-hu .queue.on{border:2px solid var(--viz-series-2);background:color-mix(in srgb,var(--viz-series-2) 12%,var(--background))}#node-loop-hu .label{font-weight:600;display:block;margin-bottom:4px}#node-loop-hu .status{min-height:64px;padding:12px 0;color:var(--viz-series-2)}#node-loop-hu .infra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}#node-loop-hu .minor{font-size:12px}#node-loop-hu code{font-size:12px}#node-loop-hu h3{margin:0}#node-loop-hu .foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}@media(max-width:420px){#node-loop-hu .phase{padding:8px;font-size:12px}#node-loop-hu .queues,#node-loop-hu .infra{grid-template-columns:1fr}#node-loop-hu .ring{gap:26px 4px;grid-template-columns:1fr .14fr 1fr}}
+</style>
+<h3>Node.js: mi mikor kerül sorra?</h3>
+<div class="top"><button class="btn btn-primary" id="nl-play" type="button">▶ Lejátszás</button><button class="btn" id="nl-next" type="button">Következő lépés →</button><span class="minor">Modern Node.js · egyszerűsített CommonJS-indulás</span></div>
+<div class="sync" id="nl-sync"><span class="label">Indulás: szinkron kód → ellenőrzőpont → libuv-körök</span><code>console.log() · függvényhívás · Promise executor · EventEmitter.emit()</code></div>
+<div class="ring" aria-label="Körsorrend: pending, idle/prepare, poll, check, close, timers, majd ismét pending">
+<svg class="route" aria-hidden="true"><defs><marker id="nl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5 1 9" fill="none" stroke="currentColor"/></marker></defs><path d="M44 16 H56" fill="none" stroke="currentColor" marker-end="url(#nl-arrow)" id="nl-horizontal"/><path id="nl-paths" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#nl-arrow)"/></svg>
+<div class="phase" data-p="pending" style="grid-column:1;grid-row:1"><strong>1 · Pending callbacks →</strong>Korábbról halasztott I/O callbackek<br><span class="minor">pl. egyes TCP-hibák</span></div>
+<div class="phase" data-p="idle" style="grid-column:3;grid-row:1"><strong>2 · Idle / prepare ↓</strong>libuv belső előkészítés<br><span class="minor">Nincs ide ütemező JS API.</span></div>
+<div class="phase" data-p="timers" style="grid-column:1;grid-row:2"><strong>6 · Timers ↑</strong><code>setTimeout()</code><br><code>setInterval()</code><br><span class="minor">Csak ha már esedékes.</span></div>
+<div class="core" aria-hidden="true">↻</div>
+<div class="phase" data-p="poll" style="grid-column:3;grid-row:2"><strong>3 · Poll ↓</strong>Elkészült I/O feldolgozása<br><span class="minor">Hálózat, kapcsolatok, fájlműveletek eredménye. Itt várhat a loop.</span></div>
+<div class="phase" data-p="close" style="grid-column:1;grid-row:3"><strong>5 · Close callbacks ↑</strong>Egyes lezárási callbackek<br><code>socket.on('close', …)</code></div>
+<div class="phase" data-p="check" style="grid-column:3;grid-row:3"><strong>← 4 · Check</strong><code>setImmediate()</code></div>
+</div>
+<span class="label">JS-callback után: ellenőrzőpont, még a következő callback előtt</span>
+<div class="queues"><div class="queue" id="nl-tick"><span class="label">① nextTick sor</span><code>process.nextTick(callback)</code></div><div class="queue" id="nl-micro"><span class="label">② Microtask sor</span><code>then / catch / finally</code><br><code>queueMicrotask()</code><br><code>await</code> utáni folytatás</div></div>
+<div class="status" id="nl-status" aria-live="polite"></div>
+<div class="infra"><div><span class="label">Operációs rendszer → I/O</span>Hálózati készültségjelzések → poll.</div><div><span class="label">libuv thread pool → eredmény</span>Pl. fájlműveletek, egyes DNS-, crypto- és zlib-munkák → visszajelzés a loopnak.</div></div>
+<div class="foot minor">A fázisok sorrendje körkörös; az üres sorokon továbbhalad. Nem minden körben fut mindenféle callback. Az animáció egy-egy kész callbacket szemléltet fázisonként.</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('node-loop-hu');
+const q=s=>root.querySelector(s);
+const states=[['sync','A szinkron kód fut. A Promise executor és a sima emit() listener is azonnali; nem külön loop-fázis.'],['tick','A nextTick sor kiürül, majd a microtaskok következnek.'],['micro','A microtask sor kiürül. Az itt létrehozott további microtaskok is sorra kerülnek.']];
+const phases=[['pending','Halasztott I/O callback fut.'],['idle','A libuv belső előkészítést végez.'],['poll','Egy elkészült I/O callback fut. Ha nincs kész munka, a poll megfelelő esetben várhat.'],['check','Egy setImmediate callback fut.'],['close','Egy lezárási callback fut.'],['timers','Egy már esedékes timer callback fut. A késleltetés minimum várakozás, nem pontos futási idő.']];
+for(const [id,message] of phases){states.push([id,message]);if(id!=='idle')states.push(['tick','A callback visszatért: nextTick ellenőrzőpont.'],['micro','Ezután a microtaskok futnak, még a következő normál callback előtt.']);}
+let index=0,timer=null;
+function render(){root.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));const [id,msg]=states[index];const target=id==='sync'?q('#nl-sync'):id==='tick'?q('#nl-tick'):id==='micro'?q('#nl-micro'):q('[data-p="'+id+'"]');target.classList.add('on');q('#nl-status').textContent=msg;}
+function step(){index++;if(index>=states.length)index=3;render();}
+q('#nl-next').onclick=()=>{stop();step();};
+function stop(){if(timer)clearInterval(timer);timer=null;q('#nl-play').textContent='▶ Lejátszás';}
+q('#nl-play').onclick=()=>{if(timer){stop();return;}q('#nl-play').textContent='Ⅱ Szünet';timer=setInterval(step,1600);};
+function arrows(){const r=q('.ring'),w=r.clientWidth,h=r.clientHeight;const p=q('#nl-paths');q('#nl-horizontal').setAttribute('d',`M${w*.455} ${h*.15}H${w*.54}`);p.setAttribute('d',`M${w*.79} ${h*.29}V${h*.35} M${w*.79} ${h*.64}V${h*.70} M${w*.54} ${h*.86}H${w*.455} M${w*.21} ${h*.71}V${h*.65} M${w*.21} ${h*.36}V${h*.30}`);}
+new ResizeObserver(arrows).observe(q('.ring'));render();
+})();
+</script>

@@ -1,0 +1,23 @@
+Use case: text-localization. Edit target: the attached Node.js event-loop diagram. Translate all Hungarian text into English, preserving the original white background, blue phase boxes, purple checkpoint panel, all six arrow directions and same portrait layout. Keep every technical identifier accurate. Produce a crisp, readable diagram. Do not invent extra arrows or reorder phases. Keep existing labels already in English. Replace text with these English labels:
+Title: "Node.js • Execution map"
+Subtitle: "Modern Node.js / libuv • arrows show phase order"
+Top panel title: "FIRST: SYNCHRONOUS CODE"
+Top panel text: "Normal calls · Promise executor · EventEmitter.emit() listeners"
+Down-arrow caption: "Checkpoint (below), then libuv iterations"
+Top left: "1  Pending callbacks" / "Deferred I/O callbacks" / "E.g. some TCP errors"
+Top right: "2  Idle / prepare" / "Internal libuv preparation" / "No public JS scheduling API."
+Middle right: "3  Poll" / "Ready I/O: network, files…" / "The loop may wait here for events."
+Bottom right: "4  Check" / "setImmediate() callbacks"
+Bottom left: "5  Close callbacks" / "Some close callbacks" / "E.g. a socket 'close' event"
+Middle left: "6  Timers" / "Due setTimeout() and" / "setInterval() callbacks"
+Center: "LIBUV" / "repeats" / "in a cycle"
+Purple panel title: "CHECKPOINT: ALSO AFTER JS CALLBACKS"
+Purple left: "1. nextTick queue" / "process.nextTick()"
+Purple right: "2. Microtask queue" / "then / catch / finally" / "queueMicrotask · await continuations"
+Purple panel footer: "No need to wait for a full iteration. Queues drain before continuing."
+Bottom notes:
+"• Multiple callbacks may run in a phase; empty queues are skipped."
+"• I/O readiness and timer thresholds also affect execution."
+"• ESM top level: microtasks → nextTick. nextTick does not interrupt microtask draining."
+Footer: "Main callback types; not every Node event is a separate phase. A cycle has no universal first point."
+Resize or wrap translated text inside each panel as needed, without overlap or clipping. Do not drop any notes.

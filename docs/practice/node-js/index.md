@@ -4,6 +4,8 @@
 
 Start with the [Node.js course](../../node-js/index.md). Before these exercises, learn JavaScript values, functions, scope, arrays, objects and basic promises. The first runtime exercises need only Node and a terminal. Express, databases and cloud access come later.
 
+For an independent HTTP exercise, use the [standalone HTTP playground: pure Node → Express → NestJS](./http-request-response-lab.md). **It starts from an empty directory and does not require the main course project.** Build a small in-memory API, call it from a shared client, then break and repair routing, middleware, error handling and server lifecycle behavior.
+
 Begin with [the bounded log analyzer](./core-project.md). “Bounded” means it limits input size, time or active work. Build a small CLI, then an HTTP service accessible only on your machine. Check file handling, streams, cancellation, tests, diagnosis and shutdown. Complete the N-01–06 criteria yourself; they contribute to the existing P-332 project.
 
 ## Topic-to-practice map
